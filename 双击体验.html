@@ -1,0 +1,1570 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BeforeRain · 雨前防损调度沙盘</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNDAgNDAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiIiB4MT0iMCIgeDI9IjEiIHkxPSIwIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzgxN2JmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzQzMzdkZSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cmVjdCB4PSIwIiB5PSIwIiByeD0iMTIiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgZmlsbD0idXJsKCNiKSIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjciPjxwYXRoIGQ9Ik0xMCAyM2E3LjUgNy41IDAgMSAxIDExLjMtOS42QTYuNSA2LjUgMCAxIDEgMzAgMjMiLz48cGF0aCBkPSJNMTUuOCAyMC41bC00LjUgOG0xMS4yLTgtNi4zIDExbTEzLTExLTQuNSA4Ii8+PC9nPjwvc3ZnPgo="><style>:root{--ink:#19213c;--grey:#788198;--border:#e6e9f1;--accent:#5752ec;--light:#f1f1ff;--bg:#f6f7fa;--pad:clamp(19px,1.65vw,32px);--gap:clamp(15px,2.5vh,34px);font:14px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",Arial,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}body,h2,h3,p{margin:0}body{background:var(--bg)}[hidden]{display:none!important}
+button,a,label,input,textarea{font:inherit;color:inherit}button,a{cursor:pointer;text-decoration:none}button{border:0;display:inline-flex;align-items:center;justify-content:center;gap:7px;background:none;padding:0;transition:color .14s,background .14s,box-shadow .14s;white-space:nowrap;font-weight:500}button:hover,a:hover{color:var(--accent)}button:disabled{opacity:.55;cursor:progress}button:active{transform:translateY(1px)}input,textarea{outline:0;background:none;border:none;padding:0;min-width:0}input[type=number]{appearance:textfield;-moz-appearance:textfield}input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{appearance:none;margin:0}input::-webkit-calendar-picker-indicator{display:none}button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.ico{display:inline-block;width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px}
+.line,.inline,.topbar,.brand,.tools,nav,.heading h2,.hubplace,.biginput,.num,.float,.chips,.sandbox,.loc,.modal-head h2{display:flex;align-items:center}
+.line{justify-content:space-between;gap:8px}.inline{gap:8px}.muted,small{font-size:12px;color:var(--grey);font-weight:400}.muted .ico{width:14px}.dark,.primary,.outline{border-radius:9px;height:39px;padding:0 16px;font-weight:550}.dark{background:var(--ink);color:white}.dark:hover{background:#303956;color:white}.primary{background:var(--accent);color:white}.primary:hover{background:#453ed5;color:white}.outline{border:1px solid #dfe2ee;color:#465173}.outline:hover{background:#f8f8ff;border-color:#afabfb}
+.topbar{height:72px;background:#fff;border-bottom:1px solid var(--border);padding:0 var(--pad);position:relative;z-index:2;box-shadow:0 2px 6px #15234803}.brand{font:750 23px/1 Arial,sans-serif;letter-spacing:-1px;gap:10px}.subtitle{font-size:14px;font-weight:600;color:#545d73;margin-left:16px;padding-left:16px;border-left:1px solid #dce0eb}.tools{gap:21px;margin-left:auto}.tools #help{color:#7b8399}.tools #help .ico{width:20px;height:20px}.sandbox{font-weight:500;font-size:12px;gap:7px;color:#6359d9;background:#f3f2ff;padding:5px 11px;border-radius:6px}.sandbox b{height:6px;width:6px;background:#7a6df8;border-radius:100%}nav{position:absolute;left:50%;transform:translateX(-50%);gap:33px;height:100%}nav button{height:100%;color:#777f94;position:relative;font-size:15px;font-weight:550}nav .active{color:var(--accent)}nav .active:after{content:'';position:absolute;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--accent);width:100%}
+main{height:calc(100dvh - 72px);display:grid;grid-template-columns:clamp(274px,21.5vw,364px) minmax(0,1fr) clamp(302px,23.25vw,394px);overflow:hidden}
+aside{display:flex;flex-direction:column;padding:var(--gap) var(--pad);overflow:auto;scrollbar-width:thin;background:white;z-index:1}aside>*{flex-shrink:0}.left{border-right:1px solid var(--border)}.right{border-left:1px solid var(--border)}h2{font-size:17px;font-weight:650;gap:9px;letter-spacing:.2px}h2 .ico{width:19px;height:19px}.heading h2 .ico{color:#535d79}.right .heading h2 .ico{color:var(--accent);stroke-width:2.2}h3{font-size:15px;font-weight:600}.hub{background:#efefff url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTAgMTEwIj4KPGRlZnM+CiA8bGluZWFyR3JhZGllbnQgaWQ9InciIHgxPSIuMiIgeTE9IjAiIHgyPSIuNzUiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjYjliYWY4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNjc2NWQ5Ii8+PC9saW5lYXJHcmFkaWVudD4KIDxsaW5lYXJHcmFkaWVudCBpZD0iciIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNmZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNjNGM5ZmYiLz48L2xpbmVhckdyYWRpZW50PgogPGcgaWQ9ImNhciI+PHBhdGggZD0iTTAgMGwxMi02IDEzIDYtMTMgN1oiIGZpbGw9IiM4MzgwZTkiIG9wYWNpdHk9Ii4zIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDQpIi8+PHBhdGggZD0iTTEtMmw3LTMgNS01IDYgMiAzIDUgNSAydjRsLTExIDYtMTUtN1oiIGZpbGw9IiM4MTdlZWUiLz48cGF0aCBkPSJNMS0ybDEwLTUgNS0yIDcgMy02IDQgMTAgMS0xMSA2WiIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik04LTRsNiAyIDctMy03LTJaIiBmaWxsPSIjNWY2MmQwIi8+PHBhdGggZD0iTTE2IDVsMTEtNnY0bC0xMSA2WiIgZmlsbD0iI2E0YTVmZiIvPjxwYXRoIGQ9Ik0zIDFsNyAzIiBzdHJva2U9IiM0ZjUxYWMiIHN0cm9rZS13aWR0aD0iMS42Ii8+PC9nPgo8L2RlZnM+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIgMSkiPgo8cGF0aCBkPSJNMCA3OCAxMzEgMTIgMjE3IDUzIDExMiAxMjBaIiBmaWxsPSIjY2VkM2ZmIiBvcGFjaXR5PSIuNjUiLz4KPGcgc3Ryb2tlPSJ3aGl0ZSIgb3BhY2l0eT0iLjciIGZpbGw9Im5vbmUiPjxwYXRoIGQ9Ik0yNyA5MiAxNjEgMjRNNjMgMTA3IDE5OCA0Mk0yOSA1NiAxNDEgMTE2TTQzIDQ4IDE2NCAxMDhNOTIgMjcgMjA3IDg1Ii8+PC9nPgo8cGF0aCBkPSJNNjYgMzEgMTEzIDggMTc0IDM3IDEyMSA2MloiIGZpbGw9InVybCgjcikiIHN0cm9rZT0iI2ZmZiIvPjxwYXRoIGQ9Ik02NiAzMSAxMjEgNTh2MzJMNjYgNjNaIiBmaWxsPSJ1cmwoI3cpIi8+PHBhdGggZD0iTTEyMSA1OCAxNzQgMzd2MjlsLTUzIDI0WiIgZmlsbD0iIzgxODVlOSIvPgo8cGF0aCBkPSJNNzIgNDNsMTQgN3YyMmwtMTQtN1pNOTAgNTJsMjMgMTF2MjJMOTAgNzRaIiBmaWxsPSIjNTM1OGJlIi8+PHBhdGggZD0iTTEyNiA2MWw0NC0xOXYxNWwtNDQgMjBaIiBmaWxsPSIjNjY2OGQ1Ii8+CjxwYXRoIGQ9Im02NiAzMSA1NSAyNyA1My0yMSIgc3Ryb2tlPSIjZmFmYWZmIiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjQiLz4KPHBhdGggZD0iTTc4IDMwbDM4LTE3bS0zMCAyMSAzOC0xN20tMzAgMjEgMzgtMTdtLTMwIDIxIDM4LTE3bS0zMCAyMSAzOC0xN20tMzAgMjAgMzgtMTciIHN0cm9rZT0iI2ExYThmYiIgb3BhY2l0eT0iLjY1IiBzdHJva2Utd2lkdGg9IjIiLz4KPHVzZSBocmVmPSIjY2FyIiB4PSI1MCIgeT0iNjciLz48dXNlIGhyZWY9IiNjYXIiIHg9IjcxIiB5PSI3NyIvPjx1c2UgaHJlZj0iI2NhciIgeD0iOTMiIHk9Ijg4Ii8+PHVzZSBocmVmPSIjY2FyIiB4PSIyNSIgeT0iNzkiLz48dXNlIGhyZWY9IiNjYXIiIHg9IjQ2IiB5PSI4OSIvPjx1c2UgaHJlZj0iI2NhciIgeD0iNjgiIHk9IjEwMCIvPgo8ZyBmaWxsPSIjYzBjNGZmIiBzdHJva2U9IiNmYWZhZmYiPjxwYXRoIGQ9Ik00MiAzMHYyMW0tNi0xNHY5TTE3OSAzdjIwbS01LTE4djkiLz48L2c+CjwvZz48L3N2Zz4K') no-repeat right -7px bottom -2px;background-size:auto 95%;border-radius:12px;padding:15px 16px;margin:calc(var(--gap)*.84) 0 var(--gap);position:relative;overflow:hidden}.hub:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#eeefff 34%,#eeefff00 76%);pointer-events:none}.hub>*{position:relative}.hubplace{gap:6px;font-weight:600;color:#4e4ba3;font-size:13px}.hubplace .ico{width:16px}.biginput{gap:6px;margin-top:6px;cursor:text}.biginput input{font:700 30px/1.1 Arial;letter-spacing:-1px;width:3ch}.biginput span{font-size:12px;color:#61638c;white-space:nowrap}.biginput .ico{width:12px;color:#6565bd}
+.inputs{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--gap)*.72) 12px;font-size:13px;color:#505973;font-weight:500}.inputs>*{min-width:0}.inputs .full{grid-column:1/-1}.num{margin-top:7px;border:1px solid #dfe2ec;border-radius:8px;height:39px;justify-content:center;gap:3px;font-size:14px;font-weight:550;color:var(--ink);overflow:hidden}.num:focus-within,.composer:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px #5752ec0f}.num button{color:#788198;flex:1;min-width:20px;height:100%}.num button:hover{background:var(--light);color:var(--accent)}.num .ico{width:15px}.num input{width:3ch;font:600 15px Arial;text-align:center}.num span{font-size:12px;color:#80889b;font-weight:400}.num.budget,.times{padding:0 12px;gap:10px}.budget b{font-weight:500;color:var(--grey)}.budget input{flex:1;text-align:left}.times .ico{color:#828ba3}.times input{width:100%;font-size:14px;letter-spacing:0;font-weight:550}.times span{color:#acb2c3}
+.parkhead{padding-top:var(--gap);margin-top:calc(var(--gap)*1.1);border-top:1px solid var(--border)}#lots{margin:6px 0 var(--gap)}.lot{display:flex;gap:11px;align-items:center;padding:clamp(12px,1.85vh,25px) 0;border-bottom:1px solid #f0f1f7}.lot:last-child{border:none}.letter{width:30px;height:30px;background:color-mix(in srgb,var(--color) 10%,white);color:var(--color);display:inline-grid;place-items:center;border-radius:8px;font:bold 14px Arial;flex:none}.lot>div{flex:1;min-width:0}.lot .name{font-weight:600;font-size:13px;gap:4px}.lot .name .ico{width:13px;height:13px;color:#9198af}.lot .meta{color:#7e889d;font-size:12px;margin-top:3px;display:flex;gap:6px;align-items:center}.switch{position:relative;background:#daddE8;border-radius:30px;width:32px;height:19px;flex:none}.switch:before{content:'';position:absolute;top:3px;left:3px;width:13px;height:13px;background:white;border-radius:100%;transition:transform .14s;box-shadow:0 1px 2px #48417f15}.switch[aria-checked=true]{background:var(--accent)}.switch[aria-checked=true]:before{transform:translateX(13px)}.danger,.lot .danger{color:#d95745}.lot.off>div,.lot.off>.letter{opacity:.5}#geo{width:100%;margin-top:auto;font-size:13px;color:#5052c4}
+.center{display:flex;flex-direction:column;min-width:0;min-height:0}.mapwrap{position:relative;flex:1;min-height:0;overflow:hidden}#map{position:absolute;inset:0}.mapTools{position:absolute;left:18px;right:18px;top:18px;display:flex;gap:10px;justify-content:space-between;pointer-events:none}.float,.loc{pointer-events:auto;background:white;box-shadow:0 2px 9px #1b2b4b16,0 0 1px #152b5033;height:40px;border-radius:10px;font-weight:550;font-size:13px}.float button,button.float{height:40px;padding:0 13px}.float .sep{width:1px;height:17px;background:#e0e2ec}.float .ico{width:16px}.float #incident .ico,.float #clear,.float button.hot{color:#dd6648}.float #sync,.float#sync{color:var(--accent)}.loc{position:absolute;bottom:34px;left:18px;height:33px;font-size:12px;padding:0 12px;gap:6px;color:#424c66}.loc .ico{width:14px}
+#mapHint,#toast{position:fixed;z-index:9;left:50%;transform:translateX(-50%);line-height:1.65;padding:9px 16px;color:white;background:#1b2543f5;box-shadow:0 6px 20px #0f1a4021;border-radius:9px;font-size:13px;pointer-events:none;text-align:center}#mapHint{position:absolute;top:72px;max-width:94%;width:max-content}#toast{bottom:38px;max-width:93%}
+.player{background:white;border-top:1px solid #e9ecf3;padding:22px clamp(20px,2vw,35px) 18px;min-height:136px;box-shadow:0 -3px 14px #29417409}.playtop .inline{gap:17px}#play .ico{fill:currentColor;stroke-width:1;width:15px}#rewind{color:#727e96}#clock{font:650 22px Arial;letter-spacing:-.5px}#counter{color:#778098;font-size:13px}#counter b{font-size:15px;color:#303a54}#speed{background:#f4f5f9;padding:6px 9px;border-radius:7px;font-size:13px;color:#52607a}#speed .ico{width:12px;transform:rotate(90deg)}.track{margin-top:16px;position:relative}#timeline{appearance:none;cursor:pointer;width:100%;border-radius:4px;height:6px;display:block;background:linear-gradient(90deg,var(--accent) var(--fill,0%),#e9ebf3 var(--fill,0%));margin:0}#timeline::-webkit-slider-thumb{appearance:none;width:15px;height:15px;border:3px solid var(--accent);border-radius:50%;background:white;box-shadow:0 2px 5px #19146422}#ticks{display:flex;justify-content:space-between;margin-top:10px;font-size:12px;color:#80889e}#ticks span:first-child{color:var(--accent)}
+#source{font-size:11px;border:1px solid var(--border);border-radius:5px;padding:2px 7px}.result{margin:calc(var(--gap)*1.15) 0 var(--gap);display:flex;align-items:center;gap:clamp(17px,1.8vw,34px)}#ring{position:relative;width:clamp(102px,8vw,130px);aspect-ratio:1;text-align:center;display:grid;place-items:center}#ring svg{inset:0;position:absolute;transform:rotate(-90deg);width:100%;height:100%;fill:none;stroke:#eeeff7;stroke-width:10px}#ring #arc{stroke:var(--accent);stroke-linecap:round;transition:stroke-dasharray .4s}#ring strong{font:700 29px Arial;letter-spacing:-1px}#ring b{font-size:15px}#ring span{display:block;font-size:12px;color:var(--grey)}.lead{font-size:13px;color:var(--grey)}.lead span:first-child{display:block}.lead strong{display:inline-block;font:700 34px/1.3 Arial;color:var(--ink);letter-spacing:-1px;margin-right:3px}#gap{color:#dc7930;font-size:12px;font-weight:500}#gap.ok{color:#009881}.metrics{display:grid;grid-template-columns:1.07fr 1fr;background:#f6f7fb;padding:14px 16px;border-radius:10px;font-size:12px;color:#757e95}.metrics>div:nth-child(2){padding-left:20px;border-left:1px solid #e3e6f0}.metrics b{margin-top:4px;font:600 19px Arial;display:block;color:#272f4a;letter-spacing:-.5px}.allocation{margin:calc(var(--gap)*1.15) 0}.allocation button{font-size:12px;color:#778299;gap:2px}.allocation button:hover{color:var(--accent)}.allocation button .ico{width:13px}.distribution{margin-top:clamp(10px,1.6vh,19px);font-size:13px;display:flex;align-items:center;gap:10px}.distribution .dot{width:8px;height:8px;background:var(--color);border-radius:50%}.distribution .place{font-weight:500;white-space:nowrap}.distribution .bar{flex:1;height:6px;border-radius:6px;background:#eef0f6;overflow:hidden}.bar span{display:block;border-radius:5px;height:100%;background:var(--color);transition:width .25s}.distribution b{width:48px;text-align:right;font-weight:600}.advice{background:linear-gradient(120deg,#f5f3ff,#f0f3ff);border-radius:11px;padding:15px;font-size:13px;line-height:1.7;color:#4b5174;margin-bottom:var(--gap)}.advice .inline{font-size:14px;color:#4f48d5}.advice .ico{width:16px}.advice p{margin:6px 0 0}#boost{color:var(--accent);font-weight:600;margin-top:9px;font-size:13px}.chat{margin-top:auto}.chips{gap:6px;flex-wrap:wrap;margin-bottom:10px}.chips button{font-size:11px;color:#626c85;padding:5px 8px;border:1px solid #e1e5ef;border-radius:7px}.chips button:hover{color:var(--accent);background:var(--light)}.composer{border:1px solid #daddE9;box-shadow:0 2px 6px #263a6c05;border-radius:11px;padding:12px 12px 10px}.composer textarea{width:100%;resize:none;font-size:13px;line-height:1.7;display:block;height:46px}.composer textarea::placeholder{color:#969eb2}.composer .line{margin-top:6px;font-size:11px;color:#8c94ab}.composer span .ico{width:13px;color:#7166f3}#send{height:29px;width:29px;border-radius:8px;padding:0}#send .ico{stroke-width:2.3}#reply{margin-bottom:9px;font-size:12px;color:#585bb8}
+#source.online{color:#078a75;background:#ecfaf6;border-color:#dcf7ee}
+dialog{width:min(92vw,660px);max-height:91vh;border:none;box-shadow:0 18px 70px #17204335;border-radius:18px;padding:0;color:var(--ink);overflow:hidden}dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#13193050;backdrop-filter:blur(4px)}dialog.wide{width:min(94vw,920px)}dialog.small{width:min(92vw,450px)}.modal-head{border-bottom:1px solid var(--border);padding:17px 24px}.modal-head h2{gap:9px;font-size:17px}.modal-head h2>.ico{color:var(--accent)}#close{padding:7px;background:#f5f6fa;border-radius:8px}#modalContent{overflow:auto;padding:22px 24px 24px;line-height:1.75}#modalContent p{color:#616b83;font-size:14px}#modalContent input{height:40px;background:#fff;padding:0 12px;border:1px solid #dce0ed;border-radius:8px}#modalContent input:focus{border-color:var(--accent)}.formset{display:grid;gap:18px}.formset label,.formset input{display:block;width:100%}.formset input{margin-top:5px}.searchbar{margin:20px 0}.searchbar input{flex:1}.found,.notebox{background:#f5f6ff;border-radius:12px;padding:14px 18px}.found b{font-size:16px}.found strong{color:var(--accent);display:block;margin:6px 0;letter-spacing:.3px}.guide h3{color:#4846bf;margin-bottom:5px}.guide p+h3{margin-top:19px}.notebox{margin:18px 0 10px}.tabs,.routefooter{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.tabs button{border-radius:9px;padding:6px 11px;border:1px solid var(--border)}.tabs .chosen{color:var(--accent);border-color:#b1b4ff;background:#fafaff}.amap{display:block;width:100%;height:min(52vh,490px);background:#f3f4fb;border:0;border-radius:12px;margin:19px 0}.routefooter{margin-bottom:12px}.routefooter a{margin-right:auto;color:var(--accent)}#manualTime{width:71px}table{width:100%;border-spacing:0;font-size:13px;white-space:nowrap;text-align:left}td,th{padding:10px;border-bottom:1px solid var(--border)}th{font-weight:500;background:#f5f7fc;color:#67738e;position:sticky;top:0}.scrolltable{max-height:51vh;overflow:auto;margin-top:16px}.foot{margin-top:22px}.reportcap{background:linear-gradient(120deg,#f2f3ff,#eceffe);padding:17px 22px;border-radius:12px;color:#656b86}.reportcap small{letter-spacing:.8px;color:var(--accent);font-weight:600}.reportcap h2{margin:3px 0;font-size:22px;color:var(--ink)}.summary{display:flex;align-items:center;justify-content:space-between;margin:18px 4px;font-size:13px;color:var(--grey)}.summary b{font:600 18px Arial;color:var(--ink);margin-left:6px}
+@media(max-height:850px){:root{--gap:17px}.topbar{height:62px}main{height:calc(100dvh - 62px)}.hub{padding:12px 14px}.lot{padding:12px 0}.metrics{padding:12px 15px}.player{padding-top:17px;min-height:122px}.advice{padding:12px 14px}.num{height:36px}.distribution{margin-top:10px}.composer{padding:10px}.chips button{padding:4px 7px}}
+@media(max-height:790px){:root{--gap:14px}.hub{padding:10px 13px}.biginput{margin-top:2px}.lot{padding:10px 0}.advice{padding:11px 13px}.metrics{padding:10px 14px}.advice p,#boost{margin-top:5px}.chips{margin-bottom:7px}.result{margin:14px 0}#ring{width:96px}.num{height:34px;margin-top:5px}.allocation{margin:14px 0}.distribution{margin-top:8px}.composer textarea{height:40px;line-height:1.5}.composer .line{margin-top:4px}}
+@media(max-width:1360px){:root{--pad:18px}.subtitle{font-size:13px}.topbar{padding:0 20px}.mapTools{left:13px;right:13px;top:14px}.float button,button.float{padding:0 10px;font-size:12px;gap:5px}.chips{gap:5px}.chips button{padding:5px 6px}.lot{gap:8px}.lot .meta{font-size:11px}}
+@media(max-width:1140px){:root{--pad:14px}.subtitle{display:none}.mapTools{flex-wrap:wrap}.tools{gap:13px}main{grid-template-columns:247px minmax(0,1fr) 282px}.float button{padding:0 8px;font-size:12px}.num{gap:1px}.playtop .inline{gap:10px}.player{padding-left:14px;padding-right:14px}#clock{font-size:18px}.hub{background-size:auto 82%}.metrics b{font-size:17px}.lot .meta{font-size:11px}.inputs{column-gap:8px}#ring{width:96px}.chips button{padding:4px 5px}}
+@media(max-width:980px){.sandbox{display:none}main{height:auto;display:grid;grid-template-columns:1fr 1fr;overflow:visible}.center{grid-area:1/1/2/3;height:74vh;min-height:600px}.left{grid-area:2/1}.right{grid-area:2/2}aside{overflow:visible;--pad:23px}.topbar{position:sticky;top:0}.player{padding:16px 22px}.mapTools{left:16px;right:16px}.float button{padding:0 12px}.chips{flex-wrap:wrap}}
+@media(max-width:680px){main{display:flex;flex-direction:column}nav,.subtitle{display:none}.topbar{height:56px;padding:0 14px}.tools{gap:13px}.brand{font-size:20px}.brand img{width:30px;height:30px}.dark{font-size:12px;height:33px;padding:0 11px}.center{height:68vh;min-height:474px;order:-2}.right{order:-1;border-bottom:7px solid var(--bg)}.player{min-height:105px;padding:11px 14px 8px}.playtop .inline{gap:7px}#counter{font-size:11px}#counter b{font-size:12px}#play{font-size:12px;padding:0 8px;height:34px}#clock{font-size:16px}#speed{padding:3px 6px;gap:0}.mapTools{left:8px;right:8px;top:8px;gap:5px}.float,.float button{height:35px}.float button{padding:0 7px;font-size:11px}.float .ico{display:none}.float button:first-child .ico{display:inline-block;width:13px}.loc{display:none}aside{--pad:20px;--gap:18px}#modalContent{padding:15px}.modal-head{padding:12px 15px}.tabs,.routefooter,.summary,.foot{flex-wrap:wrap;gap:8px}.tabs button{padding:3px;font-size:11px}.tabs .letter{width:20px;height:20px;font-size:10px}td,th{padding:6px;font-size:11px}.foot button{padding:0 8px}#toast{width:max-content}.hub{background-size:auto 100%}#mapHint{font-size:11px;top:51px}}
+@media print{body>header,body>main,#toast,.foot,#close{display:none!important}dialog[open],#modalContent,.scrolltable{position:static;display:block!important;height:auto;max-height:none;width:100%;max-width:none;overflow:visible;margin:0;padding:0;box-shadow:none}dialog::backdrop{background:white}body,html{overflow:visible;height:auto}tr{break-inside:avoid}}
+.br-map{overflow:hidden;isolation:isolate;background:#e9edf3;user-select:none;touch-action:none;cursor:grab;--m-ink:#162746;font-family:Inter,"PingFang SC","Microsoft Yahei",system-ui,sans-serif}
+.br-map:active{cursor:grabbing}
+.br-map.br-drawing,.br-map.br-drawing:active{cursor:crosshair}
+.br-map .br-layer{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.br-layer.br-live{visibility:hidden}
+.br-map.br-amap .br-live{visibility:visible}
+.br-map.br-amap .br-base{visibility:hidden}
+.br-map .br-controls{position:absolute;bottom:26px;right:16px;display:grid;gap:8px;cursor:auto}
+.br-map .br-controls>div{border:1px solid #e0e4eb;border-radius:10px;box-shadow:0 2px 7px #36456617;background:white;overflow:hidden}
+.br-map .br-controls button,.br-map .br-end{font-family:inherit;font-size:13px;cursor:pointer;box-shadow:none;margin:0;border:none;border-radius:0;display:flex;align-items:center;justify-content:center;line-height:1;background:white;color:#293b55;padding:0}
+.br-map .br-controls button{width:34px;height:34px}
+.br-map .br-controls button+button{border-top:1px solid #e5e8ef}
+.br-map .br-controls button:hover{background:#f2f6ff;color:#454fe7}
+.br-map .br-controls svg{width:17px;height:17px}
+.br-map .br-note{position:absolute;bottom:0;left:0;color:#5f7085;background:rgba(255,255,255,.84);font-size:10px;font-weight:500;letter-spacing:.1px;padding:4px 8px;line-height:1.1;border-radius:0 5px 0 0;pointer-events:none}
+.br-map.br-amap .br-note{left:auto;right:0;border-radius:5px 0 0 0}
+.br-map .br-label{position:absolute;top:0;left:0;display:flex;align-items:center;gap:9px;box-sizing:border-box;white-space:nowrap;font-family:inherit;font-size:13px;line-height:1.3;letter-spacing:-.2px;text-align:left;cursor:pointer;background:#fff;color:var(--m-ink);border:1px solid #fff;border-radius:11px;box-shadow:0 3px 14px rgba(28,46,76,.16),0 1px 3px rgba(28,46,76,.10);padding:8px 11px 8px 8px;pointer-events:auto}
+.br-map .br-label:after{content:"";position:absolute;bottom:-4px;width:9px;height:9px;left:var(--arrow,50%);background:inherit;transform:translateX(-50%) rotate(45deg);border-bottom-right-radius:2px}
+.br-map .br-label:hover{box-shadow:0 2px 14px #1e374537,0 0 0 2px var(--pin)}
+.br-map .br-label .br-badge{display:grid;place-items:center;background:var(--pin);width:29px;height:29px;border-radius:8px;font:700 16px/1 Arial,sans-serif;color:white}
+.br-map .br-label strong{display:block;font-size:13px;font-weight:650;overflow:hidden;text-overflow:ellipsis;max-width:140px;line-height:18px}
+.br-map .br-label small{margin-top:2px;display:block;font-weight:500;color:#76849c;font-size:11px;line-height:14px;letter-spacing:0;font-variant-numeric:tabular-nums}
+.br-map .br-label b{font-size:12px;color:var(--pin);font-weight:700}
+.br-map .br-label.br-disabled{background:#fff;color:#7f8a9f}
+.br-map .br-home{cursor:default;pointer-events:none;display:flex;gap:7px;align-items:center;padding:8px 12px;background:#182947;border-color:#182947;color:white;font-weight:600;border-radius:9px;box-shadow:0 4px 10px #19325033}
+.br-map .br-home svg{width:18px;height:18px}
+.br-map.br-drawing .br-label{pointer-events:none;opacity:.76}
+.br-map .br-help{display:flex;align-items:center;gap:12px;position:absolute;left:50%;bottom:28px;transform:translateX(-50%);border-radius:10px;color:#fff;background:#1c2a45f2;font-size:12px;font-weight:500;padding:9px 12px;line-height:1.35;cursor:auto;box-shadow:0 4px 18px #24304c22;white-space:nowrap}
+.br-map .br-help[hidden],.br-map .br-end[hidden]{display:none}
+.br-map .br-end{border-radius:6px;background:#fff;color:#202b48;font-size:12px;font-weight:650;padding:6px 9px}
+.br-map .br-scale{position:absolute;bottom:25px;left:16px;border:solid #485b72;border-width:0 1.6px 1.6px;height:6px;pointer-events:none;display:flex;justify-content:center;align-items:flex-end;font:600 10px/20px sans-serif;white-space:nowrap;color:#485b72;text-shadow:0 0 3px #fff,0 0 3px #fff}
+.br-map.br-compact .br-label{gap:6px;padding:6px 8px}
+.br-map.br-compact .br-badge{width:23px;height:23px;font-size:13px;border-radius:6px}
+.br-map.br-compact .br-label strong{font-size:11px;line-height:14px;max-width:102px}
+.br-map.br-compact .br-label small,.br-map.br-compact .br-label b{font-size:10px;line-height:12px}
+.br-map.br-compact .br-home{font-size:11px}
+.br-map.br-compact .br-help{font-size:11px;left:10px;transform:none}
+.br-map.br-compact .br-controls{bottom:24px;right:8px}
+.br-map.br-compact .br-controls button{height:28px;width:28px}
+.br-map .br-label.br-below:after{top:-4px;bottom:auto;transform:translateX(-50%) rotate(225deg)}
+.mapwrap:has(.loc) .br-map .br-scale{display:none}
+</style></head>
+<body><svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg"><!-- Lucide Icons, see LICENSE-Lucide.txt --><symbol viewBox="0 0 24 24" id="pic-cloud-rain">
+  <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242" />
+  <path d="M16 14v6" />
+  <path d="M8 14v6" />
+  <path d="M12 16v6" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-cloud-rain-wind">
+  <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242" />
+  <path d="m9.2 22 3-7" />
+  <path d="m9 13-3 7" />
+  <path d="m17 13-3 7" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-map-pin">
+  <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-map">
+  <path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" />
+  <path d="M15 5.764v15" />
+  <path d="M9 3.236v15" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-map-pinned">
+  <path d="M18 8c0 3.613-3.869 7.429-5.393 8.795a1 1 0 0 1-1.214 0C9.87 15.429 6 11.613 6 8a6 6 0 0 1 12 0" />
+  <path d="M4.474 15h-.197a1 1 0 0 0-.969.753l-1.097 4.35a1.5 1.5 0 0 0 1.444 1.898L20.344 22a1.5 1.5 0 0 0 1.446-1.897l-1.098-4.35a1 1 0 0 0-.969-.753h-.197" />
+  <circle cx="12" cy="8" r="2" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-clipboard-list">
+  <rect width="8" height="4" x="8" y="2" rx="1" ry="1" />
+  <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+  <path d="M12 11h4" />
+  <path d="M12 16h4" />
+  <path d="M8 11h.01" />
+  <path d="M8 16h.01" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-sliders-horizontal">
+  <path d="M10 5H3" />
+  <path d="M12 19H3" />
+  <path d="M14 3v4" />
+  <path d="M16 17v4" />
+  <path d="M21 12h-9" />
+  <path d="M21 19h-5" />
+  <path d="M21 5h-7" />
+  <path d="M8 10v4" />
+  <path d="M8 12H3" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-warehouse">
+  <path d="M18 21V10a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1v11" />
+  <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 1.132-1.803l7.95-3.974a2 2 0 0 1 1.837 0l7.948 3.974A2 2 0 0 1 22 8z" />
+  <path d="M6 13h12" />
+  <path d="M6 17h12" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-car-front">
+  <path d="m21 8-2 2-1.5-3.7A2 2 0 0 0 15.646 5H8.4a2 2 0 0 0-1.903 1.257L5 10 3 8" />
+  <path d="M7 14h.01" />
+  <path d="M17 14h.01" />
+  <rect width="18" height="8" x="3" y="10" rx="2" />
+  <path d="M5 18v2" />
+  <path d="M19 18v2" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-car">
+  <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2" />
+  <circle cx="7" cy="17" r="2" />
+  <path d="M9 17h6" />
+  <circle cx="17" cy="17" r="2" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-bus">
+  <path d="M8 6v6" />
+  <path d="M15 6v6" />
+  <path d="M2 12h19.6" />
+  <path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2s-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3" />
+  <circle cx="7" cy="18" r="2" />
+  <path d="M9 18h5" />
+  <circle cx="16" cy="18" r="2" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-users-round">
+  <path d="M18 21a8 8 0 0 0-16 0" />
+  <circle cx="10" cy="8" r="5" />
+  <path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-wallet">
+  <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" />
+  <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-clock-3">
+  <circle cx="12" cy="12" r="10" />
+  <path d="M12 6v6h4" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-circle-help">
+  <circle cx="12" cy="12" r="10" />
+  <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" />
+  <path d="M12 17h.01" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-circle-check">
+  <circle cx="12" cy="12" r="10" />
+  <path d="m16 9-5.5 5.5L8 12" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-circle-alert">
+  <circle cx="12" cy="12" r="10" />
+  <line x1="12" x2="12" y1="8" y2="12" />
+  <line x1="12" x2="12.01" y1="16" y2="16" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-list-filter">
+  <path d="M2 5h20" />
+  <path d="M6 12h12" />
+  <path d="M9 19h6" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-rotate-ccw">
+  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+  <path d="M3 3v5h5" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-rotate-cw">
+  <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
+  <path d="M21 3v5h-5" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-plus">
+  <path d="M5 12h14" />
+  <path d="M12 5v14" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-minus">
+  <path d="M5 12h14" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-chevron-down">
+  <path d="m6 9 6 6 6-6" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-chevron-right">
+  <path d="m9 18 6-6-6-6" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-chevrons-left">
+  <path d="m11 17-5-5 5-5" />
+  <path d="m18 17-5-5 5-5" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-arrow-left">
+  <path d="m12 19-7-7 7-7" />
+  <path d="M19 12H5" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-arrow-right">
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-arrow-up">
+  <path d="m5 12 7-7 7 7" />
+  <path d="M12 19V5" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-arrow-up-right">
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-arrow-down-right">
+  <path d="m7 7 10 10" />
+  <path d="M17 7v10H7" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-arrow-down">
+  <path d="M12 5v14" />
+  <path d="m19 12-7 7-7-7" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-download">
+  <path d="M12 15V3" />
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <path d="m7 10 5 5 5-5" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-x">
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-file-text">
+  <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-square-dashed-mouse-pointer">
+  <path d="M12.034 12.681a.498.498 0 0 1 .647-.647l9 3.5a.5.5 0 0 1-.033.943l-3.444 1.068a1 1 0 0 0-.66.66l-1.067 3.443a.5.5 0 0 1-.943.033z" />
+  <path d="M5 3a2 2 0 0 0-2 2" />
+  <path d="M19 3a2 2 0 0 1 2 2" />
+  <path d="M5 21a2 2 0 0 1-2-2" />
+  <path d="M9 3h1" />
+  <path d="M9 21h2" />
+  <path d="M14 3h1" />
+  <path d="M3 9v1" />
+  <path d="M21 9v2" />
+  <path d="M3 14v1" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-vector-square">
+  <path d="M17.055 4.533a24 24 0 0 0-10.11 0" />
+  <path d="M19.467 17.055a24 24 0 0 0 0-10.11" />
+  <path d="M4.533 6.945a24 24 0 0 0 0 10.11" />
+  <path d="M6.945 19.467a24 24 0 0 0 10.11 0" />
+  <circle cx="19" cy="19" r="2" />
+  <circle cx="19" cy="5" r="2" />
+  <circle cx="5" cy="19" r="2" />
+  <circle cx="5" cy="5" r="2" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-pentagon">
+  <path d="M10.83 2.38a2 2 0 0 1 2.34 0l8 5.74a2 2 0 0 1 .73 2.25l-3.04 9.26a2 2 0 0 1-1.9 1.37H7.04a2 2 0 0 1-1.9-1.37L2.1 10.37a2 2 0 0 1 .73-2.25z" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-route">
+  <path d="M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15" />
+  <circle cx="18" cy="19" r="3" />
+  <circle cx="6" cy="5" r="3" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-navigation">
+  <path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-navigation-2">
+  <path d="M5.43 20.9a1 1 0 0 1-1.36-1.28l7-17a1 1 0 0 1 1.85 0l7 17a1 1 0 0 1-1.35 1.28l-5.28-2.5a3 3 0 0 0-2.58 0z" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-sparkles">
+  <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+  <path d="M20 2v4" />
+  <path d="M22 4h-4" />
+  <circle cx="4" cy="20" r="2" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-zap">
+  <path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-columns-2">
+  <rect width="18" height="18" x="3" y="3" rx="2" />
+  <path d="M12 3v18" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-panel-right-close">
+  <rect width="18" height="18" x="3" y="3" rx="2" />
+  <path d="M15 3v18" />
+  <path d="m8 9 3 3-3 3" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-play">
+  <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-pause">
+  <rect x="14" y="3" width="5" height="18" rx="1" />
+  <rect x="5" y="3" width="5" height="18" rx="1" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-skip-back">
+  <path d="M17.971 4.285A2 2 0 0 1 21 6v12a2 2 0 0 1-3.029 1.715l-9.997-5.998a2 2 0 0 1-.003-3.432z" />
+  <path d="M3 20V4" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-skip-forward">
+  <path d="M21 4v16" />
+  <path d="M6.029 4.285A2 2 0 0 0 3 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-circle-parking">
+  <path d="M9 12h4a2 2 0 0 0 0-4H9.5a.5.5 0 0 0-.5.5V16" />
+  <circle cx="12" cy="12" r="10" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-pencil">
+  <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" />
+  <path d="m15 5 4 4" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-send-horizontal">
+  <path d="M22 12H6" />
+  <path d="M3.1 5.43a1 1 0 0 1 1.28-1.35l17 7a1 1 0 0 1 0 1.84l-17 7a1 1 0 0 1-1.28-1.35l2.5-5.28a3 3 0 0 0 0-2.58z" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-send">
+  <path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z" />
+  <path d="M20.7 3.3 9.34 14.66" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-check">
+  <path d="M20 6 9 17l-5-5" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-external-link">
+  <path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-triangle-alert">
+  <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+  <path d="M12 9v4" />
+  <path d="M12 17h.01" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-waves">
+  <path d="M2 12q2.5 2 5 0t5 0 5 0 5 0" />
+  <path d="M2 19q2.5 2 5 0t5 0 5 0 5 0" />
+  <path d="M2 5q2.5 2 5 0t5 0 5 0 5 0" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-cloud-lightning">
+  <path d="M6 16.326A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 .5 8.973" />
+  <path d="m13 12-3 5h4l-3 5" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-umbrella">
+  <path d="M12 13v7a2 2 0 0 0 4 0" />
+  <path d="M12 2v2" />
+  <path d="M20.992 13a1 1 0 0 0 .97-1.274 10.284 10.284 0 0 0-19.923 0A1 1 0 0 0 3 13z" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-scan">
+  <path d="M3 7V5a2 2 0 0 1 2-2h2" />
+  <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+  <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+  <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-search">
+  <path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-crosshair">
+  <circle cx="12" cy="12" r="10" />
+  <line x1="22" x2="18" y1="12" y2="12" />
+  <line x1="6" x2="2" y1="12" y2="12" />
+  <line x1="12" x2="12" y1="6" y2="2" />
+  <line x1="12" x2="12" y1="22" y2="18" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-locate-fixed">
+  <line x1="2" x2="5" y1="12" y2="12" />
+  <line x1="19" x2="22" y1="12" y2="12" />
+  <line x1="12" x2="12" y1="2" y2="5" />
+  <line x1="12" x2="12" y1="19" y2="22" />
+  <circle cx="12" cy="12" r="7" />
+  <circle cx="12" cy="12" r="3" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-focus">
+  <circle cx="12" cy="12" r="3" />
+  <path d="M3 7V5a2 2 0 0 1 2-2h2" />
+  <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+  <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+  <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-target">
+  <circle cx="12" cy="12" r="10" />
+  <circle cx="12" cy="12" r="6" />
+  <circle cx="12" cy="12" r="2" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-layers">
+  <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />
+  <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
+  <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-radar">
+  <path d="M19.07 4.93A10 10 0 0 0 6.99 3.34" />
+  <path d="M4 6h.01" />
+  <path d="M2.29 9.62a10 10 0 1 0 19.02-1.27" />
+  <path d="M16.24 7.76a6 6 0 1 0-8.01 8.91" />
+  <path d="M12 18h.01" />
+  <path d="M17.99 11.66a6 6 0 0 1-2.22 5.01" />
+  <circle cx="12" cy="12" r="2" />
+  <path d="m13.41 10.59 5.66-5.66" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-timer">
+  <line x1="10" x2="14" y1="2" y2="2" />
+  <line x1="12" x2="15" y1="14" y2="11" />
+  <circle cx="12" cy="14" r="8" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-timer-reset">
+  <path d="M10 2h4" />
+  <path d="M12 14v-4" />
+  <path d="M4 13a8 8 0 0 1 8-7 8 8 0 1 1-5.3 14L4 17.6" />
+  <path d="M9 17H4v5" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-banknote">
+  <rect width="20" height="12" x="2" y="6" rx="2" />
+  <circle cx="12" cy="12" r="2" />
+  <path d="M6 12h.01M18 12h.01" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-piggy-bank">
+  <path d="M11 17h3v2a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3a3.16 3.16 0 0 0 2-2h1a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1h-1a5 5 0 0 0-2-4V3a4 4 0 0 0-3.2 1.6l-.3.4H11a6 6 0 0 0-6 6v1a5 5 0 0 0 2 4v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1z" />
+  <path d="M16 10h.01" />
+  <path d="M2 8v1a2 2 0 0 0 2 2h1" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-shield-check">
+  <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+  <path d="m9 12 2 2 4-4" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-chart-no-axes-combined">
+  <path d="M12 16v5" />
+  <path d="M16 14.639V21" />
+  <path d="M20 10.656V21" />
+  <path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15" />
+  <path d="M4 18.463V21" />
+  <path d="M8 14.656V21" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-flag">
+  <path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-refresh-cw">
+  <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
+  <path d="M21 3v5h-5" />
+  <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
+  <path d="M8 16H3v5" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-settings-2">
+  <path d="M14 17H5" />
+  <path d="M19 7h-9" />
+  <circle cx="17" cy="17" r="3" />
+  <circle cx="7" cy="7" r="3" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-align-left">
+  <path d="M21 5H3" />
+  <path d="M15 12H3" />
+  <path d="M17 19H3" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-clipboard-check">
+  <rect width="8" height="4" x="8" y="2" rx="1" ry="1" />
+  <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+  <path d="m9 14 2 2 4-4" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-history">
+  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+  <path d="M3 3v5h5" />
+  <path d="M12 7v5l4 2" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-list-checks">
+  <path d="M13 5h8" />
+  <path d="M13 12h8" />
+  <path d="M13 19h8" />
+  <path d="m3 17 2 2 4-4" />
+  <path d="m3 7 2 2 4-4" />
+</symbol><symbol viewBox="0 0 24 24" id="pic-info">
+  <circle cx="12" cy="12" r="10" />
+  <path d="M12 16v-4" />
+  <path d="M12 8h.01" />
+</symbol></svg>
+<header class="topbar">
+  <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNDAgNDAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiIiB4MT0iMCIgeDI9IjEiIHkxPSIwIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzgxN2JmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzQzMzdkZSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cmVjdCB4PSIwIiB5PSIwIiByeD0iMTIiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgZmlsbD0idXJsKCNiKSIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjciPjxwYXRoIGQ9Ik0xMCAyM2E3LjUgNy41IDAgMSAxIDExLjMtOS42QTYuNSA2LjUgMCAxIDEgMzAgMjMiLz48cGF0aCBkPSJNMTUuOCAyMC41bC00LjUgOG0xMS4yLTgtNi4zIDExbTEzLTExLTQuNSA4Ii8+PC9nPjwvc3ZnPgo=" alt="" width="36" height="36">BeforeRain</div><span class="subtitle">雨前防损调度沙盘</span>
+  <nav><button class="active" id="overview"><i data-i="map"></i>调度沙盘</button><button id="batches"><i data-i="clipboard-list"></i>批次计划</button></nav>
+  <div class="tools"><a class="sandbox" target="_blank" rel="noopener noreferrer" href="http://36.140.247.61:18080/beforerain/">打开千舆联机版 ↗</a><button id="help" title="操作说明"><i data-i="circle-help"></i></button><button id="report" class="dark"><i data-i="file-text"></i>生成报告</button></div>
+</header>
+<main>
+  <aside class="left">
+    <div class="line heading"><h2><i data-i="sliders-horizontal"></i>资源配置</h2><button id="reset" class="muted"><i data-i="rotate-ccw"></i>重置</button></div>
+    <section class="hub">
+      <div class="hubplace"><i data-i="warehouse"></i>湖里库存中心</div>
+      <label class="biginput"><input type="number" min="1" max="10000" id="cars" aria-label="库存车辆" value="300"><span>辆待转移</span><i data-i="pencil"></i></label>
+    </section>
+    <div class="inputs">
+      <label>移车司机<div class="num"><button data-for="drivers" data-step="-1" aria-label="减少司机"><i data-i="minus"></i></button><input id="drivers" type="number" min="0" max="1000" value="15"><span>人</span><button data-for="drivers" data-step="1" aria-label="增加司机"><i data-i="plus"></i></button></div></label>
+      <label>接驳车<div class="num"><button data-for="shuttles" data-step="-1" aria-label="减少接驳"><i data-i="minus"></i></button><input id="shuttles" type="number" min="0" max="100" value="3"><span>辆</span><button data-for="shuttles" data-step="1" aria-label="增加接驳"><i data-i="plus"></i></button></div></label>
+      <label class="full">停车预算<div class="num budget"><b>¥</b><input id="budget" type="number" value="6000" min="0" max="1000000000"><span>元</span></div></label>
+      <div class="full"><div class="line">转移时间窗<small id="hours"></small></div><div class="num times"><i data-i="clock-3"></i><input type="time" aria-label="开始时间" id="start" value="14:00"><span>—</span><input type="time" aria-label="截止时间" id="end" value="18:00"></div></div>
+    </div>
+    <div class="line parkhead"><h3>接收停车场</h3><small id="seats"></small></div>
+    <div id="lots"></div>
+    <button id="geo" class="outline"><i data-i="search"></i>千舆 · 核验候选地址</button>
+  </aside>
+  <div class="center">
+    <div class="mapwrap">
+      <div id="map"></div>
+      <div class="mapTools">
+        <div class="float"><button id="draw"><i data-i="vector-square"></i>绘制风险区</button><div class="sep"></div><button id="incident"><i data-i="waves"></i>模拟积水</button><button id="clear" hidden><i data-i="x"></i>清除积水</button></div>
+        <div class="float"><button id="sync" hidden>高德地图</button><button id="routes" title="高德地图路线复核"><i data-i="route"></i>高德路线复核</button></div>
+      </div>
+      <div id="mapHint" hidden></div>
+      <div class="loc"><i data-i="map-pin"></i>厦门市 · 湖里区</div>
+    </div>
+    <section class="player">
+      <div class="line playtop"><div class="inline"><button id="play" class="primary"><i data-i="play"></i>开始推演</button><button id="rewind" title="回到起点"><i data-i="rotate-ccw"></i></button><strong id="clock">14:00</strong></div><div class="inline"><span id="counter">已抵达 <b>0</b> / 300 辆</span><button id="speed" title="切换推演倍速">1×<i data-i="chevron-right"></i></button></div></div>
+      <div class="track"><input aria-label="推演时间轴" type="range" min="0" max="1000" value="0" id="timeline"><div id="ticks"></div></div>
+    </section>
+  </div>
+  <aside class="right">
+    <div class="line heading"><h2><i data-i="sparkles"></i>决策助手</h2><small id="source">情景测算</small></div>
+    <div class="result"><div id="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"></circle><circle id="arc" cx="60" cy="60" r="52" pathLength="100"></circle></svg><div><strong id="rate">85</strong><b>%</b><span>完成率</span></div></div>
+      <div class="lead"><span>预计按时转移</span><strong id="moved">255</strong> <span>辆</span><div id="gap"></div></div>
+    </div>
+    <div class="metrics"><div><span>预计停车费</span><b id="cost"></b></div><div><span>末批抵达</span><b id="finish"></b></div></div>
+    <section class="allocation"><div class="line"><h3>车辆分配</h3><button id="detail">查看批次 <i data-i="chevron-right"></i></button></div><div id="dist"></div></section>
+    <div class="advice"><div class="inline"><i data-i="zap"></i><b id="adTitle">调度建议</b></div><p id="adText"></p><button id="boost"></button></div>
+    <div class="chat">
+      <div id="reply" hidden></div>
+      <div class="chips"><button data-command="增加2名司机">+2 名司机</button><button data-command="预算改为4000元">预算 4000 元</button><button data-command="延长30分钟">延长 30 分钟</button></div>
+      <div class="composer"><textarea aria-label="输入调度指令" id="prompt" rows="2" placeholder="输入调度指令，如“增加 4 名司机，18 点前完成转移”"></textarea><div class="line"><span><i data-i="sparkles"></i>自然语言指令 · 本地解析</span><button id="send" aria-label="发送指令" class="primary"><i data-i="arrow-up"></i></button></div></div>
+    </div>
+  </aside>
+</main>
+<dialog id="modal"><div class="modal-head line"><h2 id="modalTitle"></h2><button id="close" aria-label="关闭"><i data-i="x"></i></button></div><div id="modalContent"></div></dialog>
+<div id="toast" hidden></div>
+<script type="module">/* BeforeRain — 自绘演练示意背景，不请求第三方瓦片。
+ * 有高德 JS API 配置时，使用原生地图和像素/经纬度变换，保留法定署名。 */
+(function(){
+  'use strict'
+  const center=[118.1425,24.5098]
+  const sx=.0000607, sy=.0000555
+  const world=([x,y])=>[(x-center[0])/sx,(center[1]-y)/sy]
+  const geo=([x,y])=>[center[0]+x*sx,center[1]-y*sy]
+  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v))
+  const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])
+  const mix=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]
+  const colors=['#5057eb','#00a88c','#ee872c']
+  const routes=[
+    [[0,0],[-6.6,-30.6],[-120,-56],[-188,-90],[-217.5,-156.8],[-224,-207.2],[-316.3,-227]],
+    [[0,0],[13.2,52.3],[145,77.5],[173,-18],[224,-77.5],[229,-176.6],[333,-180],[394,-204],[407,-268.5]],
+    [[0,0],[-31.3,108.1],[-56,149.5],[-66,209],[89,238],[186,232],[267,252],[333,290]]
+  ]
+  function path(points,close=false){
+    const p=new Path2D()
+    points.forEach(([x,y],i)=>i?p.lineTo(x,y):p.moveTo(x,y))
+    if(close)p.closePath()
+    return p
+  }
+  function stroke(c,p,color,width,dash=[]){
+    c.strokeStyle=color;c.lineWidth=width;c.setLineDash(dash);c.stroke(p)
+    if(dash.length)c.setLineDash([])
+  }
+  function fill(c,p,color){c.fillStyle=color;c.fill(p)}
+  function dot(c,[x,y],r,color,border=0,bc='#fff'){
+    c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=color;c.fill()
+    if(border){c.lineWidth=border;c.strokeStyle=bc;c.stroke()}
+  }
+  function caption(c,x,y,s,size=11,color='#8391a7',rotation=0,weight=500,halo='#f7faffdb'){
+    c.save();c.translate(x,y);c.rotate(rotation)
+    c.font=weight+' '+size+'px "PingFang SC","Microsoft Yahei",sans-serif'
+    c.textBaseline='middle';c.textAlign='center';c.strokeStyle=halo;c.lineWidth=2.8
+    c.strokeText(s,0,0);c.fillStyle=color;c.fillText(s,0,0);c.restore()
+  }
+  // 分区生成街区、建筑轮廓和次干路。固定种子保证缩放时路网细节不漂移。
+  function district(c,ring,angle,seed){
+    c.save();c.clip(path(ring,true));c.rotate(angle)
+    const rnd=()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296)
+    const corners=ring.map(([x,y])=>[x*Math.cos(angle)+y*Math.sin(angle),y*Math.cos(angle)-x*Math.sin(angle)])
+    const xs=corners.map(p=>p[0]),ys=corners.map(p=>p[1])
+    const [x0,y0,x1,y1]=[Math.min(...xs)-30,Math.min(...ys)-30,Math.max(...xs)+30,Math.max(...ys)+30]
+    const range=(lo,hi,size)=>{const a=[];while(lo<hi+size*1.5){a.push(lo);lo+=size*(.57+rnd()*.88)}return a}
+    const vx=range(x0,x1,81),vy=range(y0,y1,65)
+    for(let i=1;i<vx.length;i++)for(let j=1;j<vy.length;j++){
+      const x=vx[i-1],y=vy[j-1],w=vx[i]-x,h=vy[j]-y
+      c.fillStyle=['#e7ebf1','#edf0f4','#e8edf2','#e9edf3','#e7ecf1','#e8ecf2','#e9eef2','#e9edf4','#daeade','#f1eded'][Math.floor(rnd()*10)]
+      c.fillRect(x,y,w,h)
+      const wx=w/Math.max(1,Math.round(w/(13+rnd()*14))),hy=h/Math.max(1,Math.round(h/(13+rnd()*13)))
+      for(let a=x;a<x+w-1;a+=wx)for(let b=y;b<y+h-1;b+=hy){
+        if(rnd()>.15){
+          c.fillStyle=rnd()>.42?'rgba(203,213,225,.43)':'rgba(214,222,233,.56)'
+          c.fillRect(a+4,b+4,wx-8,(hy-7)*(.42+rnd()*.54))
+          if(wx>14&&rnd()>.64)c.fillRect(a+4,b+4,wx/3,hy-8)
+        }
+        if(a>x&&rnd()>.2){c.fillStyle='#f6f8fa';c.fillRect(a-1,b,2,hy)}
+        if(b>y&&rnd()>.16){c.fillStyle='#fbfcfd';c.fillRect(a,b-1,wx,2)}
+      }
+    }
+    for(const x of vx)stroke(c,path([[x,y0],[x,y1]]),'#fff',3+rnd()*3)
+    for(const y of vy)stroke(c,path([[x0,y],[x1,y]]),'#fff',3+rnd()*3)
+    c.restore()
+  }
+  const greens=[
+    'M-472 18 Q-433 -32 -382 -7 Q-363 18 -317 15 C-235 -6 -242 55 -207 79 L-231 118 Q-294 118 -318 175 Q-347 193 -384 162 Q-389 103 -451 122 Q-496 103 -472 18Z',
+    'M-407 47 Q-382 17 -357 36 C-315 17 -304 34 -285 61 Q-286 93 -344 126 Q-381 146 -387 94Z',
+    'M-219 -313 L-144 -303 Q-118 -255 -167 -227 L-201 -233Z',
+    'M-129 313 Q-72 315 -5 358 Q31 371 7 424 L-55 485 L-202 470 Q-259 402 -201 350Z',
+    'M-577 -225 L-522 -249 Q-476 -218 -502 -186 L-592 -142Z',
+    'M21 -200 L53 -222 L140 -194 Q156 -129 118 -115 L57 -122Z',
+    'M244 -152 Q271 -173 294 -167 L309 -131 Q328 -97 304 -81 Q253 -75 247 -103Z',
+    'M352 377 C278 312 391 214 400 163 Q425 93 522 79 L591 289 Q506 432 352 377Z',
+    'M-9 183 L12 115 L74 140 L37 196Z',
+    'M-695 274 C-638 265 -605 301 -547 274 C-462 278 -475 341 -429 393 L-558 492 L-680 468Z',
+    'M-591 -550 L-230 -535 L-233 -464 L-523 -406Z',
+    'M83 407 Q154 377 193 404 L226 473 L85 486Z',
+    'M-879 -108 L-803 -108 L-779 53 L-823 68Z'
+  ]
+  const bays=[
+    'M -2000 -1700 L 2100 -1700 L2100 1220 L1300 1060 Q1006 531 934 193 L811 45 Q775 -23 679 -3 Q619 4 587 -32 Q547 -62 523 -48 L473 -50 Q453 -21 476 4 Q484 16 521 33 L499 69 Q431 52 405 7 Q391 -9 359 4 Q309 9 299 -46 Q286 -78 326 -96 Q359 -108 351 -138 L389 -157 Q412 -153 401 -124 Q393 -99 429 -102 Q496 -109 485 -151 Q486 -184 518 -216 L494 -265 L450 -274 L465 -352 L354 -384 L283 -423 L99 -460 L-60 -492 L-125 -545 L-445 -604 L-722 -690 L-762 -623 L-838 -645 L-865 -630 L-940 -589 L-923 -553 L-983 -506 L-1007 -363 L-1098 -321 L-1182 127 L-1287 216 L-1326 752 L-2000 777Z',
+    'M436 154 Q467 118 489 154 Q554 155 536 203 Q526 251 552 278 Q572 333 517 323 Q466 299 440 354 Q388 392 370 331 Q362 302 399 281 L416 223 Q383 197 436 154Z',
+    'M-268 -380 Q-238 -381 -230 -355 L-232 -315 Q-283 -314 -288 -349Z',
+    'M-299 39 Q-245 38 -258 68 Q-292 100 -311 88 Q-323 73 -299 39Z',
+    'M257 -151 L287 -155 Q316 -112 283 -100 L259 -109Z',
+    'M62 -173 Q108 -198 111 -155 L99 -139 L66 -146Z'
+  ]
+  const major=[
+    'M-1284 -354 L-1073 -302 L-482 -263 L-316 -227 L-224 -207 L-118 -192 L-12 -193 L106 -215 L223 -237 L407 -269 L523 -283 L1310 -230',
+    'M-1172 93 L-732 -37 C-515 -98 -479 -83 -351 -59 L-249 -77 L-188 -90 L-120 -56 L-7 -31 L173 -18 L344 40 L475 71 L632 92 L781 41 L1450 -132',
+    'M-1070 -5 L-593 -164 L-362 -144 L-217 -157 L-78 -116 L10 -98 L224 -77 L392 -42 L788 247 L1257 239',
+    'M-866 426 Q-775 212 -592 177 L-472 138 L-230 119 L-118 126 L-56 150 L69 185 L260 171 L350 142 L575 135 L1198 406',
+    'M-1136 327 L-689 272 L-384 276 L-218 221 L-66 209 L89 238 L186 232 L267 252 L333 290 Q348 319 353 379 L478 570 L860 846',
+    'M-664 -930 L-572 -446 Q-535 -359 -530 -254 L-482 -68 L-472 138 L-427 238 L-396 577 L-288 912',
+    'M-337 -736 L-327 -397 L-316 -227 L-362 -144 L-351 -59 L-318 12 Q-258 32 -230 119 L-218 221 L-123 299 L-49 652',
+    'M-241 -724 L-223 -390 L-224 -207 L-217 -157 L-188 -90 L-134 6 L-118 126 L-141 307 L-181 582',
+    'M-94 -644 L-60 -418 L-29 -291 L-7 -31 L0 0 L-31 108 L-56 150 L-66 209 L-70 298 L-19 621',
+    'M108 -556 L117 -273 L151 -106 L173 -18 L145 78 L133 117 L119 191 L89 238 L73 440 L121 784',
+    'M280 -646 L242 -393 L229 -177 L224 -77 L173 -18 L226 59 L260 171 L267 252 L299 409 L312 727',
+    'M492 -678 L463 -487 L407 -269 L394 -204 L389 -147 L344 40 L350 142 L310 225 L333 290 L315 396 L344 704',
+    'M-406 397 L-252 331 L-70 298 L95 338 L299 409 L706 478 L939 476',
+    'M-134 6 L13 52 L145 78 L226 59 L344 40',
+    'M-578 -360 L-327 -397 L-70 -320 L100 -310 L243 -378',
+    'M-351 -59 L-134 6 L-31 108 L13 52 L0 0',
+    'M-354 266 L-318 175 L-230 119 L-188 -90 L-127 -285 L-80 -332',
+    'M-224 -207 L-147 -252 L-29 -291 L65 -241 L229 -177 L333 -180 L394 -204'
+  ]
+  const expressways=[
+    'M-1252 -443 C-927 -369 -828 -275 -615 -288 L-504 -303 C-382 -348 -186 -321 -101 -290 C-38 -262 7 -244 86 -251 L350 -295 C461 -324 512 -248 525 -188 Q603 204 650 343 L773 1021',
+    'M-1050 609 L-627 340 L-510 239 Q-408 157 -342 197 Q-266 243 -176 258 L105 305 Q152 318 192 301 L245 278 Q284 257 283 197 L283 34 Q280 -8 294 -41 L353 -293 L370 -480',
+    'M-575 -832 Q-468 -514 -437 -326 L-407 -131 Q-396 -66 -353 -47 L-127 37 Q-58 61 -16 73 L112 99 Q163 114 246 120 L387 105 Q506 95 673 47 L972 -88'
+  ]
+  function landscape(c,z){
+    c.lineJoin='round';c.lineCap='round'
+    c.fillStyle='#e9eef3';c.fillRect(-2400,-2000,4800,4000)
+    district(c,[[-1330,-850],[-326,-850],[-316,-227],[-362,-144],[-350,-59],[-740,-38],[-1260,153]],.225,8)
+    district(c,[[-330,-850],[244,-850],[229,-177],[225,-77],[-3,-31],[-188,-90],[-351,-59],[-362,-144],[-316,-227]],.178,456)
+    district(c,[[244,-747],[1400,-750],[1333,256],[673,49],[280,110],[224,-77],[229,-177]],-.152,555)
+    district(c,[[-1360,92],[-739,-39],[-352,-59],[-188,-90],[-121,-56],[-7,-31],[-31,108],[-56,150],[-66,209],[-219,221],[-386,276],[-1310,357]],-.253,403)
+    district(c,[[-7,-31],[225,-77],[278,119],[281,221],[246,281],[105,306],[-66,209],[-56,150],[-31,109]],.229,12)
+    district(c,[[279,107],[668,49],[1240,180],[1212,858],[300,854],[332,288],[275,239]],.32,105)
+    district(c,[[-1300,331],[-386,276],[-219,221],[-66,209],[105,306],[278,219],[335,285],[310,864],[-1351,864]],.142,121)
+    greens.forEach((d,i)=>fill(c,new Path2D(d),i%3===1?'#bfe3ce':'#cde9d9'))
+    stroke(c,new Path2D('M-475 56 Q-389 19 -315 85 T-222 82 M-338 21 C-399 -7 -411 127 -338 152 M-145 361 Q-45 331 -16 436 M-188 326 Q-179 379 -157 435 M418 134 Q369 225 370 293 M54 -154 L137 -187 M-536 -468 L-284 -492'),'#eff8ef',3)
+    for(const d of bays){const p=new Path2D(d);stroke(c,p,'#a9d5eb',4);fill(c,p,'#b5def1')}
+    // 高崎跑道和平行滑行道。
+    c.save();c.translate(-190,-426);c.rotate(.182)
+    c.fillStyle='#e0e5eb';c.fillRect(-306,-43,618,87)
+    c.fillStyle='#c3cedb';c.fillRect(-302,-22,598,15)
+    stroke(c,path([[-286,-14],[275,-14]]),'white',1,[5,6])
+    stroke(c,path([[-295,-20],[-267,18],[230,18],[275,-16]]),'#c9d2df',6)
+    for(let i=-258;i<266;i+=71)stroke(c,path([[i,-15],[i+14,19]]),'#c9d2df',5)
+    c.restore()
+    const streets=major.map(p=>new Path2D(p)).concat(routes.map(r=>path(r)))
+    streets.forEach(p=>stroke(c,p,'#d6dde6',11))
+    streets.forEach(p=>stroke(c,p,'white',8.8))
+    // 立交匝道
+    ;['M-441 -319 C-483 -364 -504 -296 -457 -298 L-413 -306 C-354 -315 -417 -366 -431 -324 L-441 -280 C-433 -236 -374 -269 -417 -291 L-460 -308',
+      'M283 82 Q270 139 243 122 C205 98 268 76 284 107 Q304 146 322 120 C347 84 297 72 286 116',
+      'M-53 64 Q10 62 -12 90 C-31 115 -69 89 -30 72 C8 56 -1 13 -26 35 Q-37 46 -17 75',
+      'M64 300 C-12 286 68 244 80 284 Q90 321 114 304 C158 269 88 261 76 311'].forEach(d=>{
+        const p=new Path2D(d);stroke(c,p,'#d6dfe7',7);stroke(c,p,'#fff',5)
+      })
+    expressways.forEach(d=>{
+      const p=new Path2D(d);stroke(c,p,'#d3dce6',16);stroke(c,p,'white',13.5)
+      stroke(c,p,'#f9e4af',9);stroke(c,p,'#fffdf8',1.5)
+    })
+    const t=(x,y,text,size=10.5,angle=0,color='#8996a7',weight=500)=>caption(c,x,y,text,clamp(size/z,size*.66,size*1.64),color,angle,weight)
+    ;[[-545,-33,'华 荣 路',-.17],[-404,-177,'华 光 路',.21],[-338,-300,'枋 钟 路',-.04],[-229,-34,'南 山 路',.36],[-253,231,'仙 岳 路',.3],[-143,144,'嘉 禾 路',1.67],[11,288,'仙 岳 路',.165],[80,102,'金 尚 路',.16],[283,37,'云 顶 北 路',1.56],[137,-196,'枋 湖 路',-.19],[157,45,'双 浦 路',-1.27],[365,106,'金 山 路',-.08],[-88,-162,'枋 湖 西 路',1.39],[-427,242,'湖 滨 东 路',1.44],[-54,377,'吕 岭 路',.19],[526,-115,'环 岛 干 道',1.39],[199,374,'金 边 路',.32],[282,-253,'枋 钟 路',-.18]].forEach(([x,y,s,a])=>t(x,y,s,10,a))
+    ;[[-345,68,'仙岳公园'],[-156,407,'莲花公园'],[75,-146,'枋湖公园'],[423,365,'湖边公园']].forEach(([x,y,s])=>t(x,y,s,11,0,'#568d74'))
+    ;[[454,-80,'五 缘 湾'],[472,234,'湖 边 水 库'],[633,-323,'厦  门  湾']].forEach(([x,y,s])=>t(x,y,s,12,0,'#5593ad',550))
+    ;[[-530,-126,'湖里街道'],[-387,205,'塘边'],[-121,-225,'高殿'],[-89,205,'江头街道'],[262,204,'金山街道'],[139,-71,'枋湖'],[2,-310,'高崎'],[-635,203,'东渡'],[381,-309,'钟宅'],[-345,345,'松柏'],[145,418,'莲前街道'],[570,172,'五通'],[-131,-444,'厦门高崎国际机场'],[-112,35,'禾山街道'],[195,147,'金尚社区']].forEach(([x,y,s])=>t(x,y,s,11.5,0,'#79889e',540))
+    t(-101,-116,'湖  里  区',16,0,'#70829a',600)
+    ;[[-55,-215,'枋湖客运站'],[-353,-72,'火炬高新区'],[-455,58,'湖里公园'],[-184,156,'SM 城市广场'],[63,369,'莲花中学'],[53,148,'中医院'],[236,-317,'禾山中学'],[408,42,'五缘湾湿地公园'],[589,-176,'五缘湾帆船港']].forEach(([x,y,s])=>{
+      dot(c,[x-(s.length*5+6)/Math.max(z,.6),y],3.2/Math.max(z,.6),'#a0afc3',1.5/Math.max(z,.6))
+      t(x,y,s,10.3,0,'#7e90aa')
+    })
+  }
+  // 检查整个折线，不仅检查终点。相切或沿多边形边缘行驶也视为受影响。
+  const orient=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])
+  function hits(line,poly){
+    if(poly.length<3)return false
+    let inside=false
+    const p=line[0]
+    for(let i=0,j=poly.length-1;i<poly.length;j=i++){
+      const a=poly[j],b=poly[i]
+      if((a[1]>p[1])!==(b[1]>p[1]) && p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0])inside=!inside
+      for(let n=1;n<line.length;n++){
+        const c=line[n-1],d=line[n]
+        if([0,1].some(k=>Math.max(a[k],b[k])<Math.min(c[k],d[k])||Math.max(c[k],d[k])<Math.min(a[k],b[k])))continue
+        if(orient(a,b,c)*orient(a,b,d)<=0&&orient(c,d,a)*orient(c,d,b)<=0)return true
+      }
+    }
+    return inside
+  }
+  const routeOf=(l,i)=>l.path?.length>1?l.path:l.coord?[center,l.coord]:routes[i%3].map(geo)
+  const pin=(l,i)=>l.blocked?'#e35558':l.enabled===false?'#8996a9':l.color||colors[i%3]
+  function pointAlong(points,at){
+    const lengths=points.map((p,i)=>i?dist(p,points[i-1]):0)
+    let d=at*lengths.reduce((a,b)=>a+b,0)
+    for(let i=1;i<points.length;i++){
+      const a=points[i-1],b=points[i],len=lengths[i]
+      if(len>0&&(d<=len||i===points.length-1))return [...mix(a,b,d/len),Math.atan2(b[1]-a[1],b[0]-a[0])]
+      d-=len
+    }
+    return [...points.at(-1),0]
+  }
+  function drawRoute(c,points,color,inactive,compact){
+    const line=path(points),w=compact?5:6
+    c.save()
+    if(inactive){
+      stroke(c,line,'#ffffffd6',6)
+      stroke(c,line,color,3.8,[7,7])
+    }else{
+      c.shadowColor='#283d6e38';c.shadowBlur=5;c.shadowOffsetY=1.5
+      stroke(c,line,'white',w+3.5)
+      c.shadowColor='transparent'
+      stroke(c,line,color,w)
+      const span=points.reduce((s,p,i)=>s+(i?dist(p,points[i-1]):0),0)
+      const n=clamp(Math.round(span/54),2,32)
+      for(let i=1;i<n;i++){
+        const [x,y,a]=pointAlong(points,i/n)
+        c.save();c.translate(x,y);c.rotate(a)
+        stroke(c,path([[-1.5,-2.2],[1.3,0],[-1.5,2.2]]),'#fff',1.65)
+        c.restore()
+      }
+    }
+    c.restore()
+  }
+  function drawVehicle(c,points,color,t){
+    const [x,y,a]=pointAlong(points,t)
+    c.save();c.translate(x,y);c.rotate(a)
+    c.shadowColor='#13274f4d';c.shadowBlur=5;c.shadowOffsetY=2
+    dot(c,[0,0],8.5,'white',2.2,color)
+    c.shadowColor='transparent'
+    fill(c,new Path2D('M6 0 L-4 4 L-2 0 L-4 -4 Z'),color)
+    c.restore()
+  }
+  function risk(c,points,draft){
+    if(points.length<1)return
+    const ring=path(points,points.length>=3)
+    if(points.length>2){
+      const xs=points.map(p=>p[0]),ys=points.map(p=>p[1])
+      const x0=Math.min(...xs),y0=Math.min(...ys),h=Math.max(...ys)-y0,x1=Math.max(...xs)
+      c.save();c.clip(ring)
+      fill(c,ring,'#fc536333')
+      for(let x=x0-h;x<x1;x+=9)stroke(c,path([[x,y0+h],[x+h,y0]]),'#df36472e',2)
+      c.restore()
+      if(!draft&&x1-x0>49&&h>34)caption(c,(x0+x1)/2,y0+h/2,'积水区',12,'#c13c4f',0,700,'#fff8f9ed')
+    }
+    stroke(c,ring,'#e5505e',2,draft?[6,5]:[])
+    if(draft)points.forEach((p,i)=>dot(c,p,i===0?6:4,'white',2.2,'#e5505e'))
+  }
+  function icon(d){
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>'
+  }
+  function createRainMap(root,options={}){
+    if(!root)throw Error('地图容器不存在')
+    root.classList.add('br-map')
+    if(getComputedStyle(root).position==='static')root.style.position='relative'
+    // 只插入自己的地图图层，允许调用方另放工具条。
+    const add=(tag,cls,parent=root)=>{
+      const el=document.createElement(tag);el.className=cls;parent.append(el);return el
+    }
+    const bg=add('canvas','br-layer br-base'),live=add('div','br-layer br-live')
+    const ink=add('canvas','br-layer'),labels=add('div','br-layer')
+    const moving=add('canvas','br-layer')
+    const home=add('div','br-label br-home',labels)
+    home.innerHTML=icon('M3 21V7L12 3L21 7V21H3ZM7 21V11H17V21M7 15H17M7 18H17')
+    home.append(options.origin?.name||'湖里库存中心')
+    const ctrls=add('div','br-controls'),instruction=add('div','br-help'),scaleBar=add('div','br-scale'),note=add('span','br-note')
+    note.textContent='演练示意图 · 不用于导航'
+    const instructionText=add('span','',instruction),confirm=add('button','br-end',instruction)
+    confirm.type='button';confirm.textContent='完成绘制';confirm.onclick=()=>finish()
+    instruction.hidden=true
+    const button=(panel,name,d,fn)=>{
+      const b=add('button','',panel)
+      b.type='button';b.title=name;b.setAttribute('aria-label',name)
+      b.innerHTML=icon(d);b.onclick=fn
+    }
+    const zoomBtns=add('div','',ctrls),resetBtn=add('div','',ctrls)
+    button(zoomBtns,'放大地图','M5 12H19M12 5V19',()=>zoom(1))
+    button(zoomBtns,'缩小地图','M5 12H19',()=>zoom(-1))
+    button(resetBtn,'全览路线','M4 9V5Q4 4 5 4H9M15 4H19Q20 4 20 5V9M20 15V19Q20 20 19 20H15M9 20H5Q4 20 4 19V15M9 12A3 3 0 1 0 15 12A3 3 0 1 0 9 12',fit)
+    const brush=bg.getContext('2d'),ctx=ink.getContext('2d'),anim=moving.getContext('2d')
+    let width=0,height=0,ratio=1,compact=false,level=1,baseLevel=1,dx=0,dy=0,amap=null,sdk=null
+    let lots=[],areas=[],drawing=false,verts=[],pointer=null,drag=null,progress=0,paths=[],baseDirty=true
+    let redrawId=0,loaded=false,dead=false,manual=false,pins=[]
+    const from=()=>options.origin?.coord||lots[0]?.path?.[0]||center
+    const project=p=>{
+      if(amap){
+        const a=amap.lngLatToContainer(new window.AMap.LngLat(+p[0],+p[1]))
+        return [a.x,a.y]
+      }
+      const [x,y]=world(p)
+      return [dx+x*level,dy+y*level]
+    }
+    const unproject=p=>{
+      if(amap){
+        const q=amap.containerToLngLat(new window.AMap.Pixel(...p))
+        return [q.getLng(),q.getLat()]
+      }
+      return geo([(p[0]-dx)/level,(p[1]-dy)/level])
+    }
+    function request(redrawBase=false){
+      baseDirty=baseDirty||redrawBase
+      if(!redrawId&&!dead)redrawId=requestAnimationFrame(render)
+    }
+    function fit(){
+      manual=false
+      if(!width||!height)return
+      const all=[from(),...lots.flatMap(routeOf)].map(world)
+      if(lots.length===0)all.push(...routes.flat())
+      const xs=all.map(p=>p[0]),ys=all.map(p=>p[1])
+      const west=Math.min(...xs),east=Math.max(...xs),north=Math.min(...ys),south=Math.max(...ys)
+      const padX=Math.min(width*.22,compact?80:110),upper=Math.min(height*.38,compact?128:143),lower=Math.min(height*.14,compact?38:46)
+      baseLevel=level=clamp(Math.min((width-2*padX)/Math.max(east-west,1),(height-upper-lower)/Math.max(south-north,1)),.08,2.9)
+      dx=width/2-(west+east)*.5*level
+      dy=(height+upper-lower)/2-(north+south)*.5*level
+      if(amap){
+        const focus=unscaled([width/2,height/2])
+        const z=clamp(Math.log2(level*360/(256*sx)),4,18)
+        amap.setZoomAndCenter(z,focus,true)
+      }
+      request(true)
+    }
+    function unscaled([x,y]){return geo([(x-dx)/level,(y-dy)/level])}
+    function zoom(delta,at=[width*.5,height*.5]){
+      manual=true
+      if(amap){
+        const p=unproject(at),z=clamp(amap.getZoom()+delta*.55,4,18)
+        amap.setZoom(z,true)
+        const moved=project(p)
+        amap.panBy(at[0]-moved[0],at[1]-moved[1],0)
+      }else{
+        const z=clamp(level*Math.pow(1.38,delta),baseLevel*.56,baseLevel*6)
+        dx=at[0]-(at[0]-dx)*z/level;dy=at[1]-(at[1]-dy)*z/level;level=z
+      }
+      request(true)
+    }
+    function focus(id){
+      if(!id)return fit()
+      const i=lots.findIndex(l=>l.id===id)
+      if(i===-1)return fit()
+      const line=routeOf(lots[i],i).map(world)
+      const xs=line.map(p=>p[0]),ys=line.map(p=>p[1])
+      const x=Math.max(...xs)-Math.min(...xs),y=Math.max(...ys)-Math.min(...ys)
+      const levelNext=clamp(Math.min((width-158)/Math.max(x,1),(height-144)/Math.max(y,1)),baseLevel,baseLevel*2)
+      level=levelNext
+      dx=width/2-(Math.min(...xs)+x/2)*level
+      dy=height/2+28-(Math.min(...ys)+y/2)*level
+      if(amap)amap.setZoomAndCenter(clamp(Math.log2(level*360/(256*sx)),4,18),unscaled([width/2,height/2]),true)
+      manual=true;request(true)
+    }
+    function mapSize(){
+      const w=root.clientWidth,h=root.clientHeight,r=Math.min(2.5,window.devicePixelRatio||1)
+      if(!w||!h||(w===width&&h===height&&r===ratio))return
+      width=w;height=h;ratio=r;compact=width<570||height<445
+      root.classList.toggle('br-compact',compact)
+      for(const canvas of [bg,ink,moving]){
+        canvas.width=Math.round(width*ratio);canvas.height=Math.round(height*ratio)
+        const c=canvas.getContext('2d')
+        c.setTransform(ratio,0,0,ratio,0,0);c.lineJoin='round';c.lineCap='round'
+      }
+      if(amap)amap.resize?.()
+      fit()
+    }
+    // 在指示点四周选遮挡最少的气泡位置，不让标签盖住真实路线上同向的出口与分叉。
+    function place(el,[x,y],offset=15){
+      const w=el.offsetWidth,h=el.offsetHeight
+      let best=null
+      for(const down of [false,true])for(const shift of [0,.23,-.23,.37,-.37]){
+        const left=clamp(x+w*(shift-.5),8,width-w-8),top=down?y+offset:y-h-offset
+        const right=left+w,bottom=top+h
+        let penalty=Math.abs(shift)*16+(down?3:0)
+        if(top<66||bottom>height-19) penalty+=80
+        if(right>width-(compact?42:58)&&bottom>height-146)penalty+=50
+        for(const p of sampledLines)if(p[0]>left-4&&p[0]<right+4&&p[1]>top-3&&p[1]<bottom+3)penalty+=2
+        for(const rect of placed)if(left<rect.right+4&&right>rect.left-4&&top<rect.bottom+4&&bottom>rect.top-4)penalty+=90
+        if(!best||penalty<best.penalty)best={left,top,right,bottom,down,penalty}
+        if(!penalty)break
+      }
+      const {left,top,down}=best
+      placed.push(best)
+      el.classList.toggle('br-below',down)
+      el.style.visibility=x<-3||x>width+3||y<0||y>height+h+20?'hidden':'visible'
+      el.style.transform='translate('+Math.round(left)+'px,'+Math.round(top)+'px)'
+      el.style.setProperty('--arrow',clamp(x-left,14,w-14)+'px')
+    }
+    let sampledLines=[],placed=[]
+    function commonRoutes(){
+      // 高德算路可能存在完全共用的一段出口，用双色交替标出。
+      for(let i=0;i<paths.length;i++){
+        if(lots[i].blocked||lots[i].enabled===false||!lots[i].moved)continue
+        for(let j=i+1;j<paths.length;j++){
+          if(lots[j].blocked||lots[j].enabled===false||!lots[j].moved)continue
+          const a=paths[i],b=paths[j]
+          let same=0
+          while(same<Math.min(a.length,b.length)&&dist(a[same],b[same])<.35)same++
+          if(same<2)continue
+          const line=path(a.slice(0,same))
+          stroke(ctx,line,pin(lots[i],i),compact?5:6,[6,13])
+        }
+      }
+    }
+    function writePin(l,i){
+      if(!pins[i]){
+        const card=add('button','br-label',labels)
+        card.type='button';card.innerHTML='<span class="br-badge"></span><span><strong></strong><small><b></b><span></span></small></span>'
+        card.onclick=()=>{if(!drawing)options.onSelect?.(lots[i].id)}
+        pins[i]=card
+      }
+      const el=pins[i],disabled=l.enabled===false||l.blocked
+      el.style.setProperty('--pin',pin(l,i))
+      el.classList.toggle('br-disabled',!!disabled)
+      const txt=(sel,value)=>{const e=el.querySelector(sel);if(e.textContent!==String(value))e.textContent=value}
+      txt('.br-badge',l.id)
+      txt('strong',l.name)
+      txt('b',disabled?(l.blocked?'风险避让':'已停用'):l.count??l.moved??0)
+      txt('small span',disabled?'':' / '+l.capacity+' 辆')
+      el.title=l.name+' · '+(disabled?l.blocked?'路线穿越积水区':'未启用':(l.minutes??'—')+' 分钟，分配 '+(l.moved??l.count??0)+' 辆')
+    }
+    function drawMoving(){
+      anim.clearRect(0,0,width,height)
+      if(!(progress>0&&progress<1))return
+      paths.forEach((p,i)=>{
+        const l=lots[i]
+        if(!l||l.enabled===false||l.blocked||l.moved===0)return
+        const moving=Array.isArray(l.trips)?l.trips:[(progress*7)%1,(progress*7+.48)%1]
+        moving.forEach(t=>{if(t>.025&&t<.985)drawVehicle(anim,p,pin(l,i),t)})
+      })
+    }
+    function render(){
+      redrawId=0
+      if(dead||!width||!height)return
+      if(baseDirty&&!amap){
+        brush.save();brush.fillStyle='#e9eef3';brush.fillRect(0,0,width,height)
+        brush.translate(dx,dy);brush.scale(level,level)
+        landscape(brush,level);brush.restore()
+        const meters=6.17/level
+        const unit=[20,50,100,200,500,1000,2000,5000].filter(v=>v/meters<89).at(-1)||20
+        scaleBar.style.width=Math.round(unit/meters)+'px';scaleBar.textContent=unit>=1000?unit/1000+' km':unit+' m'
+      }
+      baseDirty=false
+      ctx.clearRect(0,0,width,height)
+      paths=lots.map((l,i)=>routeOf(l,i).map(project))
+      paths.forEach((p,i)=>drawRoute(ctx,p,pin(lots[i],i),lots[i].blocked||lots[i].enabled===false||lots[i].moved===0,compact))
+      commonRoutes()
+      sampledLines=[];placed=[]
+      for(const poly of paths){
+        for(let i=1;i<poly.length;i++){
+          const a=poly[i-1],b=poly[i],n=Math.max(1,Math.ceil(dist(a,b)/7))
+          for(let j=0;j<n;j++)sampledLines.push(mix(a,b,j/n))
+        }
+      }
+      risk(ctx,areas.map(project),false)
+      if(drawing)risk(ctx,[...verts.map(project),...(pointer?[pointer]:[])],true)
+      const origin=project(from())
+      dot(ctx,origin,19,'#142c5323')
+      dot(ctx,origin,11,'#192d4e',3)
+      dot(ctx,origin,4,'white')
+      place(home,origin,19)
+      paths.forEach((p,i)=>{
+        const pt=p.at(-1),color=pin(lots[i],i)
+        ctx.save();ctx.globalAlpha=.15;dot(ctx,pt,17,color);ctx.restore()
+        dot(ctx,pt,9,color,2.5);dot(ctx,pt,3,'#fff')
+        place(pins[i],pt)
+      })
+      drawMoving()
+    }
+    function update(list){
+      if(!Array.isArray(list))return
+      const changed=lots.length!==list.length||list.some((l,i)=>{
+        const a=routeOf(lots[i],i),b=routeOf(l,i)
+        return a.length!==b.length||dist(a.at(-1),b.at(-1))>.00002
+      })
+      lots=list
+      while(pins.length>list.length)pins.pop().remove()
+      lots.forEach(writePin)
+      if(!amap)note.textContent=list.some(l=>String(l.source).includes('高德'))?'高德算路 · 示意底图，仅供演练':'演练示意图 · 不用于导航'
+      if(changed&&!manual)fit()
+      else request()
+    }
+    function hint(){
+      confirm.hidden=verts.length<3
+      instructionText.textContent=verts.length<3?'点击地图圈出积水区 · 至少 3 点':'点击首点闭合或确认'
+      if(verts.length)instructionText.textContent+=' ('+verts.length+')'
+    }
+    function draw(){
+      drawing=true;verts=[];pointer=null;drag=null;instruction.hidden=false
+      root.classList.add('br-drawing');hint();request();options.onMode?.('drawing')
+    }
+    function cancel(){
+      drawing=false;verts=[];pointer=null;drag=null;instruction.hidden=true
+      root.classList.remove('br-drawing');request();options.onMode?.('idle')
+    }
+    function blockedIds(list=lots){
+      return list.filter((l,i)=>hits(routeOf(l,i),areas)).map(l=>l.id)
+    }
+    function setPolygon(polygon){
+      if(!Array.isArray(polygon))return false
+      if(polygon.length&&polygon.length<3)return false
+      if(polygon.some(p=>!Array.isArray(p)||p.length<2||!Number.isFinite(+p[0])||!Number.isFinite(+p[1])))return false
+      areas=polygon.map(([x,y])=>[+x,+y])
+      if(drawing)cancel()
+      request()
+      options.onBlock?.(blockedIds(),areas.map(p=>[...p]))
+      return true
+    }
+    function finish(){
+      if(!drawing||verts.length<3)return false
+      return setPolygon(verts)
+    }
+    const point=e=>{const b=root.getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top]}
+    const isUI=e=>e.target.closest('button,.br-controls,.br-help,a,input,select,textarea')
+    const controller=new AbortController()
+    const listen=(el,ev,fn,extra={})=>el.addEventListener(ev,fn,{...extra,signal:controller.signal})
+    listen(root,'pointerdown',e=>{
+      if(e.button!==0||isUI(e))return
+      const p=point(e)
+      root.setPointerCapture(e.pointerId)
+      drag={id:e.pointerId,start:p,prev:p,moved:false}
+    })
+    listen(root,'pointermove',e=>{
+      if(drawing){pointer=isUI(e)?null:point(e);request();return}
+      if(!drag||drag.id!==e.pointerId)return
+      const p=point(e)
+      if(!drag.moved&&dist(p,drag.start)<3)return
+      drag.moved=true;manual=true
+      const x=p[0]-drag.prev[0],y=p[1]-drag.prev[1]
+      drag.prev=p
+      if(amap)amap.panBy(x,y,0)
+      else{dx+=x;dy+=y}
+      request(true)
+    })
+    listen(root,'pointerup',e=>{
+      if(!drag||drag.id!==e.pointerId)return
+      const p=point(e)
+      drag=null
+      if(!drawing)return
+      if(verts.length>=3&&dist(p,project(verts[0]))<15){finish();return}
+      if(verts.length&&dist(p,project(verts.at(-1)))<5)return
+      verts.push(unproject(p));pointer=null
+      if(verts.length>=16)finish()
+      else{hint();request()}
+    })
+    listen(root,'pointercancel',()=>{drag=null})
+    listen(root,'pointerleave',()=>{if(drawing){pointer=null;request()}})
+    listen(root,'dblclick',e=>{if(isUI(e))return;e.preventDefault();drawing?finish():zoom(1,point(e))})
+    listen(root,'wheel',e=>{
+      if(isUI(e)||!e.deltaY)return
+      e.preventDefault();zoom(clamp(-e.deltaY*.009,-1,1),point(e))
+    },{passive:false})
+    listen(document,'keydown',e=>{
+      if(!drawing||e.target.closest?.('input,textarea,select,[contenteditable="true"]'))return
+      if(e.key==='Escape')cancel()
+      if(e.key==='Enter')finish()
+      if(e.key==='Backspace'){e.preventDefault();verts.pop();hint();request()}
+    })
+    const resizer=new ResizeObserver(mapSize)
+    resizer.observe(root);mapSize()
+    function loadAmap(){
+      if(dead||!window.AMap?.Map||sdk)return
+      try{
+        sdk=new window.AMap.Map(live,{center,zoom:13,viewMode:'2D',resizeEnable:true,
+          dragEnable:false,doubleClickZoom:false,scrollWheel:false,animateEnable:false,
+          keyboardEnable:false,rotateEnable:false,pitchEnable:false,showIndoorMap:false})
+        sdk.on('complete',()=>{
+          if(dead||loaded)return
+          loaded=true;amap=sdk
+          root.classList.add('br-amap');scaleBar.hidden=true;scaleBar.style.display='none'
+          note.textContent='调度演练 · 非实时灾情'
+          fit();options.onMode?.('amap')
+        })
+        for(const event of ['mapmove','moveend','zoomchange','zoomend'])sdk.on(event,()=>request())
+      }catch{options.onError?.('高德底图加载失败，已保留演练示意图。')}
+    }
+    if(options.key||window.AMap?.Map){
+      if(window.AMap?.Map)loadAmap()
+      else{
+        if(options.securityJsCode)window._AMapSecurityConfig={securityJsCode:options.securityJsCode}
+        if(options.serviceHost)window._AMapSecurityConfig={serviceHost:options.serviceHost}
+        const loader=document.createElement('script');loader.async=true
+        loader.src='https://webapi.amap.com/maps?v=2.0&key='+encodeURIComponent(options.key)
+        loader.onload=loadAmap;loader.onerror=()=>options.onError?.('高德地图服务不可用，已保留演练示意图。')
+        document.head.append(loader)
+      }
+    }
+    return {update,draw,cancel,finish,clear:()=>setPolygon([]),setPolygon,blockedIds,focus,zoom,fit,
+      progress(value){progress=clamp(Number(value)||0,0,1);if(!redrawId)drawMoving()},
+      project,unproject,
+      destroy(){
+        dead=true;controller.abort();resizer.disconnect();cancelAnimationFrame(redrawId)
+        sdk?.destroy();[bg,live,ink,labels,moving,ctrls,instruction,scaleBar,note].forEach(e=>e.remove())
+        root.classList.remove('br-map','br-drawing','br-amap','br-compact')
+      }}
+  }
+  window.createRainMap=createRainMap
+})()
+
+;
+// BeforeRain｜坐标为 GCJ-02，经度在前。样例点、路网、容量及停车价格均为演练参数。
+const origin = [118.1425,24.5098]
+const catalogue = [
+  ['A','火炬园停车场','#5057eb',110,18,5,2.8,
+    [origin,[118.1421,24.5115],[118.1352,24.5129],[118.1311,24.5148],[118.1293,24.5185],[118.1289,24.5213],[118.1233,24.5224]]],
+  ['B','五缘湾停车场','#00a88c',120,20,7,4.2,
+    [origin,[118.1433,24.5069],[118.1513,24.5055],[118.153,24.5108],[118.1561,24.5141],[118.1564,24.5196],[118.1627,24.5198],[118.1664,24.5211],[118.1672,24.5247]]],
+  ['C','湖边水库停车场','#ee872c',120,16,8,3.9,
+    [origin,[118.1406,24.5038],[118.1391,24.5015],[118.1385,24.4982],[118.1479,24.4966],[118.1538,24.4969],[118.1587,24.4958],[118.1627,24.4937]]],
+]
+function defaults() {
+  return {
+    cars:300, drivers:15, shuttles:3, budget:6000, start:840, end:1080,
+    origin:{name:'湖里库存中心',coord:[...origin]},
+    lots:catalogue.map(([id,name,color,capacity,price,minutes,km,path])=>({
+      id,name,color,capacity,price,minutes,km,coord:[...path.at(-1)],path:path.map(p=>[...p]),
+      enabled:true,blocked:false,source:'模拟',
+    })),
+  }
+}
+
+function time(mins) {
+  const t=Math.round(mins)
+  return [Math.floor(t/60), t%60].map(n=>String(n).padStart(2,'0')).join(':')
+}
+function amapUri(from,to) {
+  const point=p=>p.coord.join(',')+','+encodeURIComponent(p.name)
+  return 'https://uri.amap.com/navigation?from='+point(from)+'&to='+point(to)+'&mode=car&policy=0&src=BeforeRain&callnative=0'
+}
+
+const limit=(v,max=1e6,min=0)=>Math.min(max,Math.max(min,Math.floor(Number(v)||0)))
+const SEATS=7
+// 接驳车辆自带专职驾驶员，每车最多带回七名移车司机；固定编组，部分满载时仍整组同行。
+function simulate(c, policy) {
+  const n=Math.min(c.shuttles,c.drivers)
+  const teams=Array.from({length:n},(_,i)=>({
+    id:i+1, ready:c.start, size:Math.min(SEATS,Math.floor(c.drivers/n)+(i<c.drivers%n?1:0))
+  }))
+  const lots=c.lots.map(l=>({...l,moved:0}))
+  const batches=[]
+  let moved=0,cost=0,finish=c.start
+  while (moved<c.cars) {
+    let team=null
+    for(const t of teams) if(!team || t.ready<team.ready || (t.ready===team.ready && t.size>team.size)) team=t
+    if(!team || team.ready>=c.end) break
+    const depart=team.ready
+    let choice=null
+    for(const lot of lots) {
+      const {capacity,price,minutes}=lot
+      if(!lot.enabled || lot.blocked || depart+minutes>c.end) continue
+      const count=Math.min(team.size,c.cars-moved,capacity-lot.moved,price?Math.floor((c.budget-cost)/price):Infinity)
+      if(count<=0) continue
+      const utilization=lot.moved/capacity
+      // 不足一组的余位需要同样的周转时间。均衡策略保护较短路线在窗口末段的可用容量。
+      const rank=(depart===c.start && lot.moved ? 1e6 : 0)+[
+        (2*minutes+2)/count,
+        price+0.1*minutes/count,
+        (2*minutes+2)*(1+utilization)/count,
+        (2*minutes+2)*(price+1)/count,
+        -minutes*count,
+        ((team.id-1)%lots.length===lots.indexOf(lot)?0:1000)+(2*minutes+2)/count,
+      ][policy]
+      if(!choice || rank<choice.rank) choice={lot,count,rank}
+    }
+    if(!choice) break
+    const {lot,count}=choice
+    const arrive=depart+lot.minutes
+    team.ready=arrive+2+lot.minutes
+    batches.push({lotId:lot.id,count,depart,arrive,back:team.ready,team:team.id})
+    lot.moved+=count
+    cost+=count*lot.price
+    moved+=count
+    finish=Math.max(finish,arrive)
+  }
+  const left=c.cars-moved
+  const rate=c.cars ? Math.min(left?99:100, Math.round(moved/c.cars*100)) : 0
+  return {moved,left,rate,cost,finish,batches,lots}
+}
+
+function select(c) {
+  return [0,1,2,3,4,5].map(p=>simulate(c,p))
+    .sort((a,b)=>b.moved-a.moved || a.cost-b.cost || a.finish-b.finish)[0]
+}
+// 在同一小组内交错中间批次，分散站点到达压力。首尾不动，中间周转总时长不变。
+function spreadLoads(p) {
+  const queues=new Map()
+  const byId=new Map(p.lots.map(l=>[l.id,l]))
+  for(const b of p.batches) {
+    if(!queues.has(b.team)) queues.set(b.team,[])
+    queues.get(b.team).push(b)
+  }
+  for(const [id,queue] of queues) {
+    if(queue.length<4) continue
+    const middle=queue.slice(1,-1)
+    const lanes=p.lots.map(l=>middle.filter(b=>b.lotId===l.id))
+    let t=queue[0].back
+    let cursor=id%lanes.length
+    while(lanes.some(l=>l.length)) {
+      const b=lanes[cursor].shift()
+      cursor=(cursor+1)%lanes.length
+      if(!b) continue
+      const minutes=byId.get(b.lotId).minutes
+      b.depart=t
+      b.arrive=t+minutes
+      b.back=t+minutes*2+2
+      t=b.back
+    }
+  }
+  p.batches.sort((a,b)=>a.depart-b.depart || a.team-b.team)
+}
+
+function plan(config) {
+  const c={cars:limit(config.cars,10000), drivers:limit(config.drivers,1000),
+    shuttles:limit(config.shuttles,100), start:limit(config.start,1440),
+    end:limit(config.end,1440), budget:limit(config.budget,1e9),
+    lots:config.lots.map(l=>({...l,capacity:limit(l.capacity),minutes:limit(l.minutes,1440,1),price:limit(l.price)}))}
+  const p=select(c)
+  spreadLoads(p)
+  const available=c.lots.filter(l=>l.enabled&&!l.blocked&&l.capacity>0)
+  const capacity=available.reduce((a,b)=>a+b.capacity,0)
+  let demand=c.cars,minCost=0
+  for(const l of available.sort((a,b)=>a.price-b.price)) {
+    const take=Math.min(demand,l.capacity)
+    minCost+=take*l.price
+    demand-=take
+  }
+  p.extraDrivers=p.left?null:0
+  p.capacity=capacity
+  p.minCost=demand ? null : minCost
+  if(!c.cars) p.suggestion='请先设置待转移的库存车辆数量。'
+  else if(!p.left) p.suggestion='预计 '+time(p.finish)+' 全部抵达，距截止还剩 '+(c.end-p.finish)+' 分钟。请在出发前复核车位与通行条件。'
+  else if(c.start>=c.end) p.suggestion='截止时间须晚于出发时间，请调整作业窗口。'
+  else if(!available.length) p.suggestion='没有可用停车场。请确认风险范围或启用其他场地。'
+  else if(!c.shuttles) p.suggestion='请至少安排 1 辆接驳车，将移车司机接回库存中心。'
+  else if(capacity<c.cars) p.suggestion='可用车位仅 '+capacity+' 个，至少缺 '+demand+' 个。仅增加司机无法补齐，请先协调新增车位。'
+  else if(minCost>c.budget) p.suggestion='全部转移的停车费至少为 '+minCost+' 元，请先增加 '+(minCost-c.budget)+' 元预算。'
+  else {
+    // 用最快往返周期给出司机数下界；只跳过理论上都来不及的配置。
+    const fastest=Math.min(...available.map(l=>l.minutes))
+    const cycles=1+Math.floor((c.end-c.start-fastest)/(2*fastest+2))
+    const lower=cycles>0 ? Math.ceil(c.cars/cycles) : Infinity
+    for(let d=Math.max(c.drivers+1,lower); d<=Math.min(c.shuttles*SEATS,c.cars); d++) {
+      if(!select({...c,drivers:d}).left) {p.extraDrivers=d-c.drivers;break}
+    }
+    if(p.extraDrivers) p.suggestion='增派 '+p.extraDrivers+' 名司机至 '+(c.drivers+p.extraDrivers)+' 名，按当前条件预计可全部按时转移。'
+    else if(c.end-c.start<fastest) p.suggestion='当前窗口短于最短单程用时，请延长演练窗口。'
+    else p.suggestion='仅增加司机无法补齐 '+p.left+' 辆缺口。请同步增加接驳车和司机，或调整演练窗口。'
+  }
+  return p
+}
+
+// 可解释的本地中文指令解析器，不依赖外部大模型，也不上传库存输入。
+function toNumber(word) {
+  const digits='零一二三四五六七八九'
+  const units={'十':10,'百':100,'千':1000,'万':10000}
+  const s=word.replaceAll('两','二').replaceAll('〇','零')
+  if(!/[十百千万]/.test(s)) return [...s].map(d=>digits.indexOf(d)).join('')
+  let total=0,section=0,d=0
+  for(const char of s) {
+    if(char==='万') {total+=(section+d||1)*10000;section=d=0}
+    else if(units[char]) {section+=(d||1)*units[char];d=0}
+    else d=digits.indexOf(char)
+  }
+  return String(total+section+d)
+}
+function parse(text,config=defaults()) {
+  const str=String(text).slice(0,1000).normalize('NFKC').toUpperCase().replace(/\s|(?<=\d),(?=\d{3}(?:\D|$))/g,'')
+    .replace(/(\d+(?:\.\d+)?)(千|万)/g,(_,n,u)=>String(Math.round(+n*(u==='千'?1000:10000))))
+    .replaceAll('五缘湾','B')
+    .replace(/(停用|关闭|启用|打开|恢复|重新开放|禁用)([ABC])(?:和|及|、|,)([ABC])/g,'$1$2,$1$3')
+    .replace(/[零〇一二三四五六七八九十百千万两]+/g,toNumber)
+    .replace(/(增加|新增|增派|减少|减去|增设|增调)(\d+[^,。;、!?0-9]{1,8}?)(?:和|及|以及|、)(?=\d)/g,'$1$2,$1')
+    .replaceAll('半小时','30分钟')
+    .replace(/[—–~～]/g,'-')
+  const c=/恢复默认|重置|重新开始/.test(str)?defaults():{...config,lots:config.lots.map(l=>({...l}))}
+  const clauses=str.split(/[,。;、!?\n]|然后|同时|并且/)
+  const delta=(old,n,prefix)=>{
+    if(/到|至|改为|设为|调整为|变为|控制在|改成|变成|不超过|上限|限制在/.test(prefix)) return +n
+    if(/减|撤|少|取消|降|砍|扣|去掉|移除|-/.test(prefix)) return old-n
+    if(/增|补|加|多|再派|调来|调派|扩|提高|提升|\+/.test(prefix)) return +old+(+n)
+    return +n
+  }
+  for(const part of clauses) {
+    for(const l of c.lots) {
+      const ref='(?:'+l.id+'|'+l.name.replace('停车场','')+'|全部停车场|所有停车场)'
+      if(!new RegExp(ref).test(part)) continue
+      const off='(?:停用|关闭|禁用|封闭|移除|排除|不去|不可用|不用|封锁|关掉|积水|失效|停掉)'
+      const on='(?:启用|打开|开放|恢复|重新启用|开启|解封|重新开放)'
+      if(new RegExp(off+'(?:停车场|场地|路线)?'+ref+'|'+ref+'(?:停车场|场地|路线|线|点|场)?'+off).test(part)) l.enabled=false
+      else if(new RegExp(on+'(?:停车场|场地|路线)?'+ref+'|'+ref+'(?:停车场|场地|路线|线|点|场)?'+on).test(part)) l.enabled=true
+      const cap=part.match(new RegExp(ref+'(?:停车场|场|点)?(?:容量|车位|泊位|剩余|可停|还有|空位)([^0-9]{0,6})([0-9]+)'))
+        ||part.match(new RegExp(ref+'(?:停车场|场|点)?([^0-9]{0,5})([0-9]+)(?:个)?(?:车位|泊位|空位)'))
+      if(cap) l.capacity=limit(delta(l.capacity,+cap[2],cap[1]),10000)
+    }
+    for(const match of part.matchAll(/(上午|早上|中午|下午|晚上|傍晚)?(\d{1,2})(?:[:点时])(半|\d{1,2})?分?/g)) {
+      let hour=+match[2]
+      if(/下午|晚上|傍晚|中午/.test(match[1]) && hour<12) hour+=12
+      const minute=match[3]==='半'?30:+match[3]||0
+      if(hour*60+minute>1440 || minute>59) continue
+      const prefix=part.slice(Math.max(0,match.index-5),match.index)
+      const suffix=part.slice(match.index+match[0].length)
+      const isStart=/从|出发|开始|启动/.test(prefix)&&!/[到至-]$/.test(prefix) || /^(?:到|至|-|开始|出发|启动)/.test(suffix)
+      c[isStart?'start':'end']=hour*60+minute
+    }
+    const shift=part.match(/(提前|缩短|推迟|延后|延长|后延|延迟)(\d+)(分钟|小时)/)
+    if(shift) c.end=limit(c.end+(shift[1]==='提前'||shift[1]==='缩短'?-1:1)*Number(shift[2])*(shift[3]==='小时'?60:1),1440)
+    // 先截取每个数字附近的动作词；“接驳车 3 辆”不可覆盖待转移车辆数。
+    for(const match of part.matchAll(/\d+/g)) {
+      const before=part.slice(0,match.index).split(/[0-9]/).at(-1)
+      const after=part.slice(match.index+match[0].length)
+      if(/^[:点时]|^(?:个)?(?:分钟|小时|车位|泊位|空位)|^分(?!配)/.test(after)||/[:点]$/.test(before)) continue
+      let key
+      if(/^(?:位|名|个|人)?(?:移车)?(?:司机|驾驶员|驾驶人)/.test(after)) key='drivers'
+      else if(/^(?:辆|台|部)?(?:接驳|摆渡|回程车|班车|面包车)/.test(after)) key='shuttles'
+      else if(/^(?:元|块|人民币)/.test(after)) key='budget'
+      else if(/(?:司机|驾驶员|驾驶人|人手)[^辆车元]{0,6}$/.test(before)) key='drivers'
+      else if(/(?:接驳车?|摆渡车?|班车|面包车)[^人元]{0,6}$/.test(before)) key='shuttles'
+      else if(/(?:预算|经费|费用|资金|停车费)[^车人]{0,8}$/.test(before)) key='budget'
+      else if(/^(?:辆|台|部)(?!接驳|摆渡|班车)/.test(after)||/(?:库存|车辆|待转移|汽车)[^人元]{0,5}$/.test(before)) key='cars'
+      else if(/^人/.test(after) && /派|增|减|加|少|多|撤|补|调/.test(before)) key='drivers'
+      if(!key) continue
+      c[key]=limit(delta(c[key],+match[0],before),{cars:10000,drivers:1000,shuttles:100,budget:1e9}[key])
+    }
+  }
+  return c
+}
+
+// 线段交叉 + 点在多边形内：包含接触边界的情况，不能只检测折线顶点。
+const cross=(a,b,p)=>(b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0])
+const sign=x=>Math.abs(x)<1e-12 ? 0 : Math.sign(x)
+function intersects(a,b,c,d) {
+  for(const i of [0,1]) {
+    if(Math.max(a[i],b[i])<Math.min(c[i],d[i]) || Math.max(c[i],d[i])<Math.min(a[i],b[i])) return false
+  }
+  return sign(cross(a,b,c))*sign(cross(a,b,d))<=0 && sign(cross(c,d,a))*sign(cross(c,d,b))<=0
+}
+function blockedBy(path,polygon=[]) {
+  if(!polygon || polygon.length<3 || !path.length) return false
+  let inside=false
+  const [x,y]=path[0]
+  for(let i=0;i<polygon.length;i++) {
+    const a=polygon[i],b=polygon[(i+1)%polygon.length]
+    if((a[1]>y)!==(b[1]>y) && x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0]) inside=!inside
+    for(let j=1;j<path.length;j++) if(intersects(a,b,path[j-1],path[j])) return true
+  }
+  return inside
+}
+
+async function routes(config,polygon=[]) {
+  polygon=polygon||[]
+  let received=[],notice=''
+  try {
+    const response=await fetch('./api/routes',{
+      method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({polygon}),
+      signal:AbortSignal.timeout(12000),
+    })
+    const data=await response.json()
+    if(!response.ok && !data.notice) throw Error('Unavailable')
+    received=data.routes||[]
+    notice=data.notice||''
+  } catch {
+    notice='未接通高德服务，沿用现有路线并进行本地相交排查。'
+  }
+  const lots=config.lots.map(l=>{
+    const r=received.find(route=>route.id===l.id)
+    const next=r ? {...l,...r} : {...l}
+    // 即使高德返回了推荐路线，也要再次检查是否穿越标记区。
+    next.blocked=blockedBy([config.origin.coord,...next.path,next.coord],polygon)
+    return next
+  })
+  return {...config,lots,notice}
+}
+
+;
+const $=s=>document.getElementById(s)
+const icon=n=>'<svg aria-hidden="true" class="ico"><use href="#pic-'+n+'"></use></svg>'
+const escape=s=>String(s).replace(/[<>&"']/g,c=>'&#'+c.charCodeAt(0)+';')
+const fmt=x=>Number(x).toLocaleString('zh-CN')
+const text=(n,v)=>$(n).textContent=v, html=(n,v)=>$(n).innerHTML=v
+const click=(n,fn)=>$(n).onclick=fn
+document.querySelectorAll('[data-i]').forEach(el=>el.outerHTML=icon(el.dataset.i))
+let c=defaults(), p, map, polygon=[], progress=0, speed=1, playing=false, frame, prevTime, drawing=false, resetting=false, toastTimer, requestId=0
+const service={}
+const modal=$('modal')
+function toast(message,duration=3400){
+  clearTimeout(toastTimer);text('toast',message);$('toast').hidden=false
+  toastTimer=setTimeout(()=>$('toast').hidden=true,duration)
+}
+function modalShow(title,body,size=''){
+  pause()
+  modal.className=size; html('modalTitle',title);html('modalContent',body)
+  if(!modal.open)modal.showModal()
+  $('modalContent').scrollTop=0
+}
+click('close',()=>modal.close())
+modal.onclick=e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}}
+modal.onclose=()=>html('modalContent','')
+const letter=l=>'<span class="letter" style="--color:'+l.color+'">'+l.id+'</span>'
+const lotName=l=>l.name.replace('停车场','')
+const used=l=>l.enabled&&!l.blocked
+const mission=()=>[c.cars+' 辆库存',c.drivers+' 名司机',c.shuttles+' 辆接驳车',time(c.start)+' – '+time(c.end)].join('  ·  ')
+function source(){
+  const kinds=[...new Set(c.lots.map(l=>l.source))]
+  return kinds.length!==1?'混合路线':kinds[0]==='模拟'?'模拟路线':kinds[0]
+}
+function recalc(){
+  pause()
+  for(const l of c.lots)l.blocked=polygon.length>2&&blockedBy([c.origin.coord,...l.path,l.coord],polygon)
+  p=plan(c)
+  for(const k of ['cars','drivers','shuttles','budget'])$(k).value=c[k]
+  $('cars').style.width=String(c.cars).length+'ch'
+  $('start').value=time(c.start);$('end').value=time(c.end)
+  const duration=c.end-c.start
+  text('hours',(duration>=60?Math.floor(duration/60)+' 小时 ':'')+(duration%60?duration%60+' 分钟':''))
+  text('seats','可用 '+p.capacity+' 个车位')
+  html('lots',c.lots.map(l=>'<div class="lot '+(used(l)?'':'off')+'">'+letter(l)+'<div><button class="name" data-edit="'+l.id+'">'+l.name+icon('chevron-right')+'</button><div class="meta '+(l.blocked?'danger':'')+'">'+(l.blocked?'风险区阻断':l.capacity+' 车位 · ¥'+l.price+'/辆 · '+l.minutes+' 分钟')+'</div></div><button role="switch" class="switch" aria-label="启用'+l.name+'" aria-checked="'+l.enabled+'" data-lot="'+l.id+'"></button></div>').join(''))
+  html('dist',p.lots.map(l=>'<div class="distribution" style="--color:'+l.color+'"><span class="dot"></span><button class="place" data-focus="'+l.id+'">'+l.name+'</button><div class="bar"><span style="width:'+100*l.moved/Math.max(1,l.capacity)+'%"></span></div><b>'+l.moved+' 辆</b></div>').join(''))
+  text('moved',p.moved);text('rate',p.rate);$('arc').setAttribute('stroke-dasharray',p.rate+' 100')
+  text('gap',p.left?'仍有 '+p.left+' 辆待安排':'全部可按时转移');$('gap').classList.toggle('ok',!p.left)
+  text('cost','¥'+fmt(p.cost));text('finish',p.moved?time(p.finish):'—')
+  text('source',source());$('source').classList.toggle('online',source().startsWith('高德'))
+  text('adText',p.suggestion);text('adTitle',!p.left?'转移目标可达':p.extraDrivers?'增援建议':p.capacity<c.cars?'车位不足':'调度建议')
+  let action,fn
+  if(p.extraDrivers){const n=p.extraDrivers;action='采纳建议，增加 '+n+' 名司机';fn=()=>{c.drivers+=n;recalc();toast('已增派 '+n+' 名司机，预计转移 '+p.moved+' 辆')}}
+  else if(!p.left){action='查看完整调度计划';fn=()=>report(false)}
+  else if(!c.shuttles){action='安排 1 辆接驳车';fn=()=>{c.shuttles=1;recalc()}}
+  else if(p.minCost!=null&&c.budget<p.minCost){action='调整预算至 ¥'+fmt(p.minCost);fn=()=>{c.budget=p.minCost;recalc()}}
+  else if(p.capacity<c.cars){action='核验备用地址';fn=geo}
+  else{action='试算多一组人车';fn=()=>{c.drivers=Math.min(1000,c.drivers+7);c.shuttles=Math.min(100,c.shuttles+1);recalc();toast('已试算增派 7 名司机、1 辆接驳车')}}
+  html('boost',action+icon('arrow-right'));click('boost',fn)
+  html('ticks',Array.from({length:5},(_,i)=>'<span>'+time(c.start+duration*i/4)+'</span>').join(''))
+  $('incident').hidden=!!polygon.length;$('clear').hidden=!polygon.length
+  $('mapHint').hidden=!polygon.length||drawing
+  if(polygon.length){const excluded=c.lots.filter(l=>l.blocked).map(l=>l.id);text('mapHint',excluded.length?'模拟积水 · 已排除 '+excluded.join('、')+' 线，按新条件重排':'模拟积水 · 未与现有线路相交')}
+  renderTime(0)
+}
+function renderTime(value){
+  progress=Math.max(0,Math.min(1,value))
+  const t=c.start+progress*(c.end-c.start)
+  let total=0
+  const projected=p.lots.map(l=>{
+    const trips=[];let count=0
+    for(const b of p.batches){
+      if(b.lotId!==l.id)continue
+      if(b.arrive<=t)count+=b.count
+      else if(b.depart<=t)trips.push((t-b.depart)/(b.arrive-b.depart))
+    }
+    total+=count
+    return {...l,count:!progress&&!playing?l.moved:count,trips:progress>0?trips:[]}
+  })
+  map.update(projected);map.progress(progress)
+  text('clock',time(Math.floor(t)))
+  html('counter','已抵达 <b>'+total+'</b> / '+c.cars+' 辆')
+  $('timeline').value=progress*1000
+  $('timeline').style.setProperty('--fill',progress*100+'%')
+}
+function pause(){
+  cancelAnimationFrame(frame);playing=false
+  html('play',icon('play')+(progress>0&&progress<1?'继续推演':'开始推演'))
+}
+function tick(now){
+  if(!playing)return
+  if(now-prevTime>=32){
+    renderTime(progress+(now-prevTime)*speed/32000)
+    prevTime=now
+  }
+  if(progress>=1){pause();toast('推演结束 · '+p.moved+' 辆抵达，'+p.left+' 辆未转移');return}
+  frame=requestAnimationFrame(tick)
+}
+click('play',()=>{
+  if(playing){pause();return}
+  if(!p.moved){toast('当前无可执行批次，请先调整资源。');return}
+  if(progress>=1)renderTime(0)
+  playing=true;prevTime=performance.now()
+  html('play',icon('pause')+'暂停推演');frame=requestAnimationFrame(tick)
+})
+click('speed',()=>{speed=speed===8?1:speed*2;html('speed',speed+'×'+icon('chevron-right'))})
+click('rewind',()=>{renderTime(0);pause()})
+$('timeline').oninput=e=>{renderTime(+e.target.value/1000);pause()}
+map=window.createRainMap($('map'),{
+  key:service.jsKey,securityJsCode:service.securityJsCode,
+  onSelect:id=>{if(c.lots.some(l=>l.id===id))editLot(id)},
+  onMode:mode=>{
+    if(mode==='amap')return
+    drawing=mode==='drawing';$('draw').classList.toggle('hot',drawing)
+    html('draw',icon(drawing?'x':'vector-square')+(drawing?'取消绘制':'绘制风险区'))
+    $('mapHint').hidden=drawing||!polygon.length
+  },
+  onError:toast,
+  onBlock:(ids,poly)=>{
+    polygon=poly
+    if(resetting)return
+    const before=p?.moved||0
+    recalc()
+    toast((poly.length?'风险区已更新':'风险区已清除')+' · 预计按时转移 '+before+' → '+p.moved+' 辆')
+  }
+})
+click('draw',()=>{pause();drawing?map.cancel():map.draw()})
+click('incident',()=>{
+  const path=c.lots[0].path
+  const [x,y]=path[Math.floor(path.length*.57)]
+  map.setPolygon([[x-.0025,y-.0016],[x-.0022,y+.001],[x+.0003,y+.0022],[x+.0032,y+.0008],[x+.0024,y-.0018],[x-.0003,y-.0021]])
+})
+click('clear',()=>map.clear())
+click('overview',()=>{map.fit();if(drawing)map.cancel()})
+click('sync',async()=>{
+  if(!service.qianyu){showRoutes();return}
+  const op=++requestId
+  const button=$('sync');button.disabled=true;html('sync',icon('refresh-cw')+'正在算路…')
+  const next=await routes(c,polygon)
+  if(op!==requestId)return
+  const before=p.moved
+  c.lots=c.lots.map(l=>{
+    const r=next.lots.find(q=>q.id===l.id)
+    return {...r,enabled:l.enabled,capacity:l.capacity,price:l.price}
+  })
+  recalc();map.fit()
+  button.disabled=false;html('sync',icon('refresh-cw')+'高德地图')
+  if(!service.qianyu&&!service.web){showRoutes();return}
+  toast(next.notice+' 预计转移 '+before+' → '+p.moved+' 辆',4800)
+})
+function reset(){
+  requestId++;$('sync').disabled=false;html('sync',icon('refresh-cw')+'高德地图')
+  resetting=true;map.clear();map.fit();resetting=false
+  c=defaults();$('reply').hidden=true;$('prompt').value='';speed=1
+  html('speed','1×'+icon('chevron-right'))
+  recalc();toast('已恢复厦门演练初始条件')
+}
+click('reset',reset)
+function updateField(k){
+  const field=$(k)
+  if(k==='start'||k==='end'){
+    const [h,m]=field.value.split(':').map(Number);const t=h*60+m
+    if(!Number.isFinite(t)||(k==='end'?t<=c.start:t>=c.end)){field.value=time(c[k]);toast('截止时间要晚于开始时间');return}
+    c[k]=t
+  }else c[k]=Math.max(+field.min,Math.min(+field.max,Math.floor(+field.value)))
+  recalc()
+}
+for(const k of ['cars','drivers','shuttles','budget','start','end']){
+  $(k).onchange=()=>updateField(k)
+  $(k).onkeydown=e=>{if(e.key==='Enter')$(k).blur()}
+}
+$('cars').onclick=e=>e.target.select()
+document.querySelectorAll('[data-for]').forEach(el=>el.onclick=()=>{const k=el.dataset.for;$(k).value=c[k]+Number(el.dataset.step);updateField(k)})
+$('lots').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return
+  if(b.dataset.lot){const l=c.lots.find(m=>m.id===b.dataset.lot);l.enabled=!l.enabled;recalc()}
+  else if(b.dataset.edit)editLot(b.dataset.edit)
+}
+$('dist').onclick=e=>{if(e.target.dataset.focus)map.focus(e.target.dataset.focus)}
+function editLot(id){
+  const l=c.lots.find(v=>v.id===id)
+  modalShow(letter(l)+l.name,'<div class="formset"><p>'+l.source+' · '+l.km+' km · 单程 '+l.minutes+' 分钟'+(l.blocked?' · 当前风险区阻断':'')+'</p><label>可用车位（个）<input id="capacity" type="number" min="0" max="10000" value="'+l.capacity+'"></label><label>每辆停车费（元）<input type="number" min="0" max="100000" id="price" value="'+l.price+'"></label><div class="line"><button class="outline" id="review">'+icon('route')+'高德路线复核</button><button class="primary" id="saveLot">应用并重算</button></div></div>','small')
+  click('review',()=>showRoutes(id))
+  click('saveLot',()=>{
+    if(['capacity','price'].some(k=>!$(k).value||!$(k).checkValidity())){toast('请填写有效的非负整数');return}
+    l.price=+$('price').value;l.capacity=+$('capacity').value;modal.close();recalc()
+  })
+}
+function runCommand(s){
+  if(!s.trim()){toast('请输入资源数量、时间或停车场指令');return}
+  if(/重置|恢复默认/.test(s)){reset();return}
+  const nc=parse(s,c)
+  if(nc.end<=nc.start||nc.end>1439||!nc.cars){toast('请检查库存和当日转移时间窗');return}
+  if(JSON.stringify(nc)===JSON.stringify(c)&&!/[司机辆人分时点元车]/.test(s)){toast('试试“增加 2 名司机”或“停用 A 停车场”');return}
+  const prev=p.moved;c=nc;recalc()
+  $('prompt').value='';toast('已按指令重算 · 预计转移 '+prev+' → '+p.moved+' 辆')
+}
+document.querySelectorAll('[data-command]').forEach(b=>b.onclick=()=>runCommand(b.dataset.command))
+click('send',()=>runCommand($('prompt').value))
+$('prompt').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();runCommand($('prompt').value)}}
+function geo(){
+  modalShow(icon('search')+'千舆 · 候选地址核验','<p>输入厦门市内的地点或地址。核验坐标后，可从库存中心发起高德驾车路线复核。</p><div class="inline searchbar"><input id="address" value="火炬园地铁站" maxlength="60" aria-label="待核验的厦门地址"><button class="primary" id="lookup">核验地址</button></div><div id="geores"><small>仅核对地理位置，不代表场地开放、有余位或适宜停放。</small></div>','medium')
+  $('address').onkeydown=e=>{if(e.key==='Enter')$('lookup').click()}
+  click('lookup',async()=>{
+    if(!service.qianyu){text('geores','当前为单文件演练版。请按说明运行 server.py 并配置 QIANYU_API_KEY，再使用千舆地理编码。');return}
+    const target=$('geores'),q=$('address').value.trim()
+    if(!q)return
+    target.textContent='正在请求高德千舆…'
+    $('lookup').disabled=true
+    try{
+      const data=await fetch('./api/geo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({address:q}),signal:AbortSignal.timeout(10000)}).then(r=>r.json())
+      if(!target.isConnected)return
+      if(!data.ok){target.textContent=data.notice;return}
+      target.innerHTML='<div class="found"><b>'+escape(data.address)+'</b><p>'+escape(data.district)+' · '+escape(data.level)+' · GCJ-02</p><strong>'+data.coord.join(' , ')+'</strong><div class="line"><small>来源：高德千舆 · geo</small><button id="see" class="outline">查看抵达路线 '+icon('arrow-up-right')+'</button></div></div>'
+      click('see',()=>showRoutes('',{name:q,coord:data.coord}))
+    }catch{target.textContent='查询暂时不可用，请检查网络和千舆服务配置。'}
+    finally{if(target.isConnected)$('lookup').disabled=false}
+  })
+}
+click('geo',geo)
+function showRoutes(id='A',candidate=null){
+  const l=candidate||c.lots.find(x=>x.id===id)
+  const point=p=>p.coord.join(',')+','+p.name
+  const query=new URLSearchParams({from:point(c.origin),to:point(l),type:'car',policy:'1',platform:'pc',src:'BeforeRain'})
+  const url='https://www.amap.com/ssr/embed/dir?'+query
+  const tabs=candidate?'<b>'+escape(l.name)+'</b>':c.lots.map(t=>'<button data-route="'+t.id+'" class="'+(t.id===id?'chosen':'')+'">'+letter(t)+t.name+'</button>').join('')
+  modalShow(icon('route')+'高德地图 · 驾车路线复核','<div class="tabs">'+tabs+'</div><iframe class="amap" title="高德嵌入路线" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen src="'+escape(url)+'"></iframe><div class="line routefooter"><a class="inline" href="'+escape(amapUri(c.origin,l))+'" target="_blank" rel="noopener">高德地图打开'+icon('external-link')+'</a>'+(candidate?'':'<label>复核单程 <input id="manualTime" type="number" value="'+l.minutes+'" min="1" max="720"> 分钟</label><button id="manual" class="primary">回填重算</button>')+'<button id="routeClose" class="outline">关闭</button></div><small>高德独立算路，不包含沙盘积水区。若内嵌地图未显示，可在高德地图中打开。</small>','wide')
+  document.querySelectorAll('[data-route]').forEach(b=>b.onclick=()=>showRoutes(b.dataset.route))
+  click('routeClose',()=>modal.close())
+  if(!candidate)click('manual',()=>{
+    const field=$('manualTime')
+    if(!field.value||!field.reportValidity())return
+    l.minutes=+field.value;l.source='人工复核';modal.close();recalc();toast('已更新 '+l.id+' 线单程时间，路径保持不变')
+  })
+}
+click('routes',()=>showRoutes())
+function batchRows(){
+  return p.batches.map((b,i)=>[i+1,'第 '+b.team+' 组',time(b.depart),c.lots.find(l=>l.id===b.lotId).name,b.count,time(b.arrive),b.back<1440?time(b.back):'次日 '+time(b.back-1440)])
+}
+const columns=['批次','接驳组','出发','目的地','车辆数','抵达','预计返场']
+const table=(head,rows)=>'<table><thead><tr>'+head.map(t=>'<th>'+escape(t)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(t=>'<td>'+escape(t)+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+function report(isReport){
+  const overview='<div class="reportcap"><small>BEFORERAIN &nbsp; / &nbsp; 厦门 · 湖里库存中心</small><h2>'+p.moved+' 辆可按时抵达，'+p.left+' 辆待安排</h2>'+mission()+'</div>'
+  const summary='<div class="summary"><span>完成率 <b>'+p.rate+'%</b></span><span>预计停车费 <b>¥'+fmt(p.cost)+'</b></span><span>执行批次 <b>'+p.batches.length+'</b></span><span>末批抵达 <b>'+(p.moved?time(p.finish):'—')+'</b></span></div>'
+  const body=isReport?overview+summary+table(['接收停车场','路线来源','里程','单程','分配 / 车位','停车费'],p.lots.map(l=>[l.name,l.source,l.km+' km',l.minutes+' 分钟',l.blocked?'风险区阻断':l.enabled?l.moved+' / '+l.capacity:'已停用','¥'+fmt(l.price*l.moved)]))+'<p class="notebox">'+p.suggestion+'</p><p>预算 ¥'+fmt(c.budget)+'，按每辆接驳车最多 7 名移车司机、交接 2 分钟计算。该结果为演练建议，不代表现场可通行或实际可用车位。</p>':'<p>'+mission()+' · 共 '+p.batches.length+' 批</p><div class="scrolltable">'+table(columns,batchRows())+'</div>'
+  modalShow(icon(isReport?'file-text':'clipboard-list')+(isReport?'雨前防损 · 调度报告':'车辆转移 · 批次计划'),body+'<div class="line foot"><button id="switchReport" class="outline">'+(isReport?'查看批次明细':'查看调度报告')+'</button><div class="inline"><button id="print" class="outline">打印 / PDF</button><button id="download" class="primary">'+icon('download')+'导出 CSV</button></div></div>','wide')
+  click('switchReport',()=>report(!isReport));click('download',download);click('print',()=>window.print())
+}
+function download(){
+  const rows=[['BeforeRain 雨前防损调度沙盘 · 厦门演练'],[mission()],['预计按时转移',p.moved,'未转移',p.left,'预计停车费',p.cost,'预算',c.budget],['场地','路线来源','公里','单程分钟','分配','容量','单价','状态'],...p.lots.map(l=>[l.name,l.source,l.km,l.minutes,l.moved,l.capacity,l.price,l.blocked?'阻断':l.enabled?'可用':'停用']),['风险区 GCJ-02',JSON.stringify(polygon)],[p.suggestion],[],columns,...batchRows()]
+  const csv=rows.map(row=>row.map(cell=>'"'+String(cell).replaceAll('"','""')+'"').join(',')).join('\r\n')
+  const a=document.createElement('a')
+  a.download='BeforeRain-厦门调度批次.csv';a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}))
+  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),8000)
+}
+click('report',()=>report(true));click('detail',()=>report(false));click('batches',()=>report(false))
+click('help',()=>modalShow(icon('circle-help')+'操作说明','<div class="guide"><h3>01　设置作业条件</h3><p>直接修改库存、司机、接驳车、预算和时间。点停车场名称改容量与单价，用开关停用场地。指令框支持“增派 4 名司机”“停用 A”“预算改为 4500 元”等本地规则，无需上传库存数据。</p><h3>02　让路线参与计算</h3><p>初始为厦门模拟路网。高德地图会拉取三组起终点的驾车距离、预计时长和折线。单程用时向上取整到分钟。也可用高德路线复核窗口手工回填时长。</p><h3>03　演练风险与增援</h3><p>点击模拟积水，或在地图逐点画区后确认。重算会从原始库存重新排程，不延续上一轮批次。分别测试六种启发式策略，依次优先转移量、低费用、早抵达，不保证全局最优。画区仅剔除相交路线，不等于实时路况。</p><h3>04　播放与交接</h3><p>推演前标签为计划分配，开始后为已抵达数量。每批按一辆接驳车、最多 7 名移车司机、往返等时和 2 分钟交接计；接驳专职司机另计。导出 CSV 交给复核人。</p><p class="notebox">演练坐标、车位、价格和灾情均为示例。使用前需核实场地、道路、天气和人员安全。千舆服务：'+(service.qianyu?'已配置':'未配置，可在服务端 .env 中设置 QIANYU_API_KEY')+'。</p></div>','medium'))
+recalc()
+</script>
+</body></html>
