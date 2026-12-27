@@ -3,10 +3,10 @@ const svg = name=>'<svg class="ico" aria-hidden="true"><use href="icons.svg#'+na
 document.querySelectorAll('[data-icon]').forEach(el=>el.outerHTML=svg(el.dataset.icon))
 const controls = Array.from(document.querySelectorAll('[role=tab]'))
 const entries = [
-  ['车位够，时间够吗？','先看左侧资源配置。每转移一批车，司机都要坐接驳车返回。按预设车程，15 名司机在 4 小时内只能转移 255 辆。','点击「采纳建议」，增派 4 名司机，看看能否按时完成。','复核路线'],
-  ['把预估换成高德车程','重置到 15 名司机，点击「同步千舆路线」。系统读取三条驾车路线和用时，再按往返周期安排下一批。','对比右侧预计转移数。录屏中从 255 辆降至 160 辆，实际结果随查询时间变化。','模拟积水'],
-  ['近处的路被淹了怎么办？','点击「模拟积水」或亲手绘制风险区。穿过该区域的路线会被排除，车辆改由其余停车场接收。','保持积水区不变，在指令框输入「B车位增加60个，司机增至42名，接驳车增至6辆」。','交付计划'],
-  ['把结果交给每一组司机','播放推演，拖动时间轴查看到场进度。打开「批次计划」，核对司机分组、目的地、发车时间和返场时间。','点击「生成报告」导出 CSV。和场地方确认车位与通行条件，再决定是否出车。','']
+  ['还有多少辆没安排？','车行报备 300 辆承保车和 350 个车位。司机每趟还得坐接驳车返回，按预设车程只能转移 255 辆，还有 45 辆待安排。','点击「试算车行增派 4 名司机」，看缺口如何变化。','复核路线'],
+  ['核实车行的转移能力','恢复 15 名司机，点击「同步千舆路线」。高德提供单程驾车用时，沙盘再计入司机返场和交接，重算转移批次。','比较计划覆盖率。高德提供的是查询时的路线参考，不是未来路况预测。','模拟积水'],
+  ['如果最近的路被淹了？','点击「模拟积水」，沙盘将排除穿过风险区的路线。与被保车行商量，能否增派司机、接驳车并协调更多车位？','保留积水区，输入「B车位增加60个，司机增至42名，接驳车增至6辆」。','测算减损'],
+  ['补贴多少，能减少多少损失？','点击「调整假设」，对比预期赔款减少额、停车补贴和增援费。负数表示在这组假设下，投入超过预期减赔。','防损建议书供保险公司内部复核。导出车行 CSV，只交接补贴试算和批次安排。','']
 ]
 let step=0
 function select(i) {
@@ -23,7 +23,7 @@ function select(i) {
   $('tip').textContent=hint
   $('shot').src='guide/'+(i+1)+'.webp'
   $('shot').alt=title+' · 沙盘操作截图'
-  $('nextStep').innerHTML=(next?'下一步：'+next:'开始引导演练')+svg('arrow-right')
+  $('nextStep').innerHTML=(next?'下一步：'+next:'开始防损演练')+svg('arrow-right')
 }
 controls.forEach((button,i)=>{
   button.onclick=()=>select(i)
@@ -38,7 +38,7 @@ controls.forEach((button,i)=>{
 $('nextStep').onclick=()=>{ if(step===3) location.assign('sandbox.html?guide=1'); else select(step+1) }
 const media=$('media'), video=$('player')
 function openMedia(film) {
-  $('mediaTitle').textContent=film?'BeforeRain · 操作演示  /  02:12':entries[step][0]
+  $('mediaTitle').textContent=film?'BeforeRain · 保险防损演练  /  02:12':entries[step][0]
   video.hidden=!film
   $('chapters').hidden=!film
   $('large').hidden=film
@@ -76,3 +76,18 @@ function current(){
 window.addEventListener('scroll',current,{passive:true})
 current()
 if(location.hash==='#demo')openMedia(true)
+
+// 300 辆增援情景：B 场 180 辆、C 场 120 辆；与沙盘采用相同的试算口径。
+import {prevention,preventionDefaults} from './engine.js'
+const examplePlan={moved:300,lots:[{moved:180,price:20},{moved:120,price:16}]}
+$('drop').oninput=()=>{
+  const drop=$('drop').valueAsNumber
+  const v=prevention(examplePlan,{...preventionDefaults(),drop})
+  const label=Number(drop.toFixed(4)).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:4})+' 个百分点'
+  $('dropValue').textContent=label
+  $('drop').setAttribute('aria-valuetext',label)
+  $('gross').textContent='¥'+v.gross.toLocaleString('zh-CN')
+  $('potential').textContent=(v.net<0?'−':'')+'¥'+Math.abs(v.net).toLocaleString('zh-CN')
+  $('potential').classList.toggle('deficit',v.net<0)
+}
+$('drop').oninput()

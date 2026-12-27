@@ -1,4 +1,4 @@
-import { defaults, plan, parse, time, amapUri, routes, blockedBy } from './engine.js'
+import { prevention, preventionDefaults, defaults, plan, parse, time, amapUri, routes, blockedBy } from './engine.js'
 import { installTour } from './tour.js'
 const $=s=>document.getElementById(s)
 const icon=n=>'<svg aria-hidden="true" class="ico"><use href="icons.svg#'+n+'"></use></svg>'
@@ -7,6 +7,7 @@ const fmt=x=>Number(x).toLocaleString('zh-CN')
 const text=(n,v)=>$(n).textContent=v, html=(n,v)=>$(n).innerHTML=v
 const click=(n,fn)=>$(n).onclick=fn
 document.querySelectorAll('[data-i]').forEach(el=>el.outerHTML=icon(el.dataset.i))
+let assumptions=preventionDefaults()
 let c=defaults(), p, map, polygon=[], progress=0, speed=1, playing=false, frame, prevTime, drawing=false, resetting=false, toastTimer, requestId=0
 const service=await fetch('./api/config', { signal: AbortSignal.timeout(6000) }).then(r=>r.json()).catch(()=>({}))
 const modal=$('modal')
@@ -26,7 +27,7 @@ modal.onclose=()=>html('modalContent','')
 const letter=l=>'<span class="letter" style="--color:'+l.color+'">'+l.id+'</span>'
 const lotName=l=>l.name.replace('停车场','')
 const used=l=>l.enabled&&!l.blocked
-const mission=()=>[c.cars+' 辆库存',c.drivers+' 名司机',c.shuttles+' 辆接驳车',time(c.start)+' – '+time(c.end)].join('  ·  ')
+const mission=()=>[c.cars+' 辆承保车',c.drivers+' 名司机',c.shuttles+' 辆接驳车',time(c.start)+' – '+time(c.end)].join('  ·  ')
 function source(){
   const kinds=[...new Set(c.lots.map(l=>l.source))]
   return kinds.length!==1?'混合路线':kinds[0]==='模拟'?'模拟路线':kinds[0]
@@ -45,11 +46,11 @@ function recalc(){
   html('dist',p.lots.map(l=>'<div class="distribution" style="--color:'+l.color+'"><span class="dot"></span><button class="place" data-focus="'+l.id+'">'+l.name+'</button><div class="bar"><span style="width:'+100*l.moved/Math.max(1,l.capacity)+'%"></span></div><b>'+l.moved+' 辆</b></div>').join(''))
   text('moved',p.moved);text('rate',p.rate);$('arc').setAttribute('stroke-dasharray',p.rate+' 100')
   text('gap',p.left?'仍有 '+p.left+' 辆待安排':'全部可按时转移');$('gap').classList.toggle('ok',!p.left)
-  text('cost','¥'+fmt(p.cost));text('finish',p.moved?time(p.finish):'—')
+  updateEstimate();text('cost','¥'+fmt(p.cost));text('finish',p.moved?time(p.finish):'—')
   text('source',source());$('source').classList.toggle('online',source().startsWith('高德'))
   text('adText',p.suggestion);text('adTitle',!p.left?'转移目标可达':p.extraDrivers?'增援建议':p.capacity<c.cars?'车位不足':'调度建议')
   let action,fn
-  if(p.extraDrivers){const n=p.extraDrivers;action='采纳建议，增加 '+n+' 名司机';fn=()=>{c.drivers+=n;recalc();toast('已增派 '+n+' 名司机，预计转移 '+p.moved+' 辆')}}
+  if(p.extraDrivers){const n=p.extraDrivers;action='试算车行增派 '+n+' 名司机';fn=()=>{c.drivers+=n;recalc();toast('模拟增派 '+n+' 名司机，预计转移 '+p.moved+' 辆')}}
   else if(!p.left){action='查看完整调度计划';fn=()=>report(false)}
   else if(!c.shuttles){action='安排 1 辆接驳车';fn=()=>{c.shuttles=1;recalc()}}
   else if(p.minCost!=null&&c.budget<p.minCost){action='调整预算至 ¥'+fmt(p.minCost);fn=()=>{c.budget=p.minCost;recalc()}}
@@ -144,6 +145,8 @@ async function syncPaths(quiet=false){
   })
   recalc();map.fit()
   button.disabled=false;html('sync',icon('refresh-cw')+'同步千舆路线')
+  if(modal.open && $('estimateLive')){text('calcMoved',p.moved);$('assumptionForm').oninput()}
+  if(modal.open && $('switchReport'))report(!!modal.querySelector('.reportcap'))
   if(quiet)return next.notice
   if(!service.qianyu&&!service.web){showRoutes();return}
   toast(next.notice+' 预计转移 '+before+' → '+p.moved+' 辆',4800)
@@ -152,7 +155,7 @@ click('sync',()=>syncPaths())
 function reset(silent=false){
   requestId++;$('sync').disabled=false;html('sync',icon('refresh-cw')+'同步千舆路线')
   resetting=true;map.clear();map.fit();resetting=false
-  c=defaults();$('reply').hidden=true;$('prompt').value='';speed=1
+  c=defaults();assumptions=preventionDefaults();$('reply').hidden=true;$('prompt').value='';speed=1
   html('speed','1×'+icon('chevron-right'))
   recalc();if(!silent)toast('已恢复厦门演练初始条件')
 }
@@ -239,26 +242,55 @@ function batchRows(){
 }
 const columns=['批次','接驳组','出发','目的地','车辆数','抵达','预计返场']
 const table=(head,rows)=>'<table><thead><tr>'+head.map(t=>'<th>'+escape(t)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(t=>'<td>'+escape(t)+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+const money=v=>(v<0?'−':'')+'¥'+fmt(Math.abs(v))
+const describe=a=>'假设转移后出险率下降 '+a.drop+' 个百分点，单车平均赔款 '+money(a.severity)+'，每辆按停车费补贴、上限 '+money(a.cap)+'，另计险企增援费 '+money(a.extra)+'。'
+function updateEstimate(){
+  const v=prevention(p,assumptions)
+  text('subsidy',money(v.subsidy));text('net',money(v.net))
+  $('net').classList.toggle('negative',v.net<0)
+  text('basis','出险率降 '+assumptions.drop+' 个百分点')
+  $('estimate').title=describe(assumptions)
+}
+function breakdown(a){
+  const v=prevention(p,a)
+  const limit=v.threshold===null?'暂无可计算的临界值':v.threshold>100?'所需降幅超过 100 个百分点':'出险率降幅约 '+Number(v.threshold.toPrecision(3))+' 个百分点时收支平衡'
+  return '<div class="valuationBox"><div class="line"><b>假设净减损</b><strong class="'+(v.net<0?'negative':'')+'">'+money(v.net)+'</strong></div><div>预期赔款减少 '+money(v.gross)+' − 停车补贴 '+money(v.subsidy)+' − 增援费 '+money(a.extra)+'</div><small>'+limit+'。仅供情景比较，非实际减赔。</small></div>'
+}
+function estimate(){
+  const field=(name,label,min,max,step)=>'<label>'+label+'<input required type="number" id="assume-'+name+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+assumptions[name]+'"></label>'
+  modalShow(icon('sliders-horizontal')+'险企防损试算','<p>与不转移相比，预计可转移 <b id="calcMoved">'+p.moved+'</b> 辆。按各场模拟单价与补贴上限的较低者测算，车行承担余额。</p><form id="assumptionForm"><div class="riskFields">'+
+    field('cap','单车停车补贴上限（元）',0,1000000,1)+field('extra','险企另付增援费（元）',0,1000000000,1)+
+    field('drop','出险率降幅（百分点）',0,100,0.0001)+field('severity','单车平均赔款（元）',1,100000000,1)+
+    '</div><div id="estimateLive" aria-live="polite"></div><p class="riskNote">预期赔款减少 = 可转移辆数 × 出险率降幅 ÷ 100 × 单车平均赔款。默认值为虚构假设，不是历史赔付数据或高德预测。修改假设不改变车行排班。</p><div class="line foot"><button type="button" class="outline" id="restoreRisk">恢复示例</button><button class="primary" type="submit">应用假设</button></div></form>')
+  const form=$('assumptionForm')
+  const read=()=>Object.fromEntries(Object.keys(assumptions).map(k=>[k,$('assume-'+k).valueAsNumber]))
+  form.oninput=()=>html('estimateLive',form.checkValidity()?breakdown(read()):'<p>请填写有效的模拟参数。</p>')
+  click('restoreRisk',()=>{for(const [k,v] of Object.entries(preventionDefaults()))$('assume-'+k).value=v;form.oninput()})
+  form.onsubmit=e=>{e.preventDefault();if(!form.reportValidity())return;assumptions=read();updateEstimate();modal.close()}
+  form.oninput()
+}
+click('estimate',estimate)
 function report(isReport){
-  const overview='<div class="reportcap"><small>BEFORERAIN &nbsp; / &nbsp; 厦门 · 湖里库存中心</small><h2>'+p.moved+' 辆可按时抵达，'+p.left+' 辆待安排</h2>'+mission()+'</div>'
+  const overview='<div class="reportcap"><small>BEFORERAIN &nbsp; / &nbsp; 保险公司内部试算 · 厦门湖里车行</small><h2>'+p.moved+' 辆可按时抵达，'+p.left+' 辆待安排</h2>'+mission()+'</div>'
   const summary='<div class="summary"><span>完成率 <b>'+p.rate+'%</b></span><span>预计停车费 <b>¥'+fmt(p.cost)+'</b></span><span>执行批次 <b>'+p.batches.length+'</b></span><span>末批抵达 <b>'+(p.moved?time(p.finish):'—')+'</b></span></div>'
-  const body=isReport?overview+summary+table(['接收停车场','路线来源','里程','单程','分配 / 车位','停车费'],p.lots.map(l=>[l.name,l.source,l.km+' km',l.minutes+' 分钟',l.blocked?'风险区阻断':l.enabled?l.moved+' / '+l.capacity:'已停用','¥'+fmt(l.price*l.moved)]))+'<p class="notebox">'+p.suggestion+'</p><p>预算 ¥'+fmt(c.budget)+'，按每辆接驳车最多 7 名移车司机、交接 2 分钟计算。该结果为演练建议，不代表现场可通行或实际可用车位。</p>':'<p>'+mission()+' · 共 '+p.batches.length+' 批</p><div class="scrolltable">'+table(columns,batchRows())+'</div>'
-  modalShow(icon(isReport?'file-text':'clipboard-list')+(isReport?'雨前防损 · 调度报告':'车辆转移 · 批次计划'),body+'<div class="line foot"><button id="switchReport" class="outline">'+(isReport?'查看批次明细':'查看调度报告')+'</button><div class="inline"><button id="print" class="outline">打印 / PDF</button><button id="download" class="primary">'+icon('download')+'导出 CSV</button></div></div>','wide')
+  const body=isReport?overview+summary+breakdown(assumptions)+'<p class="riskNote">'+describe(assumptions)+'</p>'+table(['接收停车场','路线来源','里程','单程','分配 / 车位','停车费'],p.lots.map(l=>[l.name,l.source,l.km+' km',l.minutes+' 分钟',l.blocked?'风险区阻断':l.enabled?l.moved+' / '+l.capacity:'已停用','¥'+fmt(l.price*l.moved)]))+'<p class="notebox"><b>车行复核事项：</b>'+p.suggestion+' 车行确认人员到位后，由现场负责人决定是否执行。</p><p>停车预算 ¥'+fmt(c.budget)+'，按每辆接驳车最多 7 名移车司机、交接 2 分钟计算。该结果为演练建议，不代表现场可通行或实际可用车位。</p>':'<p>'+mission()+' · 共 '+p.batches.length+' 批</p><div class="scrolltable">'+table(columns,batchRows())+'</div>'
+  modalShow(icon(isReport?'file-text':'clipboard-list')+(isReport?'险企防损建议书 · 内部试算':'被保车行 · 批次复核单'),body+'<div class="line foot"><button id="switchReport" class="outline">'+(isReport?'查看车行批次':'查看防损建议书')+'</button><div class="inline"><button id="print" class="outline">打印 / PDF</button><button id="download" class="primary">'+icon('download')+ '导出车行 CSV</button></div></div>','wide')
   click('switchReport',()=>report(!isReport));click('download',download);click('print',()=>window.print())
 }
 function download(){
-  const rows=[['BeforeRain 雨前防损调度沙盘 · 厦门演练'],[mission()],['预计按时转移',p.moved,'未转移',p.left,'预计停车费',p.cost,'预算',c.budget],['场地','路线来源','公里','单程分钟','分配','容量','单价','状态'],...p.lots.map(l=>[l.name,l.source,l.km,l.minutes,l.moved,l.capacity,l.price,l.blocked?'阻断':l.enabled?'可用':'停用']),['风险区 GCJ-02',JSON.stringify(polygon)],[p.suggestion],[],columns,...batchRows()]
+  const rows=[['BeforeRain 保险防损建议 · 厦门车行复核单（演练）'],[mission()],['预计按时转移',p.moved,'未转移',p.left,'预计停车费',p.cost,'预算',c.budget],['停车补贴试算（元）',prevention(p,assumptions).subsidy,'每辆上限（元）',assumptions.cap,'按停车费与上限取低，非付款承诺'],['车行确认后再行动：人员、车位、道路通行和现场安全'],['场地','路线来源','公里','单程分钟','分配','容量','单价','状态'],...p.lots.map(l=>[l.name,l.source,l.km,l.minutes,l.moved,l.capacity,l.price,l.blocked?'阻断':l.enabled?'可用':'停用']),['风险区 GCJ-02',JSON.stringify(polygon)],[p.suggestion],[],columns,...batchRows()]
   const csv=rows.map(row=>row.map(cell=>'"'+String(cell).replaceAll('"','""')+'"').join(',')).join('\r\n')
   const a=document.createElement('a')
-  a.download='BeforeRain-厦门调度批次.csv';a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}))
+  a.download='BeforeRain-厦门车行防损复核单.csv';a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}))
   a.click();setTimeout(()=>URL.revokeObjectURL(a.href),8000)
 }
 click('report',()=>report(true));click('detail',()=>report(false));click('batches',()=>report(false))
-click('help',()=>modalShow(icon('circle-help')+'操作说明','<div class="guide"><h3>01　设置作业条件</h3><p>直接修改库存、司机、接驳车、预算和时间。点停车场名称改容量与单价，用开关停用场地。指令框支持“增派 4 名司机”“停用 A”“预算改为 4500 元”等本地规则，无需上传库存数据。</p><h3>02　让路线参与计算</h3><p>初始为厦门模拟路网。同步千舆路线会拉取三组起终点的驾车距离、预计时长和折线。单程用时向上取整到分钟。也可用高德路线复核窗口手工回填时长。</p><h3>03　演练风险与增援</h3><p>点击模拟积水，或在地图逐点画区后确认。重算会从原始库存重新排程，不延续上一轮批次。分别测试六种启发式策略，依次优先转移量、低费用、早抵达，不保证全局最优。画区仅剔除相交路线，不等于实时路况。</p><h3>04　播放与交接</h3><p>推演前标签为计划分配，开始后为已抵达数量。每批按一辆接驳车、最多 7 名移车司机、往返等时和 2 分钟交接计；接驳专职司机另计。导出 CSV 交给复核人。</p><p class="notebox">演练坐标、车位、价格和灾情均为示例。使用前需核实场地、道路、天气和人员安全。千舆服务：'+(service.qianyu?'已配置':'未配置，可在服务端 .env 中设置 QIANYU_API_KEY')+'。</p></div>','medium'))
+click('help',()=>modalShow(icon('circle-help')+'操作说明','<div class="guide"><h3>01　核对承保车辆</h3><p>你是保险公司的防损专员。车行提供汇总数据，不需要车主定位。直接修改承保库存、司机、接驳车、预算和时间。点停车场名称改容量与单价，用开关停用场地。指令框支持“增派 4 名司机”“停用 A”“预算改为 4500 元”等本地规则，无需上传库存数据。</p><h3>02　让路线参与计算</h3><p>初始为厦门模拟路网。同步千舆路线会拉取三组起终点的驾车距离、预计时长和折线。单程用时向上取整到分钟。也可用高德路线复核窗口手工回填时长。</p><h3>03　演练风险与增援</h3><p>点击模拟积水，或在地图逐点画区后确认。重算会从原始库存重新排程，不延续上一轮批次。分别测试六种启发式策略，依次优先转移量、低费用、早抵达，不保证全局最优。画区仅剔除相交路线，不等于实时路况。</p><h3>04　比较投入和减损</h3><p>点击右侧「调整假设」，比较停车补贴和增援费是否低于假设减少的赔款。建议书供险企内部打印，车行 CSV 只带补贴试算与批次，不含内部赔款假设。</p><h3>05　播放与交接</h3><p>推演前标签为计划分配，开始后为已抵达数量。每批按一辆接驳车、最多 7 名移车司机、往返等时和 2 分钟交接计；接驳专职司机另计。导出 CSV 交给复核人。</p><p class="notebox">演练坐标、车位、价格和灾情均为示例。使用前需核实场地、道路、天气和人员安全。千舆服务：'+(service.qianyu?'已配置':'未配置，可在服务端 .env 中设置 QIANYU_API_KEY')+'。</p></div>','medium'))
 recalc()
 
 installTour({
-  getPlan:()=>p, getConfig:()=>c,
+  getPlan:()=>p, getConfig:()=>c, getEstimate:()=>prevention(p,assumptions),
+  customRisk:()=>Object.entries(preventionDefaults()).some(([k,v])=>assumptions[k]!==v),
   reset:()=>reset(true),
   change:command=>{c=parse(command,c); recalc()},
   sync:service.qianyu||service.web ? ()=>syncPaths(true) : null,
@@ -266,3 +298,11 @@ installTour({
   closeOverlay:()=>{if(drawing)map.cancel(); $('toast').hidden=true},
   play:()=>{if(!playing)$('play').click()}
 })
+const entry=new URLSearchParams(location.search)
+if(entry.get('estimate')==='1' && entry.get('guide')!=='1'){
+  applyFlood()
+  c=parse('B车位增加60个，司机增至42名，接驳车增至6辆',c)
+  recalc()
+  $('toast').hidden=true
+  estimate()
+}

@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f3f7ff">
-<title>BeforeRain 雨前防损调度沙盘 · 厦门库存车转移演练</title>
-<meta name="description" content="暴雨前 4 小时，300 辆车怎么转？用高德千舆核对驾车用时，模拟积水、协调司机与接驳车，生成可复核的分批转移计划。">
+<title>BeforeRain 保险公司雨前防损工作台 · 厦门演练</title>
+<meta name="description" content="站在保险公司防损专员的视角，用高德千舆复核 300 辆承保车的转移能力，试算停车补贴与潜在减损，再把建议交给车行复核。">
 <link rel="icon" href="brand.svg">
 <link rel="stylesheet" href="home.css">
 <link rel="preload" href="xiamen.webp" as="image">
@@ -15,7 +15,7 @@
 <header>
   <div class="shell head">
     <a class="logo" href="./" aria-label="BeforeRain 首页"><img src="brand.svg" width="38" height="38" alt="">BeforeRain</a>
-    <span class="product">雨前防损调度沙盘</span>
+    <span class="product">保险防损工作台</span>
     <nav aria-label="主导航">
       <a href="#home" aria-current="location">项目首页</a>
       <a href="#guide">演练指南</a>
@@ -33,11 +33,11 @@
     <div class="art"><img src="xiamen.webp" width="1536" height="1024" alt="厦门滨海城区的车库与接收场地之间，一条蓝色路线绕过积水路段。场景示意图。" fetchpriority="high"></div>
     <div class="shell heroBody">
       <div class="brief">
-        <div class="eyebrow"><i data-icon="map-pin"></i>厦门 · 湖里区<span></span>库存车转移演练</div>
-        <h1>暴雨前 4 小时，<br><em>300 辆车</em>怎么转？</h1>
-        <p>350 个车位都已备好，15 名司机却来不及跑完。<br class="desktop">用高德千舆核对车程，试试积水后如何重新排班。</p>
+        <div class="eyebrow"><i data-icon="map-pin"></i>厦门 · 湖里区<span></span>保险公司 · 车险防损岗</div>
+        <h1>暴雨前 4 小时，<br><em>保险公司</em>能做什么？</h1>
+        <p>你承保的车行有 300 辆库存车，暴雨前能转走多少？<br class="desktop">用高德千舆复核车程，再算一笔停车补贴的防损账。</p>
         <div class="ctas">
-          <a class="button blue" href="sandbox.html?guide=1">开始引导演练<i data-icon="arrow-right"></i></a>
+          <a class="button blue" href="sandbox.html?guide=1">开始防损演练<i data-icon="arrow-right"></i></a>
           <button class="button film" data-play><i data-icon="play"></i>观看演示 <span>02:12</span></button>
         </div>
       </div>
@@ -45,21 +45,21 @@
   </section>
   <section class="shell intro" id="guide">
     <div class="section-title">
-      <div><div class="kicker">演练指南</div><h2>四步排出转移计划</h2></div>
+      <div><div class="kicker">演练指南</div><h2>从承保清点到防损建议</h2></div>
       <a class="inline" href="sandbox.html">跳过引导，自由探索<i data-icon="arrow-up-right"></i></a>
     </div>
     <div class="tabs" role="tablist" aria-label="查看每一步的操作说明">
-      <button role="tab" id="step0" aria-selected="true" aria-controls="example"><i data-icon="sliders-horizontal"></i><span><small>01</small>配置资源</span></button>
+      <button role="tab" id="step0" aria-selected="true" aria-controls="example"><i data-icon="sliders-horizontal"></i><span><small>01</small>清点承保车</span></button>
       <button role="tab" id="step1" aria-selected="false" aria-controls="example" tabindex="-1"><i data-icon="route"></i><span><small>02</small>复核路线</span></button>
       <button role="tab" id="step2" aria-selected="false" aria-controls="example" tabindex="-1"><i data-icon="waves"></i><span><small>03</small>模拟积水</span></button>
-      <button role="tab" id="step3" aria-selected="false" aria-controls="example" tabindex="-1"><i data-icon="clipboard-check"></i><span><small>04</small>交付计划</span></button>
+      <button role="tab" id="step3" aria-selected="false" aria-controls="example" tabindex="-1"><i data-icon="clipboard-check"></i><span><small>04</small>测算减损</span></button>
     </div>
     <div class="example" id="example" role="tabpanel" tabindex="0" aria-labelledby="step0">
       <div class="explain">
         <div class="current" id="stepNumber">01 / 04</div>
-        <h3 id="stepTitle">车位够，时间够吗？</h3>
-        <p id="stepCopy">先看左侧资源配置。每转移一批车，司机都要坐接驳车返回。按预设车程，15 名司机在 4 小时内只能转移 255 辆。</p>
-        <div class="try"><i data-icon="zap"></i><span id="tip">点击「采纳建议」，增派 4 名司机，看看能否按时完成。</span></div>
+        <h3 id="stepTitle">还有多少辆没安排？</h3>
+        <p id="stepCopy">车行报备 300 辆承保车和 350 个车位。司机每趟还得坐接驳车返回，按预设车程只能转移 255 辆，还有 45 辆待安排。</p>
+        <div class="try"><i data-icon="zap"></i><span id="tip">点击「试算车行增派 4 名司机」，看缺口如何变化。</span></div>
         <button id="nextStep" class="inline">下一步：复核路线<i data-icon="arrow-right"></i></button>
       </div>
       <button class="preview" aria-label="放大当前步骤截图" id="showShot">
@@ -72,7 +72,7 @@
     <div class="shell features">
       <div class="why">
         <div class="kicker">高德能力</div>
-        <h2>多跑几分钟，差多少辆？</h2>
+        <h2>车程多几分钟，影响多大？</h2>
         <p>路上多花的时间，会在司机的每一次往返里累积。司机、接驳车和车位都不变，只把预设车程换成高德千舆返回的驾车用时，看看有多少车赶不上截止时间。</p>
         <ul>
           <li><i data-icon="locate-fixed"></i><b>地理编码</b>核验厦门候选地址及坐标</li>
@@ -84,27 +84,41 @@
         <figcaption>预计按时抵达 <span>录屏案例 · 同为 15 名司机</span></figcaption>
         <div class="chartline"><span>预设车程</span><b>255 <small>辆</small></b></div>
         <div class="bar"><span style="width:85%"></span></div>
-        <div class="chartline"><span>千舆路线估时</span><b>160 <small>辆</small></b></div>
-        <div class="bar teal"><span style="width:53.333%"></span></div>
-        <div class="chartnote">原计划高估了 <strong>95 辆</strong> 转移能力</div>
-        <small>本次录屏的单程估时为 10、11、20 分钟。再次查询可能不同。</small>
+        <div class="chartline"><span>千舆路线估时</span><b>155 <small>辆</small></b></div>
+        <div class="bar teal"><span style="width:51.667%"></span></div>
+        <div class="chartnote">原方案可能高估了 <strong>100 辆</strong> 转移能力</div>
+        <small>本次录屏的单程估时为 10、12、20 分钟。再次查询可能不同。</small>
       </figure>
     </div>
   </section>
+  <section class="shell business" id="value">
+    <div>
+      <div class="kicker">保险公司 · 补贴决策</div>
+      <h2>这笔停车补贴，值得付吗？</h2>
+      <p>假设车行可转移 300 辆，保险公司按每辆最高 20 元补贴停车费，共需 5,520 元。若单车平均赔款为 5 万元，出险率要降多少才能覆盖这笔支出？</p>
+      <a class="inline" href="sandbox.html?estimate=1">在沙盘里调整补贴与增援费<i data-icon="arrow-right"></i></a>
+    </div>
+    <div class="sliderCard">
+      <label for="drop">假设出险率下降 <output for="drop" id="dropValue">0.10 个百分点</output></label>
+      <input id="drop" type="range" min="0" max="0.2" value="0.1" step="0.0001">
+      <div class="figures" aria-live="polite"><span>预期赔款减少<b id="gross">¥15,000</b></span><span>停车补贴<b>¥5,520</b></span><span>假设净减损<b id="potential">¥9,480</b></span></div>
+      <small>收支平衡点为 0.0368 个百分点。示例未计额外增援费，不是实际减赔。</small>
+    </div>
+  </section>
   <section class="shell finish">
-    <div><h2>轮到你来调度了</h2><p>试着画出一片积水区，看看还能保住多少运力。</p></div>
-    <div class="ctas"><button class="button film" data-play><i data-icon="play"></i>观看演示</button><a class="button blue" href="sandbox.html?guide=1">开始引导演练<i data-icon="arrow-right"></i></a></div>
+    <div><h2>把防损建议交给车行</h2><p>险企测算补贴、提出建议，车行确认现场条件后决定是否执行。</p></div>
+    <div class="ctas"><button class="button film" data-play><i data-icon="play"></i>观看演示</button><a class="button blue" href="sandbox.html?guide=1">开始防损演练<i data-icon="arrow-right"></i></a></div>
   </section>
 </main>
-<footer class="shell"><span><img src="brand.svg" width="25" height="25" alt="">BeforeRain</span><p>库存、场地、车位与积水均为演练设定。出发前请核验现场通行条件。</p><a href="#home">回到顶部 ↑</a></footer>
+<footer class="shell"><span><img src="brand.svg" width="25" height="25" alt="">BeforeRain</span><p>库存、车位、积水和赔付参数均为演练设定，不代表实际减赔。</p><a href="#home">回到顶部 ↑</a></footer>
 <dialog id="media" aria-labelledby="mediaTitle">
   <div class="mediaHead"><b id="mediaTitle">操作演示</b><button aria-label="关闭" id="close"><i data-icon="x"></i></button></div>
   <video id="player" playsinline controls preload="none" poster="poster.jpg" aria-label="BeforeRain 七步实操演示，含中文字幕">
-    <source data-src="demo.mp4" type="video/mp4">
+    <source data-src="demo.mp4?edition=insurer" type="video/mp4">
   </video>
-  <div id="chapters"><button data-jump="0">任务</button><button data-jump="14">资源配置</button><button data-jump="39">高德复核</button><button data-jump="66">积水重排</button><button data-jump="88">动态推演</button><button data-jump="106">导出计划</button></div>
+  <div id="chapters"><button data-jump="0">险企任务</button><button data-jump="14">承保清点</button><button data-jump="39">高德复核</button><button data-jump="66">积水重排</button><button data-jump="88">动态推演</button><button data-jump="106">防损测算</button></div>
   <img id="large" alt="步骤截图" hidden>
-  <p id="unavailable" hidden>视频暂未加载。<a href="demo.mp4" target="_blank" rel="noopener">在新窗口打开</a></p>
+  <p id="unavailable" hidden>视频暂未加载。<a href="demo.mp4?edition=insurer" target="_blank" rel="noopener">在新窗口打开</a></p>
 </dialog>
 </body>
 </html>

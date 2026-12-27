@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>调度沙盘 · BeforeRain</title>
+<title>保险防损沙盘 · BeforeRain</title>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNDAgNDAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiIiB4MT0iMCIgeDI9IjEiIHkxPSIwIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzgxN2JmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzQzMzdkZSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cmVjdCB4PSIwIiB5PSIwIiByeD0iMTIiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgZmlsbD0idXJsKCNiKSIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjciPjxwYXRoIGQ9Ik0xMCAyM2E3LjUgNy41IDAgMSAxIDExLjMtOS42QTYuNSA2LjUgMCAxIDEgMzAgMjMiLz48cGF0aCBkPSJNMTUuOCAyMC41bC00LjUgOG0xMS4yLTgtNi4zIDExbTEzLTExLTQuNSA4Ii8+PC9nPjwvc3ZnPgo="><style>:root{--ink:#19213c;--grey:#788198;--border:#e6e9f1;--accent:#5752ec;--light:#f1f1ff;--bg:#f6f7fa;--pad:clamp(19px,1.65vw,32px);--gap:clamp(15px,2.5vh,34px);font:14px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",Arial,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
 *{box-sizing:border-box}body,h2,h3,p{margin:0}body{background:var(--bg)}[hidden]{display:none!important}
 button,a,label,input,textarea{font:inherit;color:inherit}button,a{cursor:pointer;text-decoration:none}button{border:0;display:inline-flex;align-items:center;justify-content:center;gap:7px;background:none;padding:0;transition:color .14s,background .14s,box-shadow .14s;white-space:nowrap;font-weight:500}button:hover,a:hover{color:var(--accent)}button:disabled{opacity:.55;cursor:progress}button:active{transform:translateY(1px)}input,textarea{outline:0;background:none;border:none;padding:0;min-width:0}input[type=number]{appearance:textfield;-moz-appearance:textfield}input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{appearance:none;margin:0}input::-webkit-calendar-picker-indicator{display:none}button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
@@ -27,6 +27,50 @@ dialog{width:min(92vw,660px);max-height:91vh;border:none;box-shadow:0 18px 70px 
 @media(max-width:980px){.sandbox{display:none}main{height:auto;display:grid;grid-template-columns:1fr 1fr;overflow:visible}.center{grid-area:1/1/2/3;height:74vh;min-height:600px}.left{grid-area:2/1}.right{grid-area:2/2}aside{overflow:visible;--pad:23px}.topbar{position:sticky;top:0}.player{padding:16px 22px}.mapTools{left:16px;right:16px}.float button{padding:0 12px}.chips{flex-wrap:wrap}}
 @media(max-width:680px){main{display:flex;flex-direction:column}nav,.subtitle{display:none}.topbar{height:56px;padding:0 14px}.tools{gap:13px}.brand{font-size:20px}.brand img{width:30px;height:30px}.dark{font-size:12px;height:33px;padding:0 11px}.center{height:68vh;min-height:474px;order:-2}.right{order:-1;border-bottom:7px solid var(--bg)}.player{min-height:105px;padding:11px 14px 8px}.playtop .inline{gap:7px}#counter{font-size:11px}#counter b{font-size:12px}#play{font-size:12px;padding:0 8px;height:34px}#clock{font-size:16px}#speed{padding:3px 6px;gap:0}.mapTools{left:8px;right:8px;top:8px;gap:5px}.float,.float button{height:35px}.float button{padding:0 7px;font-size:11px}.float .ico{display:none}.float button:first-child .ico{display:inline-block;width:13px}.loc{display:none}aside{--pad:20px;--gap:18px}#modalContent{padding:15px}.modal-head{padding:12px 15px}.tabs,.routefooter,.summary,.foot{flex-wrap:wrap;gap:8px}.tabs button{padding:3px;font-size:11px}.tabs .letter{width:20px;height:20px;font-size:10px}td,th{padding:6px;font-size:11px}.foot button{padding:0 8px}#toast{width:max-content}.hub{background-size:auto 100%}#mapHint{font-size:11px;top:51px}}
 @media print{body>header,body>main,#toast,.foot,#close{display:none!important}dialog[open],#modalContent,.scrolltable{position:static;display:block!important;height:auto;max-height:none;width:100%;max-width:none;overflow:visible;margin:0;padding:0;box-shadow:none}dialog::backdrop{background:white}body,html{overflow:visible;height:auto}tr{break-inside:avoid}}
+
+/* 险企防损试算：与车行的总停车费及排班分开。 */
+.valuation{display:block;text-align:left;width:100%;background:#eef7f6;border:1px solid #d9efea;color:#126959;border-radius:12px;padding:12px 14px 8px}
+.valuation:hover,.valuation:focus-visible{border-color:#0da585;background:#e7f7f3}
+.valuation .metrics{display:grid;background:transparent;grid-template-columns:1fr 1fr;gap:8px;padding:0;color:inherit}
+.valuation .metrics>span{min-width:0;overflow-wrap:anywhere}
+.valuation .metrics b{color:#075e52;font-size:clamp(16px,1.4vw,21px)}
+.valuation .negative,.valuationBox .negative{color:#b94f26}
+.assumptions,.assumptions>span:last-child{display:flex;align-items:center;justify-content:space-between}
+.assumptions{font-size:11.5px;margin-top:8px;padding-top:7px;border-top:1px solid #d2eae4;color:#4e746d}
+.assumptions>span:last-child{font-weight:600;color:#007760}
+.assumptions .ico{width:13px;height:13px}
+.timing{color:#798098;font-size:12px;margin:10px 2px 0}
+.timing b{font-family:Arial;color:#424b64;margin-left:3px}
+.right .allocation{margin:var(--gap) 0}
+.riskFields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.riskFields label{font-size:13px;color:#505a72}
+.riskFields input{display:block;width:100%;margin-top:4px;font:600 17px Arial;color:var(--ink)}
+.valuationBox{border:1px solid #d2eae4;background:#eff9f6;padding:10px 17px;border-radius:10px;color:#126959;font-size:13px}
+.valuationBox b{font-size:15px}
+.valuationBox strong{font:700 22px Arial}
+.valuationBox small{font-size:12px;color:#456d64}
+#modalContent .riskNote{font-size:12px;margin:8px 0 13px;color:#67728d}
+@media(min-width:981px){
+ .right{--gap:16px}
+ .coached .right{--gap:12px}
+ .coached .chips{display:none}
+}
+@media(min-width:981px) and (max-height:850px){
+ .right{--gap:12px}
+ .right .result,.right .allocation{margin:11px 0}
+ .chips{display:none}
+ .valuation{padding:9px 12px 7px}
+ .timing{margin-top:7px}
+}
+@media(max-width:680px){
+ .summary{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ .summary b{font-size:15px;margin-left:3px}
+ .riskFields{gap:9px}
+ .riskFields label{font-size:12px}
+ #modalContent .foot{flex-wrap:wrap;gap:8px}
+ .valuation .metrics b{font-size:19px}
+}
+@media print{.valuationBox{break-inside:avoid}}
 .br-map{overflow:hidden;isolation:isolate;background:#e9edf3;user-select:none;touch-action:none;cursor:grab;--m-ink:#162746;font-family:Inter,"PingFang SC","Microsoft Yahei",system-ui,sans-serif}
 .br-map:active{cursor:grabbing}
 .br-map.br-drawing,.br-map.br-drawing:active{cursor:crosshair}
@@ -457,11 +501,11 @@ dialog{width:min(92vw,660px);max-height:91vh;border:none;box-shadow:0 18px 70px 
   <path d="M12 8h.01" />
 </symbol></svg>
 <header class="topbar">
-  <a class="brand" href="http://36.140.247.61:18080/beforerain/" title="打开联机版" target="_blank" rel="noopener"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNDAgNDAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiIiB4MT0iMCIgeDI9IjEiIHkxPSIwIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzgxN2JmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzQzMzdkZSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cmVjdCB4PSIwIiB5PSIwIiByeD0iMTIiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgZmlsbD0idXJsKCNiKSIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjciPjxwYXRoIGQ9Ik0xMCAyM2E3LjUgNy41IDAgMSAxIDExLjMtOS42QTYuNSA2LjUgMCAxIDEgMzAgMjMiLz48cGF0aCBkPSJNMTUuOCAyMC41bC00LjUgOG0xMS4yLTgtNi4zIDExbTEzLTExLTQuNSA4Ii8+PC9nPjwvc3ZnPgo=" alt="" width="36" height="36">BeforeRain</a><span class="subtitle">雨前防损调度沙盘</span>
-  <nav><button class="active" id="overview"><i data-i="map"></i>调度沙盘</button><button id="batches"><i data-i="clipboard-list"></i>批次计划</button></nav>
-  <div class="tools"><button id="guideStart"><i data-i="navigation"></i>演练引导</button><button id="help" title="操作说明"><i data-i="circle-help"></i></button><button id="report" class="dark"><i data-i="file-text"></i>生成报告</button></div>
+  <a class="brand" href="http://36.140.247.61:18080/beforerain/" title="打开联机版" target="_blank" rel="noopener"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNDAgNDAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiIiB4MT0iMCIgeDI9IjEiIHkxPSIwIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzgxN2JmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzQzMzdkZSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cmVjdCB4PSIwIiB5PSIwIiByeD0iMTIiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgZmlsbD0idXJsKCNiKSIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjciPjxwYXRoIGQ9Ik0xMCAyM2E3LjUgNy41IDAgMSAxIDExLjMtOS42QTYuNSA2LjUgMCAxIDEgMzAgMjMiLz48cGF0aCBkPSJNMTUuOCAyMC41bC00LjUgOG0xMS4yLTgtNi4zIDExbTEzLTExLTQuNSA4Ii8+PC9nPjwvc3ZnPgo=" alt="" width="36" height="36">BeforeRain</a><span class="subtitle">保险公司 · 车险防损岗</span>
+  <nav><button class="active" id="overview"><i data-i="map"></i>防损沙盘</button><button id="batches"><i data-i="clipboard-list"></i>批次计划</button></nav>
+  <div class="tools"><button id="guideStart"><i data-i="navigation"></i>演练引导</button><button id="help" title="操作说明"><i data-i="circle-help"></i></button><button id="report" class="dark"><i data-i="file-text"></i>防损建议书</button></div>
 </header>
-<section id="walk" aria-label="调度演练引导" hidden>
+<section id="walk" aria-label="险企防损演练引导" hidden>
   <div class="coach-progress"><span id="coachStep"></span><div id="coachDots"></div></div>
   <div class="coach-text" aria-live="polite"><strong id="coachTitle"></strong><p id="coachDesc"></p></div>
   <div class="coach-buttons">
@@ -472,10 +516,10 @@ dialog{width:min(92vw,660px);max-height:91vh;border:none;box-shadow:0 18px 70px 
 </section>
 <main>
   <aside class="left">
-    <div class="line heading"><h2><i data-i="sliders-horizontal"></i>资源配置</h2><button id="reset" class="muted"><i data-i="rotate-ccw"></i>重置</button></div>
+    <div class="line heading"><h2><i data-i="sliders-horizontal"></i>被保车行资源</h2><button id="reset" class="muted"><i data-i="rotate-ccw"></i>重置</button></div>
     <section class="hub">
-      <div class="hubplace"><i data-i="warehouse"></i>湖里库存中心</div>
-      <label class="biginput"><input type="number" min="1" max="10000" id="cars" aria-label="库存车辆" value="300"><span>辆待转移</span><i data-i="pencil"></i></label>
+      <div class="hubplace"><i data-i="warehouse"></i>湖里车行 · 承保库存</div>
+      <label class="biginput"><input type="number" min="1" max="10000" id="cars" aria-label="承保库存车辆" value="300"><span>辆承保车</span><i data-i="pencil"></i></label>
     </section>
     <div class="inputs">
       <label>移车司机<div class="num"><button data-for="drivers" data-step="-1" aria-label="减少司机"><i data-i="minus"></i></button><input id="drivers" type="number" min="0" max="1000" value="15"><span>人</span><button data-for="drivers" data-step="1" aria-label="增加司机"><i data-i="plus"></i></button></div></label>
@@ -503,17 +547,21 @@ dialog{width:min(92vw,660px);max-height:91vh;border:none;box-shadow:0 18px 70px 
     </section>
   </div>
   <aside class="right">
-    <div class="line heading"><h2><i data-i="sparkles"></i>决策助手</h2><small id="source">情景测算</small></div>
-    <div class="result"><div id="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"></circle><circle id="arc" cx="60" cy="60" r="52" pathLength="100"></circle></svg><div><strong id="rate">85</strong><b>%</b><span>完成率</span></div></div>
-      <div class="lead"><span>预计按时转移</span><strong id="moved">255</strong> <span>辆</span><div id="gap"></div></div>
+    <div class="line heading"><h2><i data-i="sparkles"></i>险企防损决策</h2><small id="source">情景测算</small></div>
+    <div class="result"><div id="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"></circle><circle id="arc" cx="60" cy="60" r="52" pathLength="100"></circle></svg><div><strong id="rate">85</strong><b>%</b><span>计划覆盖率</span></div></div>
+      <div class="lead"><span>预计可转移</span><strong id="moved">255</strong> <span>辆</span><div id="gap"></div></div>
     </div>
-    <div class="metrics"><div><span>预计停车费</span><b id="cost"></b></div><div><span>末批抵达</span><b id="finish"></b></div></div>
+    <button class="valuation" id="estimate" aria-label="调整保险防损试算假设">
+      <span class="metrics"><span>拟补贴停车费<b id="subsidy"></b></span><span>假设净减损<b id="net"></b></span></span>
+      <span class="assumptions"><span id="basis"></span><span>调整假设 <i data-i="chevron-right"></i></span></span>
+    </button>
+    <div class="line timing"><span>停车费 <b id="cost"></b></span><span>末批抵达 <b id="finish"></b></span></div>
     <section class="allocation"><div class="line"><h3>车辆分配</h3><button id="detail">查看批次 <i data-i="chevron-right"></i></button></div><div id="dist"></div></section>
-    <div class="advice"><div class="inline"><i data-i="zap"></i><b id="adTitle">调度建议</b></div><p id="adText"></p><button id="boost"></button></div>
+    <div class="advice"><div class="inline"><i data-i="zap"></i><b id="adTitle">防损建议</b></div><p id="adText"></p><button id="boost"></button></div>
     <div class="chat">
       <div id="reply" hidden></div>
       <div class="chips"><button data-command="增加2名司机">+2 名司机</button><button data-command="预算改为4000元">预算 4000 元</button><button data-command="延长30分钟">延长 30 分钟</button></div>
-      <div class="composer"><textarea aria-label="输入调度指令" id="prompt" rows="2" placeholder="输入调度指令，如“增加 4 名司机，18 点前完成转移”"></textarea><div class="line"><span><i data-i="sparkles"></i>自然语言指令 · 本地解析</span><button id="send" aria-label="发送指令" class="primary"><i data-i="arrow-up"></i></button></div></div>
+      <div class="composer"><textarea aria-label="输入试算条件" id="prompt" rows="2" placeholder="输入试算条件，如“增加 4 名司机，18 点前完成转移”"></textarea><div class="line"><span><i data-i="sparkles"></i>本地试算 · 不调度实车</span><button id="send" aria-label="发送指令" class="primary"><i data-i="arrow-up"></i></button></div></div>
     </div>
   </aside>
 </main>
@@ -1375,6 +1423,21 @@ async function routes(config,polygon=[]) {
   return {...config,lots,notice}
 }
 
+// 仅为本次推演的业务假设。概率差按百分点录入，金额按元展示。
+function preventionDefaults() {
+  return {cap:20, drop:0.1, severity:50000, extra:0}
+}
+
+function prevention(plan, assumptions=preventionDefaults()) {
+  const {cap, drop, severity, extra}=assumptions
+  const subsidy=plan.lots.reduce((n,l)=>n+l.moved*Math.min(l.price,cap),0)
+  const spend=subsidy+extra
+  const gross=Math.round(plan.moved*drop*severity/100)
+  const net=gross-spend
+  const threshold=plan.moved && severity ? spend*100/(plan.moved*severity) : null
+  return {subsidy, spend, gross, net, threshold}
+}
+
 ;
 // An opt-in walk-through. Every step changes the real plan, never a staged counter.
 function installTour(api) {
@@ -1430,13 +1493,13 @@ function installTour(api) {
     launch.title = '退出引导，保留当前方案'
     const p = api.getPlan()
     const add = p.extraDrivers
-    render(1, '车位够了，司机来得及吗？',
-      '15 名司机要在 4 小时内转移 300 辆车。司机每趟还要坐接驳车返回，按预设车程只能送达 '+p.moved+' 辆。',
+    render(1, '你是险企防损专员，哪些承保车还没有安排？',
+      '车行报备 300 辆承保车，15 名司机在 4 小时内预计能转移 '+p.moved+' 辆。还有 '+p.left+' 辆待安排，先试算增援。',
       '试算增派 '+add+' 名司机',()=>{
         api.change('增加'+add+'名司机')
         const plus = api.getPlan()
-        render(1, '多安排 '+add+' 名司机，预计多转移 '+(plus.moved-p.moved)+' 辆',
-          '这还是按预设车程推算的结果。接下来恢复 15 名司机，只改变路线用时，比较运力差异。',
+        render(1, '车行增派 '+add+' 人，可多覆盖 '+(plus.moved-p.moved)+' 辆',
+          '这只是预设车程下的结果。恢复 15 名司机，核对高德路线，看保险公司是否高估了转移能力。',
           api.sync?'恢复 15 人并同步千舆':'恢复 15 人，核对路线',checkRoutes,'#sync, #drivers')
       },'#boost, .result')
   }
@@ -1446,7 +1509,7 @@ function installTour(api) {
     const before = api.getPlan().moved
     next.disabled = true
     next.textContent = '复核路线中…'
-    el('coachTitle').textContent = '正在核对三条路线的往返用时'
+    el('coachTitle').textContent = '核验三条路线，重新评估承保车辆缺口'
     el('coachDesc').textContent = '读取驾车里程、路线折线和单程用时，司机、库存、预算和接驳车数量保持不变。'
     if (api.sync) await api.sync()
     if (!running || current !== session) return
@@ -1463,7 +1526,7 @@ function installTour(api) {
     const times = lines.map(l=>l.minutes).join(' / ')
     const fine = online===3?'':online?'其余线路保留预设值。':'路径仍为示意线。'
     render(2, label+'，预计抵达 '+before+' → '+after+' 辆',
-      'A、B、C 单程分别为 '+times+' 分钟。'+fine+'车程越长，司机能跑的趟数就越少。试试让 A 线中断。',
+      'A、B、C 单程分别为 '+times+' 分钟。'+fine+'尚有 '+(api.getPlan().left)+' 辆待安排。再测试 A 线受阻时的缺口。',
       '模拟 A 线积水',simulateFlood,'#incident,#source')
   }
   function simulateFlood() {
@@ -1473,24 +1536,27 @@ function installTour(api) {
     const p = api.getPlan()
     const blocked = p.lots.filter(l=>l.blocked).map(l=>l.id).join('、')
     render(3, blocked+' 线受阻，预计抵达 '+prev+' → '+p.moved+' 辆',
-      '保持积水区不变。假设 B 场能多开 60 个车位，同时把司机增至 42 人、接驳车增至 6 辆，再排一次。',
+      '与车行协商增援：假设 B 场多开 60 个车位，司机增至 42 人、接驳车增至 6 辆。积水区保持不变。',
       '试算增援方案',rescue,'#gap, #lots')
   }
   function rescue() {
+    const base = api.getEstimate()
     const prev = api.getPlan().moved
     api.change('B车位增加60个，司机增至42名，接驳车增至6辆')
     const p = api.getPlan()
-    const note = p.left?'仍差 '+p.left+' 辆，可退出引导继续调整。':'可在窗口内完成，出车前仍需复核路况和车位。'
-    render(4, '预计抵达 '+prev+' → '+p.moved+' 辆，分 '+p.batches.length+' 批转移',
-      '预计停车费 ¥'+p.cost.toLocaleString('zh-CN')+'。'+note+'打开报告可导出每组司机的发车清单。',
-      '查看调度报告',()=>{stop();api.showReport()},'#play,#report')
+    const now = api.getEstimate()
+    const delta = now.net-base.net
+    const note = '按示例假设且增援费为零，净减损较增援前'+(delta<0?'少':'多')+' ¥'+Math.abs(delta).toLocaleString('zh-CN')+'。'
+    render(4, '可覆盖 '+prev+' → '+p.moved+' 辆，险企拟补贴 ¥'+now.subsidy.toLocaleString('zh-CN'),
+      note+'查看内部建议书，导出车行复核单。',
+      '查看防损建议书',()=>{stop();api.showReport()},'#report,#estimate')
     watch.textContent = '播放推演'
     watch.onclick = () => {api.play();stop()}
   }
   launch.onclick = ()=>{
     if (running) {stop();return}
     const c = api.getConfig()
-    const modified = c.cars!==300||c.drivers!==15||c.shuttles!==3||c.start!==840||c.end!==1080||
+    const modified = api.customRisk()||c.cars!==300||c.drivers!==15||c.shuttles!==3||c.start!==840||c.end!==1080||
       c.budget!==6000||c.lots.some((l,i)=>l.blocked||!l.enabled||l.source!=='模拟'||
         l.capacity!==[110,120,120][i]||l.price!==[18,20,16][i])
     if (modified && !confirm('引导将恢复厦门演练的初始条件。要放弃当前更改并开始吗？')) return
@@ -1527,6 +1593,7 @@ const fmt=x=>Number(x).toLocaleString('zh-CN')
 const text=(n,v)=>$(n).textContent=v, html=(n,v)=>$(n).innerHTML=v
 const click=(n,fn)=>$(n).onclick=fn
 document.querySelectorAll('[data-i]').forEach(el=>el.outerHTML=icon(el.dataset.i))
+let assumptions=preventionDefaults()
 let c=defaults(), p, map, polygon=[], progress=0, speed=1, playing=false, frame, prevTime, drawing=false, resetting=false, toastTimer, requestId=0
 const service={}
 const modal=$('modal')
@@ -1546,7 +1613,7 @@ modal.onclose=()=>html('modalContent','')
 const letter=l=>'<span class="letter" style="--color:'+l.color+'">'+l.id+'</span>'
 const lotName=l=>l.name.replace('停车场','')
 const used=l=>l.enabled&&!l.blocked
-const mission=()=>[c.cars+' 辆库存',c.drivers+' 名司机',c.shuttles+' 辆接驳车',time(c.start)+' – '+time(c.end)].join('  ·  ')
+const mission=()=>[c.cars+' 辆承保车',c.drivers+' 名司机',c.shuttles+' 辆接驳车',time(c.start)+' – '+time(c.end)].join('  ·  ')
 function source(){
   const kinds=[...new Set(c.lots.map(l=>l.source))]
   return kinds.length!==1?'混合路线':kinds[0]==='模拟'?'模拟路线':kinds[0]
@@ -1565,11 +1632,11 @@ function recalc(){
   html('dist',p.lots.map(l=>'<div class="distribution" style="--color:'+l.color+'"><span class="dot"></span><button class="place" data-focus="'+l.id+'">'+l.name+'</button><div class="bar"><span style="width:'+100*l.moved/Math.max(1,l.capacity)+'%"></span></div><b>'+l.moved+' 辆</b></div>').join(''))
   text('moved',p.moved);text('rate',p.rate);$('arc').setAttribute('stroke-dasharray',p.rate+' 100')
   text('gap',p.left?'仍有 '+p.left+' 辆待安排':'全部可按时转移');$('gap').classList.toggle('ok',!p.left)
-  text('cost','¥'+fmt(p.cost));text('finish',p.moved?time(p.finish):'—')
+  updateEstimate();text('cost','¥'+fmt(p.cost));text('finish',p.moved?time(p.finish):'—')
   text('source',source());$('source').classList.toggle('online',source().startsWith('高德'))
   text('adText',p.suggestion);text('adTitle',!p.left?'转移目标可达':p.extraDrivers?'增援建议':p.capacity<c.cars?'车位不足':'调度建议')
   let action,fn
-  if(p.extraDrivers){const n=p.extraDrivers;action='采纳建议，增加 '+n+' 名司机';fn=()=>{c.drivers+=n;recalc();toast('已增派 '+n+' 名司机，预计转移 '+p.moved+' 辆')}}
+  if(p.extraDrivers){const n=p.extraDrivers;action='试算车行增派 '+n+' 名司机';fn=()=>{c.drivers+=n;recalc();toast('模拟增派 '+n+' 名司机，预计转移 '+p.moved+' 辆')}}
   else if(!p.left){action='查看完整调度计划';fn=()=>report(false)}
   else if(!c.shuttles){action='安排 1 辆接驳车';fn=()=>{c.shuttles=1;recalc()}}
   else if(p.minCost!=null&&c.budget<p.minCost){action='调整预算至 ¥'+fmt(p.minCost);fn=()=>{c.budget=p.minCost;recalc()}}
@@ -1664,6 +1731,8 @@ async function syncPaths(quiet=false){
   })
   recalc();map.fit()
   button.disabled=false;html('sync',icon('refresh-cw')+'同步千舆路线')
+  if(modal.open && $('estimateLive')){text('calcMoved',p.moved);$('assumptionForm').oninput()}
+  if(modal.open && $('switchReport'))report(!!modal.querySelector('.reportcap'))
   if(quiet)return next.notice
   if(!service.qianyu&&!service.web){showRoutes();return}
   toast(next.notice+' 预计转移 '+before+' → '+p.moved+' 辆',4800)
@@ -1672,7 +1741,7 @@ click('sync',()=>syncPaths())
 function reset(silent=false){
   requestId++;$('sync').disabled=false;html('sync',icon('refresh-cw')+'同步千舆路线')
   resetting=true;map.clear();map.fit();resetting=false
-  c=defaults();$('reply').hidden=true;$('prompt').value='';speed=1
+  c=defaults();assumptions=preventionDefaults();$('reply').hidden=true;$('prompt').value='';speed=1
   html('speed','1×'+icon('chevron-right'))
   recalc();if(!silent)toast('已恢复厦门演练初始条件')
 }
@@ -1759,26 +1828,55 @@ function batchRows(){
 }
 const columns=['批次','接驳组','出发','目的地','车辆数','抵达','预计返场']
 const table=(head,rows)=>'<table><thead><tr>'+head.map(t=>'<th>'+escape(t)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(t=>'<td>'+escape(t)+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+const money=v=>(v<0?'−':'')+'¥'+fmt(Math.abs(v))
+const describe=a=>'假设转移后出险率下降 '+a.drop+' 个百分点，单车平均赔款 '+money(a.severity)+'，每辆按停车费补贴、上限 '+money(a.cap)+'，另计险企增援费 '+money(a.extra)+'。'
+function updateEstimate(){
+  const v=prevention(p,assumptions)
+  text('subsidy',money(v.subsidy));text('net',money(v.net))
+  $('net').classList.toggle('negative',v.net<0)
+  text('basis','出险率降 '+assumptions.drop+' 个百分点')
+  $('estimate').title=describe(assumptions)
+}
+function breakdown(a){
+  const v=prevention(p,a)
+  const limit=v.threshold===null?'暂无可计算的临界值':v.threshold>100?'所需降幅超过 100 个百分点':'出险率降幅约 '+Number(v.threshold.toPrecision(3))+' 个百分点时收支平衡'
+  return '<div class="valuationBox"><div class="line"><b>假设净减损</b><strong class="'+(v.net<0?'negative':'')+'">'+money(v.net)+'</strong></div><div>预期赔款减少 '+money(v.gross)+' − 停车补贴 '+money(v.subsidy)+' − 增援费 '+money(a.extra)+'</div><small>'+limit+'。仅供情景比较，非实际减赔。</small></div>'
+}
+function estimate(){
+  const field=(name,label,min,max,step)=>'<label>'+label+'<input required type="number" id="assume-'+name+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+assumptions[name]+'"></label>'
+  modalShow(icon('sliders-horizontal')+'险企防损试算','<p>与不转移相比，预计可转移 <b id="calcMoved">'+p.moved+'</b> 辆。按各场模拟单价与补贴上限的较低者测算，车行承担余额。</p><form id="assumptionForm"><div class="riskFields">'+
+    field('cap','单车停车补贴上限（元）',0,1000000,1)+field('extra','险企另付增援费（元）',0,1000000000,1)+
+    field('drop','出险率降幅（百分点）',0,100,0.0001)+field('severity','单车平均赔款（元）',1,100000000,1)+
+    '</div><div id="estimateLive" aria-live="polite"></div><p class="riskNote">预期赔款减少 = 可转移辆数 × 出险率降幅 ÷ 100 × 单车平均赔款。默认值为虚构假设，不是历史赔付数据或高德预测。修改假设不改变车行排班。</p><div class="line foot"><button type="button" class="outline" id="restoreRisk">恢复示例</button><button class="primary" type="submit">应用假设</button></div></form>')
+  const form=$('assumptionForm')
+  const read=()=>Object.fromEntries(Object.keys(assumptions).map(k=>[k,$('assume-'+k).valueAsNumber]))
+  form.oninput=()=>html('estimateLive',form.checkValidity()?breakdown(read()):'<p>请填写有效的模拟参数。</p>')
+  click('restoreRisk',()=>{for(const [k,v] of Object.entries(preventionDefaults()))$('assume-'+k).value=v;form.oninput()})
+  form.onsubmit=e=>{e.preventDefault();if(!form.reportValidity())return;assumptions=read();updateEstimate();modal.close()}
+  form.oninput()
+}
+click('estimate',estimate)
 function report(isReport){
-  const overview='<div class="reportcap"><small>BEFORERAIN &nbsp; / &nbsp; 厦门 · 湖里库存中心</small><h2>'+p.moved+' 辆可按时抵达，'+p.left+' 辆待安排</h2>'+mission()+'</div>'
+  const overview='<div class="reportcap"><small>BEFORERAIN &nbsp; / &nbsp; 保险公司内部试算 · 厦门湖里车行</small><h2>'+p.moved+' 辆可按时抵达，'+p.left+' 辆待安排</h2>'+mission()+'</div>'
   const summary='<div class="summary"><span>完成率 <b>'+p.rate+'%</b></span><span>预计停车费 <b>¥'+fmt(p.cost)+'</b></span><span>执行批次 <b>'+p.batches.length+'</b></span><span>末批抵达 <b>'+(p.moved?time(p.finish):'—')+'</b></span></div>'
-  const body=isReport?overview+summary+table(['接收停车场','路线来源','里程','单程','分配 / 车位','停车费'],p.lots.map(l=>[l.name,l.source,l.km+' km',l.minutes+' 分钟',l.blocked?'风险区阻断':l.enabled?l.moved+' / '+l.capacity:'已停用','¥'+fmt(l.price*l.moved)]))+'<p class="notebox">'+p.suggestion+'</p><p>预算 ¥'+fmt(c.budget)+'，按每辆接驳车最多 7 名移车司机、交接 2 分钟计算。该结果为演练建议，不代表现场可通行或实际可用车位。</p>':'<p>'+mission()+' · 共 '+p.batches.length+' 批</p><div class="scrolltable">'+table(columns,batchRows())+'</div>'
-  modalShow(icon(isReport?'file-text':'clipboard-list')+(isReport?'雨前防损 · 调度报告':'车辆转移 · 批次计划'),body+'<div class="line foot"><button id="switchReport" class="outline">'+(isReport?'查看批次明细':'查看调度报告')+'</button><div class="inline"><button id="print" class="outline">打印 / PDF</button><button id="download" class="primary">'+icon('download')+'导出 CSV</button></div></div>','wide')
+  const body=isReport?overview+summary+breakdown(assumptions)+'<p class="riskNote">'+describe(assumptions)+'</p>'+table(['接收停车场','路线来源','里程','单程','分配 / 车位','停车费'],p.lots.map(l=>[l.name,l.source,l.km+' km',l.minutes+' 分钟',l.blocked?'风险区阻断':l.enabled?l.moved+' / '+l.capacity:'已停用','¥'+fmt(l.price*l.moved)]))+'<p class="notebox"><b>车行复核事项：</b>'+p.suggestion+' 车行确认人员到位后，由现场负责人决定是否执行。</p><p>停车预算 ¥'+fmt(c.budget)+'，按每辆接驳车最多 7 名移车司机、交接 2 分钟计算。该结果为演练建议，不代表现场可通行或实际可用车位。</p>':'<p>'+mission()+' · 共 '+p.batches.length+' 批</p><div class="scrolltable">'+table(columns,batchRows())+'</div>'
+  modalShow(icon(isReport?'file-text':'clipboard-list')+(isReport?'险企防损建议书 · 内部试算':'被保车行 · 批次复核单'),body+'<div class="line foot"><button id="switchReport" class="outline">'+(isReport?'查看车行批次':'查看防损建议书')+'</button><div class="inline"><button id="print" class="outline">打印 / PDF</button><button id="download" class="primary">'+icon('download')+ '导出车行 CSV</button></div></div>','wide')
   click('switchReport',()=>report(!isReport));click('download',download);click('print',()=>window.print())
 }
 function download(){
-  const rows=[['BeforeRain 雨前防损调度沙盘 · 厦门演练'],[mission()],['预计按时转移',p.moved,'未转移',p.left,'预计停车费',p.cost,'预算',c.budget],['场地','路线来源','公里','单程分钟','分配','容量','单价','状态'],...p.lots.map(l=>[l.name,l.source,l.km,l.minutes,l.moved,l.capacity,l.price,l.blocked?'阻断':l.enabled?'可用':'停用']),['风险区 GCJ-02',JSON.stringify(polygon)],[p.suggestion],[],columns,...batchRows()]
+  const rows=[['BeforeRain 保险防损建议 · 厦门车行复核单（演练）'],[mission()],['预计按时转移',p.moved,'未转移',p.left,'预计停车费',p.cost,'预算',c.budget],['停车补贴试算（元）',prevention(p,assumptions).subsidy,'每辆上限（元）',assumptions.cap,'按停车费与上限取低，非付款承诺'],['车行确认后再行动：人员、车位、道路通行和现场安全'],['场地','路线来源','公里','单程分钟','分配','容量','单价','状态'],...p.lots.map(l=>[l.name,l.source,l.km,l.minutes,l.moved,l.capacity,l.price,l.blocked?'阻断':l.enabled?'可用':'停用']),['风险区 GCJ-02',JSON.stringify(polygon)],[p.suggestion],[],columns,...batchRows()]
   const csv=rows.map(row=>row.map(cell=>'"'+String(cell).replaceAll('"','""')+'"').join(',')).join('\r\n')
   const a=document.createElement('a')
-  a.download='BeforeRain-厦门调度批次.csv';a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}))
+  a.download='BeforeRain-厦门车行防损复核单.csv';a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}))
   a.click();setTimeout(()=>URL.revokeObjectURL(a.href),8000)
 }
 click('report',()=>report(true));click('detail',()=>report(false));click('batches',()=>report(false))
-click('help',()=>modalShow(icon('circle-help')+'操作说明','<div class="guide"><h3>01　设置作业条件</h3><p>直接修改库存、司机、接驳车、预算和时间。点停车场名称改容量与单价，用开关停用场地。指令框支持“增派 4 名司机”“停用 A”“预算改为 4500 元”等本地规则，无需上传库存数据。</p><h3>02　让路线参与计算</h3><p>初始为厦门模拟路网。同步千舆路线会拉取三组起终点的驾车距离、预计时长和折线。单程用时向上取整到分钟。也可用高德路线复核窗口手工回填时长。</p><h3>03　演练风险与增援</h3><p>点击模拟积水，或在地图逐点画区后确认。重算会从原始库存重新排程，不延续上一轮批次。分别测试六种启发式策略，依次优先转移量、低费用、早抵达，不保证全局最优。画区仅剔除相交路线，不等于实时路况。</p><h3>04　播放与交接</h3><p>推演前标签为计划分配，开始后为已抵达数量。每批按一辆接驳车、最多 7 名移车司机、往返等时和 2 分钟交接计；接驳专职司机另计。导出 CSV 交给复核人。</p><p class="notebox">演练坐标、车位、价格和灾情均为示例。使用前需核实场地、道路、天气和人员安全。千舆服务：'+(service.qianyu?'已配置':'未配置，可在服务端 .env 中设置 QIANYU_API_KEY')+'。</p></div>','medium'))
+click('help',()=>modalShow(icon('circle-help')+'操作说明','<div class="guide"><h3>01　核对承保车辆</h3><p>你是保险公司的防损专员。车行提供汇总数据，不需要车主定位。直接修改承保库存、司机、接驳车、预算和时间。点停车场名称改容量与单价，用开关停用场地。指令框支持“增派 4 名司机”“停用 A”“预算改为 4500 元”等本地规则，无需上传库存数据。</p><h3>02　让路线参与计算</h3><p>初始为厦门模拟路网。同步千舆路线会拉取三组起终点的驾车距离、预计时长和折线。单程用时向上取整到分钟。也可用高德路线复核窗口手工回填时长。</p><h3>03　演练风险与增援</h3><p>点击模拟积水，或在地图逐点画区后确认。重算会从原始库存重新排程，不延续上一轮批次。分别测试六种启发式策略，依次优先转移量、低费用、早抵达，不保证全局最优。画区仅剔除相交路线，不等于实时路况。</p><h3>04　比较投入和减损</h3><p>点击右侧「调整假设」，比较停车补贴和增援费是否低于假设减少的赔款。建议书供险企内部打印，车行 CSV 只带补贴试算与批次，不含内部赔款假设。</p><h3>05　播放与交接</h3><p>推演前标签为计划分配，开始后为已抵达数量。每批按一辆接驳车、最多 7 名移车司机、往返等时和 2 分钟交接计；接驳专职司机另计。导出 CSV 交给复核人。</p><p class="notebox">演练坐标、车位、价格和灾情均为示例。使用前需核实场地、道路、天气和人员安全。千舆服务：'+(service.qianyu?'已配置':'未配置，可在服务端 .env 中设置 QIANYU_API_KEY')+'。</p></div>','medium'))
 recalc()
 
 installTour({
-  getPlan:()=>p, getConfig:()=>c,
+  getPlan:()=>p, getConfig:()=>c, getEstimate:()=>prevention(p,assumptions),
+  customRisk:()=>Object.entries(preventionDefaults()).some(([k,v])=>assumptions[k]!==v),
   reset:()=>reset(true),
   change:command=>{c=parse(command,c); recalc()},
   sync:service.qianyu||service.web ? ()=>syncPaths(true) : null,
@@ -1786,5 +1884,13 @@ installTour({
   closeOverlay:()=>{if(drawing)map.cancel(); $('toast').hidden=true},
   play:()=>{if(!playing)$('play').click()}
 })
+const entry=new URLSearchParams(location.search)
+if(entry.get('estimate')==='1' && entry.get('guide')!=='1'){
+  applyFlood()
+  c=parse('B车位增加60个，司机增至42名，接驳车增至6辆',c)
+  recalc()
+  $('toast').hidden=true
+  estimate()
+}
 </script>
 </body></html>

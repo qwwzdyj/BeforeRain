@@ -1,7 +1,7 @@
 // 运行：node --test tests/engine.mjs （Node.js 22.7+；不发出网络请求）
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { defaults, plan, parse, time, blockedBy, routes, amapUri } from '../web/engine.js'
+import { prevention, preventionDefaults, defaults, plan, parse, time, blockedBy, routes, amapUri } from '../web/engine.js'
 
 test('基准场景与增派司机', () => {
   const config=defaults()
@@ -91,4 +91,31 @@ test('随机 500 场：库存、预算、车位、司机、班次与截止约束
     assert.ok([...teams.values()].reduce((s,t)=>s+t.size,0)<=c.drivers)
     if(p.extraDrivers) assert.equal(plan({...c,drivers:c.drivers+p.extraDrivers}).left,0)
   }
+})
+
+test('险企只按实际分配补贴，超出单车上限部分由车行承担',()=>{
+  const p=plan(defaults())
+  assert.deepEqual(prevention(p),{spend:4780,subsidy:4780,gross:12750,net:7970,threshold:4780*100/(255*50000)})
+  const limited=prevention(p,{...preventionDefaults(),cap:17,extra:880})
+  assert.equal(limited.subsidy,230*17+25*16)
+  assert.equal(limited.spend,limited.subsidy+880)
+  assert.equal(limited.net,12750-limited.spend)
+  assert.equal(p.cost,4780)
+})
+
+test('录屏方案的减损与临界点；零降幅时不虚增收益',()=>{
+  const c=parse('B车位增加60个，司机增至42名，接驳车增至6辆',defaults())
+  c.lots.forEach((l,i)=>l.minutes=[10,12,20][i])
+  c.lots[0].blocked=true
+  const p=plan(c)
+  assert.deepEqual([p.moved,p.cost,time(p.finish),p.batches.length],[300,5520,'17:54',44])
+  assert.deepEqual(prevention(p),{spend:5520,subsidy:5520,gross:15000,net:9480,threshold:0.0368})
+  assert.equal(prevention(p,{...preventionDefaults(),drop:0}).net,-5520)
+  assert.equal(prevention(p,{...preventionDefaults(),drop:0.0368}).net,0)
+})
+
+test('无可转移车时不计算临界点，保留额外增援费用',()=>{
+  const p=plan({...defaults(),drivers:0})
+  const v=prevention(p,{...preventionDefaults(),extra:800})
+  assert.deepEqual(v,{spend:800,subsidy:0,gross:0,net:-800,threshold:null})
 })

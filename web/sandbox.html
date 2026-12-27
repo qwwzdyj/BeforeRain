@@ -2,17 +2,17 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>调度沙盘 · BeforeRain</title>
+<title>保险防损沙盘 · BeforeRain</title>
 <link rel="icon" href="brand.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="map.css">
 <link rel="stylesheet" href="tour.css">
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="./" title="返回项目首页"><img src="brand.svg" alt="" width="36" height="36">BeforeRain</a><span class="subtitle">雨前防损调度沙盘</span>
-  <nav><button class="active" id="overview"><i data-i="map"></i>调度沙盘</button><button id="batches"><i data-i="clipboard-list"></i>批次计划</button></nav>
-  <div class="tools"><button id="guideStart"><i data-i="navigation"></i>演练引导</button><button id="help" title="操作说明"><i data-i="circle-help"></i></button><button id="report" class="dark"><i data-i="file-text"></i>生成报告</button></div>
+  <a class="brand" href="./" title="返回项目首页"><img src="brand.svg" alt="" width="36" height="36">BeforeRain</a><span class="subtitle">保险公司 · 车险防损岗</span>
+  <nav><button class="active" id="overview"><i data-i="map"></i>防损沙盘</button><button id="batches"><i data-i="clipboard-list"></i>批次计划</button></nav>
+  <div class="tools"><button id="guideStart"><i data-i="navigation"></i>演练引导</button><button id="help" title="操作说明"><i data-i="circle-help"></i></button><button id="report" class="dark"><i data-i="file-text"></i>防损建议书</button></div>
 </header>
-<section id="walk" aria-label="调度演练引导" hidden>
+<section id="walk" aria-label="险企防损演练引导" hidden>
   <div class="coach-progress"><span id="coachStep"></span><div id="coachDots"></div></div>
   <div class="coach-text" aria-live="polite"><strong id="coachTitle"></strong><p id="coachDesc"></p></div>
   <div class="coach-buttons">
@@ -23,10 +23,10 @@
 </section>
 <main>
   <aside class="left">
-    <div class="line heading"><h2><i data-i="sliders-horizontal"></i>资源配置</h2><button id="reset" class="muted"><i data-i="rotate-ccw"></i>重置</button></div>
+    <div class="line heading"><h2><i data-i="sliders-horizontal"></i>被保车行资源</h2><button id="reset" class="muted"><i data-i="rotate-ccw"></i>重置</button></div>
     <section class="hub">
-      <div class="hubplace"><i data-i="warehouse"></i>湖里库存中心</div>
-      <label class="biginput"><input type="number" min="1" max="10000" id="cars" aria-label="库存车辆" value="300"><span>辆待转移</span><i data-i="pencil"></i></label>
+      <div class="hubplace"><i data-i="warehouse"></i>湖里车行 · 承保库存</div>
+      <label class="biginput"><input type="number" min="1" max="10000" id="cars" aria-label="承保库存车辆" value="300"><span>辆承保车</span><i data-i="pencil"></i></label>
     </section>
     <div class="inputs">
       <label>移车司机<div class="num"><button data-for="drivers" data-step="-1" aria-label="减少司机"><i data-i="minus"></i></button><input id="drivers" type="number" min="0" max="1000" value="15"><span>人</span><button data-for="drivers" data-step="1" aria-label="增加司机"><i data-i="plus"></i></button></div></label>
@@ -54,17 +54,21 @@
     </section>
   </div>
   <aside class="right">
-    <div class="line heading"><h2><i data-i="sparkles"></i>决策助手</h2><small id="source">情景测算</small></div>
-    <div class="result"><div id="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"></circle><circle id="arc" cx="60" cy="60" r="52" pathLength="100"></circle></svg><div><strong id="rate">85</strong><b>%</b><span>完成率</span></div></div>
-      <div class="lead"><span>预计按时转移</span><strong id="moved">255</strong> <span>辆</span><div id="gap"></div></div>
+    <div class="line heading"><h2><i data-i="sparkles"></i>险企防损决策</h2><small id="source">情景测算</small></div>
+    <div class="result"><div id="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"></circle><circle id="arc" cx="60" cy="60" r="52" pathLength="100"></circle></svg><div><strong id="rate">85</strong><b>%</b><span>计划覆盖率</span></div></div>
+      <div class="lead"><span>预计可转移</span><strong id="moved">255</strong> <span>辆</span><div id="gap"></div></div>
     </div>
-    <div class="metrics"><div><span>预计停车费</span><b id="cost"></b></div><div><span>末批抵达</span><b id="finish"></b></div></div>
+    <button class="valuation" id="estimate" aria-label="调整保险防损试算假设">
+      <span class="metrics"><span>拟补贴停车费<b id="subsidy"></b></span><span>假设净减损<b id="net"></b></span></span>
+      <span class="assumptions"><span id="basis"></span><span>调整假设 <i data-i="chevron-right"></i></span></span>
+    </button>
+    <div class="line timing"><span>停车费 <b id="cost"></b></span><span>末批抵达 <b id="finish"></b></span></div>
     <section class="allocation"><div class="line"><h3>车辆分配</h3><button id="detail">查看批次 <i data-i="chevron-right"></i></button></div><div id="dist"></div></section>
-    <div class="advice"><div class="inline"><i data-i="zap"></i><b id="adTitle">调度建议</b></div><p id="adText"></p><button id="boost"></button></div>
+    <div class="advice"><div class="inline"><i data-i="zap"></i><b id="adTitle">防损建议</b></div><p id="adText"></p><button id="boost"></button></div>
     <div class="chat">
       <div id="reply" hidden></div>
       <div class="chips"><button data-command="增加2名司机">+2 名司机</button><button data-command="预算改为4000元">预算 4000 元</button><button data-command="延长30分钟">延长 30 分钟</button></div>
-      <div class="composer"><textarea aria-label="输入调度指令" id="prompt" rows="2" placeholder="输入调度指令，如“增加 4 名司机，18 点前完成转移”"></textarea><div class="line"><span><i data-i="sparkles"></i>自然语言指令 · 本地解析</span><button id="send" aria-label="发送指令" class="primary"><i data-i="arrow-up"></i></button></div></div>
+      <div class="composer"><textarea aria-label="输入试算条件" id="prompt" rows="2" placeholder="输入试算条件，如“增加 4 名司机，18 点前完成转移”"></textarea><div class="line"><span><i data-i="sparkles"></i>本地试算 · 不调度实车</span><button id="send" aria-label="发送指令" class="primary"><i data-i="arrow-up"></i></button></div></div>
     </div>
   </aside>
 </main>

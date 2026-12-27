@@ -22,3 +22,47 @@ dialog{width:min(92vw,660px);max-height:91vh;border:none;box-shadow:0 18px 70px 
 @media(max-width:980px){.sandbox{display:none}main{height:auto;display:grid;grid-template-columns:1fr 1fr;overflow:visible}.center{grid-area:1/1/2/3;height:74vh;min-height:600px}.left{grid-area:2/1}.right{grid-area:2/2}aside{overflow:visible;--pad:23px}.topbar{position:sticky;top:0}.player{padding:16px 22px}.mapTools{left:16px;right:16px}.float button{padding:0 12px}.chips{flex-wrap:wrap}}
 @media(max-width:680px){main{display:flex;flex-direction:column}nav,.subtitle{display:none}.topbar{height:56px;padding:0 14px}.tools{gap:13px}.brand{font-size:20px}.brand img{width:30px;height:30px}.dark{font-size:12px;height:33px;padding:0 11px}.center{height:68vh;min-height:474px;order:-2}.right{order:-1;border-bottom:7px solid var(--bg)}.player{min-height:105px;padding:11px 14px 8px}.playtop .inline{gap:7px}#counter{font-size:11px}#counter b{font-size:12px}#play{font-size:12px;padding:0 8px;height:34px}#clock{font-size:16px}#speed{padding:3px 6px;gap:0}.mapTools{left:8px;right:8px;top:8px;gap:5px}.float,.float button{height:35px}.float button{padding:0 7px;font-size:11px}.float .ico{display:none}.float button:first-child .ico{display:inline-block;width:13px}.loc{display:none}aside{--pad:20px;--gap:18px}#modalContent{padding:15px}.modal-head{padding:12px 15px}.tabs,.routefooter,.summary,.foot{flex-wrap:wrap;gap:8px}.tabs button{padding:3px;font-size:11px}.tabs .letter{width:20px;height:20px;font-size:10px}td,th{padding:6px;font-size:11px}.foot button{padding:0 8px}#toast{width:max-content}.hub{background-size:auto 100%}#mapHint{font-size:11px;top:51px}}
 @media print{body>header,body>main,#toast,.foot,#close{display:none!important}dialog[open],#modalContent,.scrolltable{position:static;display:block!important;height:auto;max-height:none;width:100%;max-width:none;overflow:visible;margin:0;padding:0;box-shadow:none}dialog::backdrop{background:white}body,html{overflow:visible;height:auto}tr{break-inside:avoid}}
+
+/* 险企防损试算：与车行的总停车费及排班分开。 */
+.valuation{display:block;text-align:left;width:100%;background:#eef7f6;border:1px solid #d9efea;color:#126959;border-radius:12px;padding:12px 14px 8px}
+.valuation:hover,.valuation:focus-visible{border-color:#0da585;background:#e7f7f3}
+.valuation .metrics{display:grid;background:transparent;grid-template-columns:1fr 1fr;gap:8px;padding:0;color:inherit}
+.valuation .metrics>span{min-width:0;overflow-wrap:anywhere}
+.valuation .metrics b{color:#075e52;font-size:clamp(16px,1.4vw,21px)}
+.valuation .negative,.valuationBox .negative{color:#b94f26}
+.assumptions,.assumptions>span:last-child{display:flex;align-items:center;justify-content:space-between}
+.assumptions{font-size:11.5px;margin-top:8px;padding-top:7px;border-top:1px solid #d2eae4;color:#4e746d}
+.assumptions>span:last-child{font-weight:600;color:#007760}
+.assumptions .ico{width:13px;height:13px}
+.timing{color:#798098;font-size:12px;margin:10px 2px 0}
+.timing b{font-family:Arial;color:#424b64;margin-left:3px}
+.right .allocation{margin:var(--gap) 0}
+.riskFields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.riskFields label{font-size:13px;color:#505a72}
+.riskFields input{display:block;width:100%;margin-top:4px;font:600 17px Arial;color:var(--ink)}
+.valuationBox{border:1px solid #d2eae4;background:#eff9f6;padding:10px 17px;border-radius:10px;color:#126959;font-size:13px}
+.valuationBox b{font-size:15px}
+.valuationBox strong{font:700 22px Arial}
+.valuationBox small{font-size:12px;color:#456d64}
+#modalContent .riskNote{font-size:12px;margin:8px 0 13px;color:#67728d}
+@media(min-width:981px){
+ .right{--gap:16px}
+ .coached .right{--gap:12px}
+ .coached .chips{display:none}
+}
+@media(min-width:981px) and (max-height:850px){
+ .right{--gap:12px}
+ .right .result,.right .allocation{margin:11px 0}
+ .chips{display:none}
+ .valuation{padding:9px 12px 7px}
+ .timing{margin-top:7px}
+}
+@media(max-width:680px){
+ .summary{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ .summary b{font-size:15px;margin-left:3px}
+ .riskFields{gap:9px}
+ .riskFields label{font-size:12px}
+ #modalContent .foot{flex-wrap:wrap;gap:8px}
+ .valuation .metrics b{font-size:19px}
+}
+@media print{.valuationBox{break-inside:avoid}}

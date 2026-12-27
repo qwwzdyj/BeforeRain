@@ -270,3 +270,18 @@ export async function routes(config,polygon=[]) {
   })
   return {...config,lots,notice}
 }
+
+// 仅为本次推演的业务假设。概率差按百分点录入，金额按元展示。
+export function preventionDefaults() {
+  return {cap:20, drop:0.1, severity:50000, extra:0}
+}
+
+export function prevention(plan, assumptions=preventionDefaults()) {
+  const {cap, drop, severity, extra}=assumptions
+  const subsidy=plan.lots.reduce((n,l)=>n+l.moved*Math.min(l.price,cap),0)
+  const spend=subsidy+extra
+  const gross=Math.round(plan.moved*drop*severity/100)
+  const net=gross-spend
+  const threshold=plan.moved && severity ? spend*100/(plan.moved*severity) : null
+  return {subsidy, spend, gross, net, threshold}
+}
