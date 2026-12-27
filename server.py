@@ -186,6 +186,49 @@ class Handler(BaseHTTPRequestHandler):
         if not head:
             self.wfile.write(content)
 
+    def stream_demo(self, file, head):
+        """Stream the public MP4; browsers seek to guide chapters via byte ranges."""
+        total = file.stat().st_size
+        start, end = 0, total - 1
+        requested = self.headers.get("Range", "")
+        if requested:
+            m = re.fullmatch(r"bytes=(\d{0,16})-(\d{0,16})", requested.strip())
+            if m and (m[1] or m[2]):
+                if m[1]:
+                    start = int(m[1])
+                    end = min(end, int(m[2])) if m[2] else end
+                else:
+                    start = max(0, total - int(m[2]))
+            else:
+                start = total
+            if start > end:
+                self.send_response(416)
+                self.send_header("Content-Range", f"bytes */{total}")
+                self.end_headers()
+                return
+        self.send_response(206 if requested else 200)
+        if requested:
+            self.send_header("Content-Range", f"bytes {start}-{end}/{total}")
+        self.send_header("Accept-Ranges", "bytes")
+        self.send_header("Content-Type", "video/mp4")
+        self.send_header("Content-Length", str(end-start+1))
+        self.send_header("Cache-Control", "public, max-age=3600")
+        self.end_headers()
+        if head:
+            return
+        try:
+            with file.open("rb") as stream:
+                stream.seek(start)
+                left = end-start+1
+                while left > 0:
+                    chunk = stream.read(min(65536, left))
+                    if not chunk:
+                        break
+                    self.wfile.write(chunk)
+                    left -= len(chunk)
+        except (BrokenPipeError, ConnectionResetError):
+            pass  # Paused or skipped to a different chapter.
+
     def do_GET(self, head=False):
         path = unquote(urlsplit(self.path).path)
         if path == "/api/config":
@@ -196,7 +239,9 @@ class Handler(BaseHTTPRequestHandler):
         file = (WEB / (path.lstrip("/") or "index.html")).resolve()
         if WEB not in file.parents or not file.is_file() or any(p.startswith(".") for p in file.relative_to(WEB).parts):
             return self.reply(404, {"ok": False, "notice": "文件不存在"}, head=head)
-        mime = "text/javascript" if file.suffix == ".js" else mimetypes.guess_type(str(file))[0]
+        if file.suffix == ".mp4":
+            return self.stream_demo(file, head)
+        mime = {".js": "text/javascript", ".webp": "image/webp"}.get(file.suffix) or mimetypes.guess_type(str(file))[0]
         return self.reply(200, file.read_bytes(), mime or "application/octet-stream", head)
 
     def do_HEAD(self):

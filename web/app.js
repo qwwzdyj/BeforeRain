@@ -1,4 +1,5 @@
 import { defaults, plan, parse, time, amapUri, routes, blockedBy } from './engine.js'
+import { installTour } from './tour.js'
 const $=s=>document.getElementById(s)
 const icon=n=>'<svg aria-hidden="true" class="ico"><use href="icons.svg#'+n+'"></use></svg>'
 const escape=s=>String(s).replace(/[<>&"']/g,c=>'&#'+c.charCodeAt(0)+';')
@@ -7,7 +8,7 @@ const text=(n,v)=>$(n).textContent=v, html=(n,v)=>$(n).innerHTML=v
 const click=(n,fn)=>$(n).onclick=fn
 document.querySelectorAll('[data-i]').forEach(el=>el.outerHTML=icon(el.dataset.i))
 let c=defaults(), p, map, polygon=[], progress=0, speed=1, playing=false, frame, prevTime, drawing=false, resetting=false, toastTimer, requestId=0
-const service=await fetch('./api/config').then(r=>r.json()).catch(()=>({}))
+const service=await fetch('./api/config', { signal: AbortSignal.timeout(6000) }).then(r=>r.json()).catch(()=>({}))
 const modal=$('modal')
 function toast(message,duration=3400){
   clearTimeout(toastTimer);text('toast',message);$('toast').hidden=false
@@ -123,14 +124,15 @@ map=window.createRainMap($('map'),{
   }
 })
 click('draw',()=>{pause();drawing?map.cancel():map.draw()})
-click('incident',()=>{
+function applyFlood(){
   const path=c.lots[0].path
   const [x,y]=path[Math.floor(path.length*.57)]
   map.setPolygon([[x-.0025,y-.0016],[x-.0022,y+.001],[x+.0003,y+.0022],[x+.0032,y+.0008],[x+.0024,y-.0018],[x-.0003,y-.0021]])
-})
+}
+click('incident',applyFlood)
 click('clear',()=>map.clear())
 click('overview',()=>{map.fit();if(drawing)map.cancel()})
-click('sync',async()=>{
+async function syncPaths(quiet=false){
   const op=++requestId
   const button=$('sync');button.disabled=true;html('sync',icon('refresh-cw')+'正在算路…')
   const next=await routes(c,polygon)
@@ -142,17 +144,19 @@ click('sync',async()=>{
   })
   recalc();map.fit()
   button.disabled=false;html('sync',icon('refresh-cw')+'同步千舆路线')
+  if(quiet)return next.notice
   if(!service.qianyu&&!service.web){showRoutes();return}
   toast(next.notice+' 预计转移 '+before+' → '+p.moved+' 辆',4800)
-})
-function reset(){
+}
+click('sync',()=>syncPaths())
+function reset(silent=false){
   requestId++;$('sync').disabled=false;html('sync',icon('refresh-cw')+'同步千舆路线')
   resetting=true;map.clear();map.fit();resetting=false
   c=defaults();$('reply').hidden=true;$('prompt').value='';speed=1
   html('speed','1×'+icon('chevron-right'))
-  recalc();toast('已恢复厦门演练初始条件')
+  recalc();if(!silent)toast('已恢复厦门演练初始条件')
 }
-click('reset',reset)
+click('reset',()=>reset())
 function updateField(k){
   const field=$(k)
   if(k==='start'||k==='end'){
@@ -252,3 +256,13 @@ function download(){
 click('report',()=>report(true));click('detail',()=>report(false));click('batches',()=>report(false))
 click('help',()=>modalShow(icon('circle-help')+'操作说明','<div class="guide"><h3>01　设置作业条件</h3><p>直接修改库存、司机、接驳车、预算和时间。点停车场名称改容量与单价，用开关停用场地。指令框支持“增派 4 名司机”“停用 A”“预算改为 4500 元”等本地规则，无需上传库存数据。</p><h3>02　让路线参与计算</h3><p>初始为厦门模拟路网。同步千舆路线会拉取三组起终点的驾车距离、预计时长和折线。单程用时向上取整到分钟。也可用高德路线复核窗口手工回填时长。</p><h3>03　演练风险与增援</h3><p>点击模拟积水，或在地图逐点画区后确认。重算会从原始库存重新排程，不延续上一轮批次。分别测试六种启发式策略，依次优先转移量、低费用、早抵达，不保证全局最优。画区仅剔除相交路线，不等于实时路况。</p><h3>04　播放与交接</h3><p>推演前标签为计划分配，开始后为已抵达数量。每批按一辆接驳车、最多 7 名移车司机、往返等时和 2 分钟交接计；接驳专职司机另计。导出 CSV 交给复核人。</p><p class="notebox">演练坐标、车位、价格和灾情均为示例。使用前需核实场地、道路、天气和人员安全。千舆服务：'+(service.qianyu?'已配置':'未配置，可在服务端 .env 中设置 QIANYU_API_KEY')+'。</p></div>','medium'))
 recalc()
+
+installTour({
+  getPlan:()=>p, getConfig:()=>c,
+  reset:()=>reset(true),
+  change:command=>{c=parse(command,c); recalc()},
+  sync:service.qianyu||service.web ? ()=>syncPaths(true) : null,
+  flood:applyFlood, showReport:()=>report(true),
+  closeOverlay:()=>{if(drawing)map.cancel(); $('toast').hidden=true},
+  play:()=>{if(!playing)$('play').click()}
+})

@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BeforeRain · 雨前防损调度沙盘</title>
+<title>调度沙盘 · BeforeRain</title>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNDAgNDAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiIiB4MT0iMCIgeDI9IjEiIHkxPSIwIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzgxN2JmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzQzMzdkZSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cmVjdCB4PSIwIiB5PSIwIiByeD0iMTIiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgZmlsbD0idXJsKCNiKSIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjciPjxwYXRoIGQ9Ik0xMCAyM2E3LjUgNy41IDAgMSAxIDExLjMtOS42QTYuNSA2LjUgMCAxIDEgMzAgMjMiLz48cGF0aCBkPSJNMTUuOCAyMC41bC00LjUgOG0xMS4yLTgtNi4zIDExbTEzLTExLTQuNSA4Ii8+PC9nPjwvc3ZnPgo="><style>:root{--ink:#19213c;--grey:#788198;--border:#e6e9f1;--accent:#5752ec;--light:#f1f1ff;--bg:#f6f7fa;--pad:clamp(19px,1.65vw,32px);--gap:clamp(15px,2.5vh,34px);font:14px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",Arial,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
 *{box-sizing:border-box}body,h2,h3,p{margin:0}body{background:var(--bg)}[hidden]{display:none!important}
 button,a,label,input,textarea{font:inherit;color:inherit}button,a{cursor:pointer;text-decoration:none}button{border:0;display:inline-flex;align-items:center;justify-content:center;gap:7px;background:none;padding:0;transition:color .14s,background .14s,box-shadow .14s;white-space:nowrap;font-weight:500}button:hover,a:hover{color:var(--accent)}button:disabled{opacity:.55;cursor:progress}button:active{transform:translateY(1px)}input,textarea{outline:0;background:none;border:none;padding:0;min-width:0}input[type=number]{appearance:textfield;-moz-appearance:textfield}input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{appearance:none;margin:0}input::-webkit-calendar-picker-indicator{display:none}button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
@@ -68,6 +68,62 @@ dialog{width:min(92vw,660px);max-height:91vh;border:none;box-shadow:0 18px 70px 
 .br-map.br-compact .br-controls button{height:28px;width:28px}
 .br-map .br-label.br-below:after{top:-4px;bottom:auto;transform:translateX(-50%) rotate(225deg)}
 .mapwrap:has(.loc) .br-map .br-scale{display:none}
+#guideStart{font-size:13px;gap:6px;padding:7px 11px;background:#f1f1ff;color:#4f4bea;border-radius:8px}
+#guideStart .ico{width:15px;height:15px}
+#guideStart[aria-pressed=true]{background:#e8e9ff}
+.brand:hover{color:inherit}
+#walk{display:flex;align-items:center;gap:26px;padding:15px var(--pad);background:linear-gradient(115deg,#eef1ff,#f6f9ff);border-bottom:1px solid #ced8ff}
+.coach-progress{min-width:102px;color:#4b4bdf;font-size:13px;font-weight:650;letter-spacing:.3px}
+#coachDots{display:flex;gap:4px;margin-top:8px}
+#coachDots b{height:4px;flex:1;border-radius:5px;background:#d4dcf3}
+#coachDots .done{background:#5752ec}
+.coach-text{flex:1}
+.coach-text strong{font-size:16px;line-height:1.4;color:#1d2b54}
+.coach-text p{margin:4px 0 0;font-size:13px;line-height:1.55;color:#556185}
+.coach-buttons{display:flex;align-items:center;gap:14px}
+#coachExit{padding:7px;color:#667392;border-radius:8px}
+#coachExit:hover{background:white}
+#coachNext{min-width:140px;box-shadow:0 4px 14px #353a9f1a;font-size:13px}
+#coachWatch{color:#4b4bdf}
+#coachNext:disabled{cursor:progress}
+.coach-mark{outline:2px solid #6b69f4!important;outline-offset:3px;border-radius:7px;animation:indicate .7s 2 alternate}
+@keyframes indicate{from{box-shadow:0 0 0 0 #717ef944}to{box-shadow:0 0 0 9px #717ef916}}
+@media(min-width:981px){
+ body.coached{display:flex;flex-direction:column;height:100dvh}
+ .coached .topbar{flex:none}
+ .coached main{height:auto;flex:1;min-height:0}
+ .coached aside{--gap:15px}
+ .coached .lot{padding:10px 0}
+ .coached .allocation{margin:13px 0}
+ .coached .player{min-height:112px;padding-block:14px}
+ .coached .advice{padding:11px 14px}
+ .coached .chips{display:none}
+ .coached .result{margin:14px 0}
+ .coached .hub{padding:10px 12px}
+}
+@media(max-width:980px){
+ #walk{padding:14px 20px;display:grid;grid-template-columns:1fr auto;gap:10px}
+ .coach-text{grid-column:1/-1}
+ .coach-progress{grid-row:2;width:90px;min-width:0;font-size:12px}
+ .coach-buttons{grid-row:2;gap:8px}
+ #coachExit{padding:4px}
+ #coachNext,#coachWatch{font-size:12px;min-width:0;height:36px;padding:0 10px}
+ #coachWatch{padding:0}
+}
+@media(max-width:680px){
+ .topbar .brand{font-size:18px;gap:6px}
+ .topbar .tools{gap:9px}
+ #guideStart{font-size:12px;padding:5px 7px}
+ #guideStart .ico{display:none}
+ #walk{padding:12px 15px}
+ .coach-text p{font-size:12px}
+ .coach-text strong{font-size:14px}
+ #coachExit .ico{width:15px;height:15px}
+ .coached .center{height:calc(100svh - 205px);min-height:410px}
+}
+@media(max-width:385px){.tools #help{display:none}.topbar .brand img{width:25px;height:25px}}
+@media(prefers-reduced-motion:reduce){.coach-mark{animation:none}}
+@media print{#walk{display:none!important}}
 </style></head>
 <body><svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg"><!-- Lucide Icons, see LICENSE-Lucide.txt --><symbol viewBox="0 0 24 24" id="pic-cloud-rain">
   <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242" />
@@ -401,10 +457,19 @@ dialog{width:min(92vw,660px);max-height:91vh;border:none;box-shadow:0 18px 70px 
   <path d="M12 8h.01" />
 </symbol></svg>
 <header class="topbar">
-  <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNDAgNDAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiIiB4MT0iMCIgeDI9IjEiIHkxPSIwIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzgxN2JmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzQzMzdkZSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cmVjdCB4PSIwIiB5PSIwIiByeD0iMTIiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgZmlsbD0idXJsKCNiKSIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjciPjxwYXRoIGQ9Ik0xMCAyM2E3LjUgNy41IDAgMSAxIDExLjMtOS42QTYuNSA2LjUgMCAxIDEgMzAgMjMiLz48cGF0aCBkPSJNMTUuOCAyMC41bC00LjUgOG0xMS4yLTgtNi4zIDExbTEzLTExLTQuNSA4Ii8+PC9nPjwvc3ZnPgo=" alt="" width="36" height="36">BeforeRain</div><span class="subtitle">雨前防损调度沙盘</span>
+  <a class="brand" href="http://36.140.247.61:18080/beforerain/" title="打开联机版" target="_blank" rel="noopener"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNDAgNDAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiIiB4MT0iMCIgeDI9IjEiIHkxPSIwIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzgxN2JmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzQzMzdkZSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cmVjdCB4PSIwIiB5PSIwIiByeD0iMTIiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgZmlsbD0idXJsKCNiKSIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjciPjxwYXRoIGQ9Ik0xMCAyM2E3LjUgNy41IDAgMSAxIDExLjMtOS42QTYuNSA2LjUgMCAxIDEgMzAgMjMiLz48cGF0aCBkPSJNMTUuOCAyMC41bC00LjUgOG0xMS4yLTgtNi4zIDExbTEzLTExLTQuNSA4Ii8+PC9nPjwvc3ZnPgo=" alt="" width="36" height="36">BeforeRain</a><span class="subtitle">雨前防损调度沙盘</span>
   <nav><button class="active" id="overview"><i data-i="map"></i>调度沙盘</button><button id="batches"><i data-i="clipboard-list"></i>批次计划</button></nav>
-  <div class="tools"><a class="sandbox" target="_blank" rel="noopener noreferrer" href="http://36.140.247.61:18080/beforerain/">打开千舆联机版 ↗</a><button id="help" title="操作说明"><i data-i="circle-help"></i></button><button id="report" class="dark"><i data-i="file-text"></i>生成报告</button></div>
+  <div class="tools"><button id="guideStart"><i data-i="navigation"></i>演练引导</button><button id="help" title="操作说明"><i data-i="circle-help"></i></button><button id="report" class="dark"><i data-i="file-text"></i>生成报告</button></div>
 </header>
+<section id="walk" aria-label="调度演练引导" hidden>
+  <div class="coach-progress"><span id="coachStep"></span><div id="coachDots"></div></div>
+  <div class="coach-text" aria-live="polite"><strong id="coachTitle"></strong><p id="coachDesc"></p></div>
+  <div class="coach-buttons">
+    <button id="coachWatch" hidden>播放推演</button>
+    <button class="primary" id="coachNext"></button>
+    <button id="coachExit" aria-label="退出引导，保留当前方案" title="退出引导，保留当前方案"><i data-i="x"></i></button>
+  </div>
+</section>
 <main>
   <aside class="left">
     <div class="line heading"><h2><i data-i="sliders-horizontal"></i>资源配置</h2><button id="reset" class="muted"><i data-i="rotate-ccw"></i>重置</button></div>
@@ -420,7 +485,7 @@ dialog{width:min(92vw,660px);max-height:91vh;border:none;box-shadow:0 18px 70px 
     </div>
     <div class="line parkhead"><h3>接收停车场</h3><small id="seats"></small></div>
     <div id="lots"></div>
-    <button id="geo" class="outline"><i data-i="search"></i>千舆 · 核验候选地址</button>
+    <a class="outline inline" href="http://36.140.247.61:18080/beforerain/" target="_blank" rel="noopener" style="justify-content:center;margin-top:auto"><i data-i="external-link"></i>打开千舆联机版</a><button id="geo" hidden></button>
   </aside>
   <div class="center">
     <div class="mapwrap">
@@ -1311,6 +1376,150 @@ async function routes(config,polygon=[]) {
 }
 
 ;
+// An opt-in walk-through. Every step changes the real plan, never a staged counter.
+function installTour(api) {
+  const el = id => document.getElementById(id)
+  const bar = el('walk')
+  const next = el('coachNext')
+  const watch = el('coachWatch')
+  const launch = el('guideStart')
+  let session = 0
+  let running = false
+  let highlights = []
+  let shortcut = null
+  const qs = new URLSearchParams(location.search)
+
+  function stop() {
+    session++
+    running = false
+    bar.hidden = true
+    document.body.classList.remove('coached')
+    highlights.forEach(item => item.classList.remove('coach-mark'))
+    launch.removeAttribute('aria-pressed')
+    launch.title = '开始引导演练'
+    if (qs.has('guide') && location.protocol !== 'file:') {
+      qs.delete('guide')
+      const params = qs.toString()
+      history.replaceState(null,'',location.pathname+(params?'?'+params:'')+location.hash)
+    }
+  }
+  function render(stage, title, desc, label, action, focus) {
+    el('coachStep').textContent = '步骤 0'+stage+' / 04'
+    el('coachDots').innerHTML = [1,2,3,4].map(i=>'<b class="'+(stage>=i?'done':'')+'"></b>').join('')
+    el('coachTitle').textContent = title
+    el('coachDesc').textContent = desc
+    next.disabled = false
+    next.textContent = label
+    next.onclick = action
+    watch.hidden = stage !== 4 || !api.getPlan().moved
+    shortcut = focus.split(',')[0]
+    highlights.forEach(n => n.classList.remove('coach-mark'))
+    highlights = Array.from(document.querySelectorAll(focus))
+    shortcut = focus.split(',')[0]
+    highlights.forEach(n => n.classList.add('coach-mark'))
+    if (window.innerWidth <= 980) window.scrollTo({top:0,behavior:'smooth'})
+  }
+  function start() {
+    api.reset()
+    api.closeOverlay()
+    session++
+    running = true
+    bar.hidden = false
+    document.body.classList.add('coached')
+    launch.setAttribute('aria-pressed','true')
+    launch.title = '退出引导，保留当前方案'
+    const p = api.getPlan()
+    const add = p.extraDrivers
+    render(1, '车位够了，司机来得及吗？',
+      '15 名司机要在 4 小时内转移 300 辆车。司机每趟还要坐接驳车返回，按预设车程只能送达 '+p.moved+' 辆。',
+      '试算增派 '+add+' 名司机',()=>{
+        api.change('增加'+add+'名司机')
+        const plus = api.getPlan()
+        render(1, '多安排 '+add+' 名司机，预计多转移 '+(plus.moved-p.moved)+' 辆',
+          '这还是按预设车程推算的结果。接下来恢复 15 名司机，只改变路线用时，比较运力差异。',
+          api.sync?'恢复 15 人并同步千舆':'恢复 15 人，核对路线',checkRoutes,'#sync, #drivers')
+      },'#boost, .result')
+  }
+  async function checkRoutes() {
+    const current = session
+    api.reset()
+    const before = api.getPlan().moved
+    next.disabled = true
+    next.textContent = '复核路线中…'
+    el('coachTitle').textContent = '正在核对三条路线的往返用时'
+    el('coachDesc').textContent = '读取驾车里程、路线折线和单程用时，司机、库存、预算和接驳车数量保持不变。'
+    if (api.sync) await api.sync()
+    if (!running || current !== session) return
+    const lines = api.getConfig().lots
+    const online = lines.filter(l=>l.source.startsWith('高德')).length
+    let label = '已复核 '+online+' 条高德路线'
+    if (!online) {
+      label = api.sync?'算路未成功，改用样例时长':'离线演练 · 样例时长'
+      // Keep the original schematic routes. Only replace the minutes, as in the proposal.
+      lines.forEach((l,i)=>{l.minutes=[10,12,20][i]; l.source='样例时长'})
+      api.change('')
+    }
+    const after = api.getPlan().moved
+    const times = lines.map(l=>l.minutes).join(' / ')
+    const fine = online===3?'':online?'其余线路保留预设值。':'路径仍为示意线。'
+    render(2, label+'，预计抵达 '+before+' → '+after+' 辆',
+      'A、B、C 单程分别为 '+times+' 分钟。'+fine+'车程越长，司机能跑的趟数就越少。试试让 A 线中断。',
+      '模拟 A 线积水',simulateFlood,'#incident,#source')
+  }
+  function simulateFlood() {
+    const prev = api.getPlan().moved
+    api.flood()
+    api.closeOverlay()
+    const p = api.getPlan()
+    const blocked = p.lots.filter(l=>l.blocked).map(l=>l.id).join('、')
+    render(3, blocked+' 线受阻，预计抵达 '+prev+' → '+p.moved+' 辆',
+      '保持积水区不变。假设 B 场能多开 60 个车位，同时把司机增至 42 人、接驳车增至 6 辆，再排一次。',
+      '试算增援方案',rescue,'#gap, #lots')
+  }
+  function rescue() {
+    const prev = api.getPlan().moved
+    api.change('B车位增加60个，司机增至42名，接驳车增至6辆')
+    const p = api.getPlan()
+    const note = p.left?'仍差 '+p.left+' 辆，可退出引导继续调整。':'可在窗口内完成，出车前仍需复核路况和车位。'
+    render(4, '预计抵达 '+prev+' → '+p.moved+' 辆，分 '+p.batches.length+' 批转移',
+      '预计停车费 ¥'+p.cost.toLocaleString('zh-CN')+'。'+note+'打开报告可导出每组司机的发车清单。',
+      '查看调度报告',()=>{stop();api.showReport()},'#play,#report')
+    watch.textContent = '播放推演'
+    watch.onclick = () => {api.play();stop()}
+  }
+  launch.onclick = ()=>{
+    if (running) {stop();return}
+    const c = api.getConfig()
+    const modified = c.cars!==300||c.drivers!==15||c.shuttles!==3||c.start!==840||c.end!==1080||
+      c.budget!==6000||c.lots.some((l,i)=>l.blocked||!l.enabled||l.source!=='模拟'||
+        l.capacity!==[110,120,120][i]||l.price!==[18,20,16][i])
+    if (modified && !confirm('引导将恢复厦门演练的初始条件。要放弃当前更改并开始吗？')) return
+    start()
+  }
+  el('coachExit').onclick = stop
+  document.addEventListener('keydown',e=>{
+    if(running && e.key==='Escape' && !el('modal').open) stop()
+  })
+  // Keep the dashboard usable. Switching to manual controls never leaves stale guidance on screen.
+  const leave = e=>{
+    if(!running||!e.isTrusted||!e.target.closest('main, .topbar, #modal')||
+       e.target.closest('#guideStart, #help, #close')) return
+    if (e.type === 'click' && shortcut !== '#play' && e.target.closest(shortcut)?.matches('button')) {
+      e.preventDefault()
+      e.stopPropagation()
+      if (!next.disabled) next.click()
+      return
+    }
+    if(e.target.closest('button, input, textarea, a')) stop()
+  }
+  document.addEventListener('click',leave,true)
+  document.addEventListener('input',leave,true)
+  if(qs.get('guide')==='1') start()
+}
+
+;
+
+
 const $=s=>document.getElementById(s)
 const icon=n=>'<svg aria-hidden="true" class="ico"><use href="#pic-'+n+'"></use></svg>'
 const escape=s=>String(s).replace(/[<>&"']/g,c=>'&#'+c.charCodeAt(0)+';')
@@ -1435,15 +1644,15 @@ map=window.createRainMap($('map'),{
   }
 })
 click('draw',()=>{pause();drawing?map.cancel():map.draw()})
-click('incident',()=>{
+function applyFlood(){
   const path=c.lots[0].path
   const [x,y]=path[Math.floor(path.length*.57)]
   map.setPolygon([[x-.0025,y-.0016],[x-.0022,y+.001],[x+.0003,y+.0022],[x+.0032,y+.0008],[x+.0024,y-.0018],[x-.0003,y-.0021]])
-})
+}
+click('incident',applyFlood)
 click('clear',()=>map.clear())
 click('overview',()=>{map.fit();if(drawing)map.cancel()})
-click('sync',async()=>{
-  if(!service.qianyu){showRoutes();return}
+async function syncPaths(quiet=false){
   const op=++requestId
   const button=$('sync');button.disabled=true;html('sync',icon('refresh-cw')+'正在算路…')
   const next=await routes(c,polygon)
@@ -1454,18 +1663,20 @@ click('sync',async()=>{
     return {...r,enabled:l.enabled,capacity:l.capacity,price:l.price}
   })
   recalc();map.fit()
-  button.disabled=false;html('sync',icon('refresh-cw')+'高德地图')
+  button.disabled=false;html('sync',icon('refresh-cw')+'同步千舆路线')
+  if(quiet)return next.notice
   if(!service.qianyu&&!service.web){showRoutes();return}
   toast(next.notice+' 预计转移 '+before+' → '+p.moved+' 辆',4800)
-})
-function reset(){
-  requestId++;$('sync').disabled=false;html('sync',icon('refresh-cw')+'高德地图')
+}
+click('sync',()=>syncPaths())
+function reset(silent=false){
+  requestId++;$('sync').disabled=false;html('sync',icon('refresh-cw')+'同步千舆路线')
   resetting=true;map.clear();map.fit();resetting=false
   c=defaults();$('reply').hidden=true;$('prompt').value='';speed=1
   html('speed','1×'+icon('chevron-right'))
-  recalc();toast('已恢复厦门演练初始条件')
+  recalc();if(!silent)toast('已恢复厦门演练初始条件')
 }
-click('reset',reset)
+click('reset',()=>reset())
 function updateField(k){
   const field=$(k)
   if(k==='start'||k==='end'){
@@ -1512,7 +1723,6 @@ function geo(){
   modalShow(icon('search')+'千舆 · 候选地址核验','<p>输入厦门市内的地点或地址。核验坐标后，可从库存中心发起高德驾车路线复核。</p><div class="inline searchbar"><input id="address" value="火炬园地铁站" maxlength="60" aria-label="待核验的厦门地址"><button class="primary" id="lookup">核验地址</button></div><div id="geores"><small>仅核对地理位置，不代表场地开放、有余位或适宜停放。</small></div>','medium')
   $('address').onkeydown=e=>{if(e.key==='Enter')$('lookup').click()}
   click('lookup',async()=>{
-    if(!service.qianyu){text('geores','当前为单文件演练版。请按说明运行 server.py 并配置 QIANYU_API_KEY，再使用千舆地理编码。');return}
     const target=$('geores'),q=$('address').value.trim()
     if(!q)return
     target.textContent='正在请求高德千舆…'
@@ -1564,7 +1774,17 @@ function download(){
   a.click();setTimeout(()=>URL.revokeObjectURL(a.href),8000)
 }
 click('report',()=>report(true));click('detail',()=>report(false));click('batches',()=>report(false))
-click('help',()=>modalShow(icon('circle-help')+'操作说明','<div class="guide"><h3>01　设置作业条件</h3><p>直接修改库存、司机、接驳车、预算和时间。点停车场名称改容量与单价，用开关停用场地。指令框支持“增派 4 名司机”“停用 A”“预算改为 4500 元”等本地规则，无需上传库存数据。</p><h3>02　让路线参与计算</h3><p>初始为厦门模拟路网。高德地图会拉取三组起终点的驾车距离、预计时长和折线。单程用时向上取整到分钟。也可用高德路线复核窗口手工回填时长。</p><h3>03　演练风险与增援</h3><p>点击模拟积水，或在地图逐点画区后确认。重算会从原始库存重新排程，不延续上一轮批次。分别测试六种启发式策略，依次优先转移量、低费用、早抵达，不保证全局最优。画区仅剔除相交路线，不等于实时路况。</p><h3>04　播放与交接</h3><p>推演前标签为计划分配，开始后为已抵达数量。每批按一辆接驳车、最多 7 名移车司机、往返等时和 2 分钟交接计；接驳专职司机另计。导出 CSV 交给复核人。</p><p class="notebox">演练坐标、车位、价格和灾情均为示例。使用前需核实场地、道路、天气和人员安全。千舆服务：'+(service.qianyu?'已配置':'未配置，可在服务端 .env 中设置 QIANYU_API_KEY')+'。</p></div>','medium'))
+click('help',()=>modalShow(icon('circle-help')+'操作说明','<div class="guide"><h3>01　设置作业条件</h3><p>直接修改库存、司机、接驳车、预算和时间。点停车场名称改容量与单价，用开关停用场地。指令框支持“增派 4 名司机”“停用 A”“预算改为 4500 元”等本地规则，无需上传库存数据。</p><h3>02　让路线参与计算</h3><p>初始为厦门模拟路网。同步千舆路线会拉取三组起终点的驾车距离、预计时长和折线。单程用时向上取整到分钟。也可用高德路线复核窗口手工回填时长。</p><h3>03　演练风险与增援</h3><p>点击模拟积水，或在地图逐点画区后确认。重算会从原始库存重新排程，不延续上一轮批次。分别测试六种启发式策略，依次优先转移量、低费用、早抵达，不保证全局最优。画区仅剔除相交路线，不等于实时路况。</p><h3>04　播放与交接</h3><p>推演前标签为计划分配，开始后为已抵达数量。每批按一辆接驳车、最多 7 名移车司机、往返等时和 2 分钟交接计；接驳专职司机另计。导出 CSV 交给复核人。</p><p class="notebox">演练坐标、车位、价格和灾情均为示例。使用前需核实场地、道路、天气和人员安全。千舆服务：'+(service.qianyu?'已配置':'未配置，可在服务端 .env 中设置 QIANYU_API_KEY')+'。</p></div>','medium'))
 recalc()
+
+installTour({
+  getPlan:()=>p, getConfig:()=>c,
+  reset:()=>reset(true),
+  change:command=>{c=parse(command,c); recalc()},
+  sync:service.qianyu||service.web ? ()=>syncPaths(true) : null,
+  flood:applyFlood, showReport:()=>report(true),
+  closeOverlay:()=>{if(drawing)map.cancel(); $('toast').hidden=true},
+  play:()=>{if(!playing)$('play').click()}
+})
 </script>
 </body></html>

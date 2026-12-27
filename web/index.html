@@ -1,64 +1,110 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BeforeRain · 雨前防损调度沙盘</title>
-<link rel="icon" href="brand.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="map.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f3f7ff">
+<title>BeforeRain 雨前防损调度沙盘 · 厦门库存车转移演练</title>
+<meta name="description" content="暴雨前 4 小时，300 辆车怎么转？用高德千舆核对驾车用时，模拟积水、协调司机与接驳车，生成可复核的分批转移计划。">
+<link rel="icon" href="brand.svg">
+<link rel="stylesheet" href="home.css">
+<link rel="preload" href="xiamen.webp" as="image">
+<script type="module" src="home.js"></script>
 </head>
 <body>
-<header class="topbar">
-  <div class="brand"><img src="brand.svg" alt="" width="36" height="36">BeforeRain</div><span class="subtitle">雨前防损调度沙盘</span>
-  <nav><button class="active" id="overview"><i data-i="map"></i>调度沙盘</button><button id="batches"><i data-i="clipboard-list"></i>批次计划</button></nav>
-  <div class="tools"><span class="sandbox"><b></b>模拟演练</span><button id="help" title="操作说明"><i data-i="circle-help"></i></button><button id="report" class="dark"><i data-i="file-text"></i>生成报告</button></div>
+<header>
+  <div class="shell head">
+    <a class="logo" href="./" aria-label="BeforeRain 首页"><img src="brand.svg" width="38" height="38" alt="">BeforeRain</a>
+    <span class="product">雨前防损调度沙盘</span>
+    <nav aria-label="主导航">
+      <a href="#home" aria-current="location">项目首页</a>
+      <a href="#guide">演练指南</a>
+      <a href="#amap">高德能力</a>
+    </nav>
+    <a class="repo" target="_blank" rel="noopener" href="https://github.com/qwwzdyj/BeforeRain" aria-label="查看 GitHub 源码">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M12 .6C5.5.6.3 5.8.3 12.3c0 5.2 3.3 9.6 8 11.2.6.1.8-.3.8-.6V21c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.4 1 .1-.7.4-1.3.8-1.5-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.2-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.9 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.4 5.8.5.4.8 1.1.8 2.2v2.9c0 .3.2.7.9.6a11.8 11.8 0 0 0 7.9-11.2C23.8 5.8 18.5.6 12 .6Z"/></svg>
+      <span>GitHub</span>
+    </a>
+    <a class="button dark" href="sandbox.html">进入沙盘<i data-icon="arrow-up-right"></i></a>
+  </div>
 </header>
 <main>
-  <aside class="left">
-    <div class="line heading"><h2><i data-i="sliders-horizontal"></i>资源配置</h2><button id="reset" class="muted"><i data-i="rotate-ccw"></i>重置</button></div>
-    <section class="hub">
-      <div class="hubplace"><i data-i="warehouse"></i>湖里库存中心</div>
-      <label class="biginput"><input type="number" min="1" max="10000" id="cars" aria-label="库存车辆" value="300"><span>辆待转移</span><i data-i="pencil"></i></label>
-    </section>
-    <div class="inputs">
-      <label>移车司机<div class="num"><button data-for="drivers" data-step="-1" aria-label="减少司机"><i data-i="minus"></i></button><input id="drivers" type="number" min="0" max="1000" value="15"><span>人</span><button data-for="drivers" data-step="1" aria-label="增加司机"><i data-i="plus"></i></button></div></label>
-      <label>接驳车<div class="num"><button data-for="shuttles" data-step="-1" aria-label="减少接驳"><i data-i="minus"></i></button><input id="shuttles" type="number" min="0" max="100" value="3"><span>辆</span><button data-for="shuttles" data-step="1" aria-label="增加接驳"><i data-i="plus"></i></button></div></label>
-      <label class="full">停车预算<div class="num budget"><b>¥</b><input id="budget" type="number" value="6000" min="0" max="1000000000"><span>元</span></div></label>
-      <div class="full"><div class="line">转移时间窗<small id="hours"></small></div><div class="num times"><i data-i="clock-3"></i><input type="time" aria-label="开始时间" id="start" value="14:00"><span>—</span><input type="time" aria-label="截止时间" id="end" value="18:00"></div></div>
-    </div>
-    <div class="line parkhead"><h3>接收停车场</h3><small id="seats"></small></div>
-    <div id="lots"></div>
-    <button id="geo" class="outline"><i data-i="search"></i>千舆 · 核验候选地址</button>
-  </aside>
-  <div class="center">
-    <div class="mapwrap">
-      <div id="map"></div>
-      <div class="mapTools">
-        <div class="float"><button id="draw"><i data-i="vector-square"></i>绘制风险区</button><div class="sep"></div><button id="incident"><i data-i="waves"></i>模拟积水</button><button id="clear" hidden><i data-i="x"></i>清除积水</button></div>
-        <div class="float"><button id="sync"><i data-i="refresh-cw"></i>同步千舆路线</button><div class="sep"></div><button id="routes" title="高德地图路线复核"><i data-i="route"></i>路线复核</button></div>
+  <section class="hero" id="home">
+    <div class="art"><img src="xiamen.webp" width="1536" height="1024" alt="厦门滨海城区的车库与接收场地之间，一条蓝色路线绕过积水路段。场景示意图。" fetchpriority="high"></div>
+    <div class="shell heroBody">
+      <div class="brief">
+        <div class="eyebrow"><i data-icon="map-pin"></i>厦门 · 湖里区<span></span>库存车转移演练</div>
+        <h1>暴雨前 4 小时，<br><em>300 辆车</em>怎么转？</h1>
+        <p>350 个车位都已备好，15 名司机却来不及跑完。<br class="desktop">用高德千舆核对车程，试试积水后如何重新排班。</p>
+        <div class="ctas">
+          <a class="button blue" href="sandbox.html?guide=1">开始引导演练<i data-icon="arrow-right"></i></a>
+          <button class="button film" data-play><i data-icon="play"></i>观看演示 <span>02:12</span></button>
+        </div>
       </div>
-      <div id="mapHint" hidden></div>
-      <div class="loc"><i data-i="map-pin"></i>厦门市 · 湖里区</div>
     </div>
-    <section class="player">
-      <div class="line playtop"><div class="inline"><button id="play" class="primary"><i data-i="play"></i>开始推演</button><button id="rewind" title="回到起点"><i data-i="rotate-ccw"></i></button><strong id="clock">14:00</strong></div><div class="inline"><span id="counter">已抵达 <b>0</b> / 300 辆</span><button id="speed" title="切换推演倍速">1×<i data-i="chevron-right"></i></button></div></div>
-      <div class="track"><input aria-label="推演时间轴" type="range" min="0" max="1000" value="0" id="timeline"><div id="ticks"></div></div>
-    </section>
-  </div>
-  <aside class="right">
-    <div class="line heading"><h2><i data-i="sparkles"></i>决策助手</h2><small id="source">情景测算</small></div>
-    <div class="result"><div id="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"></circle><circle id="arc" cx="60" cy="60" r="52" pathLength="100"></circle></svg><div><strong id="rate">85</strong><b>%</b><span>完成率</span></div></div>
-      <div class="lead"><span>预计按时转移</span><strong id="moved">255</strong> <span>辆</span><div id="gap"></div></div>
+  </section>
+  <section class="shell intro" id="guide">
+    <div class="section-title">
+      <div><div class="kicker">演练指南</div><h2>四步排出转移计划</h2></div>
+      <a class="inline" href="sandbox.html">跳过引导，自由探索<i data-icon="arrow-up-right"></i></a>
     </div>
-    <div class="metrics"><div><span>预计停车费</span><b id="cost"></b></div><div><span>末批抵达</span><b id="finish"></b></div></div>
-    <section class="allocation"><div class="line"><h3>车辆分配</h3><button id="detail">查看批次 <i data-i="chevron-right"></i></button></div><div id="dist"></div></section>
-    <div class="advice"><div class="inline"><i data-i="zap"></i><b id="adTitle">调度建议</b></div><p id="adText"></p><button id="boost"></button></div>
-    <div class="chat">
-      <div id="reply" hidden></div>
-      <div class="chips"><button data-command="增加2名司机">+2 名司机</button><button data-command="预算改为4000元">预算 4000 元</button><button data-command="延长30分钟">延长 30 分钟</button></div>
-      <div class="composer"><textarea aria-label="输入调度指令" id="prompt" rows="2" placeholder="输入调度指令，如“增加 4 名司机，18 点前完成转移”"></textarea><div class="line"><span><i data-i="sparkles"></i>自然语言指令 · 本地解析</span><button id="send" aria-label="发送指令" class="primary"><i data-i="arrow-up"></i></button></div></div>
+    <div class="tabs" role="tablist" aria-label="查看每一步的操作说明">
+      <button role="tab" id="step0" aria-selected="true" aria-controls="example"><i data-icon="sliders-horizontal"></i><span><small>01</small>配置资源</span></button>
+      <button role="tab" id="step1" aria-selected="false" aria-controls="example" tabindex="-1"><i data-icon="route"></i><span><small>02</small>复核路线</span></button>
+      <button role="tab" id="step2" aria-selected="false" aria-controls="example" tabindex="-1"><i data-icon="waves"></i><span><small>03</small>模拟积水</span></button>
+      <button role="tab" id="step3" aria-selected="false" aria-controls="example" tabindex="-1"><i data-icon="clipboard-check"></i><span><small>04</small>交付计划</span></button>
     </div>
-  </aside>
+    <div class="example" id="example" role="tabpanel" tabindex="0" aria-labelledby="step0">
+      <div class="explain">
+        <div class="current" id="stepNumber">01 / 04</div>
+        <h3 id="stepTitle">车位够，时间够吗？</h3>
+        <p id="stepCopy">先看左侧资源配置。每转移一批车，司机都要坐接驳车返回。按预设车程，15 名司机在 4 小时内只能转移 255 辆。</p>
+        <div class="try"><i data-icon="zap"></i><span id="tip">点击「采纳建议」，增派 4 名司机，看看能否按时完成。</span></div>
+        <button id="nextStep" class="inline">下一步：复核路线<i data-icon="arrow-right"></i></button>
+      </div>
+      <button class="preview" aria-label="放大当前步骤截图" id="showShot">
+        <img id="shot" loading="lazy" width="1440" height="900" src="guide/1.webp" alt="初始场景的分配结果">
+        <span><i data-icon="search"></i>放大查看</span>
+      </button>
+    </div>
+  </section>
+  <section class="amap" id="amap">
+    <div class="shell features">
+      <div class="why">
+        <div class="kicker">高德能力</div>
+        <h2>多跑几分钟，差多少辆？</h2>
+        <p>路上多花的时间，会在司机的每一次往返里累积。司机、接驳车和车位都不变，只把预设车程换成高德千舆返回的驾车用时，看看有多少车赶不上截止时间。</p>
+        <ul>
+          <li><i data-icon="locate-fixed"></i><b>地理编码</b>核验厦门候选地址及坐标</li>
+          <li><i data-icon="route"></i><b>驾车规划</b>获取里程、车程和路线折线</li>
+          <li><i data-icon="map"></i><b>地图复核</b>在高德地图查看路线并回填用时</li>
+        </ul>
+      </div>
+      <figure>
+        <figcaption>预计按时抵达 <span>录屏案例 · 同为 15 名司机</span></figcaption>
+        <div class="chartline"><span>预设车程</span><b>255 <small>辆</small></b></div>
+        <div class="bar"><span style="width:85%"></span></div>
+        <div class="chartline"><span>千舆路线估时</span><b>160 <small>辆</small></b></div>
+        <div class="bar teal"><span style="width:53.333%"></span></div>
+        <div class="chartnote">原计划高估了 <strong>95 辆</strong> 转移能力</div>
+        <small>本次录屏的单程估时为 10、11、20 分钟。再次查询可能不同。</small>
+      </figure>
+    </div>
+  </section>
+  <section class="shell finish">
+    <div><h2>轮到你来调度了</h2><p>试着画出一片积水区，看看还能保住多少运力。</p></div>
+    <div class="ctas"><button class="button film" data-play><i data-icon="play"></i>观看演示</button><a class="button blue" href="sandbox.html?guide=1">开始引导演练<i data-icon="arrow-right"></i></a></div>
+  </section>
 </main>
-<dialog id="modal"><div class="modal-head line"><h2 id="modalTitle"></h2><button id="close" aria-label="关闭"><i data-i="x"></i></button></div><div id="modalContent"></div></dialog>
-<div id="toast" hidden></div>
-<script src="map.js"></script><script type="module" src="app.js"></script>
-</body></html>
+<footer class="shell"><span><img src="brand.svg" width="25" height="25" alt="">BeforeRain</span><p>库存、场地、车位与积水均为演练设定。出发前请核验现场通行条件。</p><a href="#home">回到顶部 ↑</a></footer>
+<dialog id="media" aria-labelledby="mediaTitle">
+  <div class="mediaHead"><b id="mediaTitle">操作演示</b><button aria-label="关闭" id="close"><i data-icon="x"></i></button></div>
+  <video id="player" playsinline controls preload="none" poster="poster.jpg" aria-label="BeforeRain 七步实操演示，含中文字幕">
+    <source data-src="demo.mp4" type="video/mp4">
+  </video>
+  <div id="chapters"><button data-jump="0">任务</button><button data-jump="14">资源配置</button><button data-jump="39">高德复核</button><button data-jump="66">积水重排</button><button data-jump="88">动态推演</button><button data-jump="106">导出计划</button></div>
+  <img id="large" alt="步骤截图" hidden>
+  <p id="unavailable" hidden>视频暂未加载。<a href="demo.mp4" target="_blank" rel="noopener">在新窗口打开</a></p>
+</dialog>
+</body>
+</html>

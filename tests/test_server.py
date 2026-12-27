@@ -103,3 +103,28 @@ class ServerTest(TestCase):
         with self.assertRaises(server.BusyError):
             server.cached(("unique",25),10,lambda:2)
         self.assertEqual(server.cached(("unique",1),10,lambda:3),1)
+
+class VideoTests(TestCase):
+    def test_demo_range_and_seek(self):
+        http = server.ThreadingHTTPServer(("127.0.0.1", 0), server.Handler)
+        thread = threading.Thread(target=http.serve_forever, daemon=True)
+        thread.start()
+        try:
+            url = "http://127.0.0.1:%d/demo.mp4" % http.server_port
+            file = server.WEB / "demo.mp4"
+            size = file.stat().st_size
+            for spec, pos, length in [("0-15", 0, 16), ("-8",size-8,8), (f"{size-4}-",size-4,4)]:
+                with urlopen(Request(url, headers={"Range": "bytes="+spec}), timeout=3) as r:
+                    self.assertEqual(r.status,206)
+                    self.assertEqual(r.headers["Content-Range"], f"bytes {pos}-{pos+length-1}/{size}")
+                    with file.open("rb") as src:
+                        src.seek(pos)
+                        self.assertEqual(r.read(),src.read(length))
+            with self.assertRaises(HTTPError) as err:
+                urlopen(Request(url, headers={"Range": "bytes=50-2"}), timeout=3)
+            self.assertEqual(err.exception.code,416)
+            err.exception.close()
+        finally:
+            http.shutdown()
+            http.server_close()
+            thread.join()

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>调度沙盘 · BeforeRain</title>
+<link rel="icon" href="brand.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="map.css">
+<link rel="stylesheet" href="tour.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="./" title="返回项目首页"><img src="brand.svg" alt="" width="36" height="36">BeforeRain</a><span class="subtitle">雨前防损调度沙盘</span>
+  <nav><button class="active" id="overview"><i data-i="map"></i>调度沙盘</button><button id="batches"><i data-i="clipboard-list"></i>批次计划</button></nav>
+  <div class="tools"><button id="guideStart"><i data-i="navigation"></i>演练引导</button><button id="help" title="操作说明"><i data-i="circle-help"></i></button><button id="report" class="dark"><i data-i="file-text"></i>生成报告</button></div>
+</header>
+<section id="walk" aria-label="调度演练引导" hidden>
+  <div class="coach-progress"><span id="coachStep"></span><div id="coachDots"></div></div>
+  <div class="coach-text" aria-live="polite"><strong id="coachTitle"></strong><p id="coachDesc"></p></div>
+  <div class="coach-buttons">
+    <button id="coachWatch" hidden>播放推演</button>
+    <button class="primary" id="coachNext"></button>
+    <button id="coachExit" aria-label="退出引导，保留当前方案" title="退出引导，保留当前方案"><i data-i="x"></i></button>
+  </div>
+</section>
+<main>
+  <aside class="left">
+    <div class="line heading"><h2><i data-i="sliders-horizontal"></i>资源配置</h2><button id="reset" class="muted"><i data-i="rotate-ccw"></i>重置</button></div>
+    <section class="hub">
+      <div class="hubplace"><i data-i="warehouse"></i>湖里库存中心</div>
+      <label class="biginput"><input type="number" min="1" max="10000" id="cars" aria-label="库存车辆" value="300"><span>辆待转移</span><i data-i="pencil"></i></label>
+    </section>
+    <div class="inputs">
+      <label>移车司机<div class="num"><button data-for="drivers" data-step="-1" aria-label="减少司机"><i data-i="minus"></i></button><input id="drivers" type="number" min="0" max="1000" value="15"><span>人</span><button data-for="drivers" data-step="1" aria-label="增加司机"><i data-i="plus"></i></button></div></label>
+      <label>接驳车<div class="num"><button data-for="shuttles" data-step="-1" aria-label="减少接驳"><i data-i="minus"></i></button><input id="shuttles" type="number" min="0" max="100" value="3"><span>辆</span><button data-for="shuttles" data-step="1" aria-label="增加接驳"><i data-i="plus"></i></button></div></label>
+      <label class="full">停车预算<div class="num budget"><b>¥</b><input id="budget" type="number" value="6000" min="0" max="1000000000"><span>元</span></div></label>
+      <div class="full"><div class="line">转移时间窗<small id="hours"></small></div><div class="num times"><i data-i="clock-3"></i><input type="time" aria-label="开始时间" id="start" value="14:00"><span>—</span><input type="time" aria-label="截止时间" id="end" value="18:00"></div></div>
+    </div>
+    <div class="line parkhead"><h3>接收停车场</h3><small id="seats"></small></div>
+    <div id="lots"></div>
+    <button id="geo" class="outline"><i data-i="search"></i>千舆 · 核验候选地址</button>
+  </aside>
+  <div class="center">
+    <div class="mapwrap">
+      <div id="map"></div>
+      <div class="mapTools">
+        <div class="float"><button id="draw"><i data-i="vector-square"></i>绘制风险区</button><div class="sep"></div><button id="incident"><i data-i="waves"></i>模拟积水</button><button id="clear" hidden><i data-i="x"></i>清除积水</button></div>
+        <div class="float"><button id="sync"><i data-i="refresh-cw"></i>同步千舆路线</button><div class="sep"></div><button id="routes" title="高德地图路线复核"><i data-i="route"></i>路线复核</button></div>
+      </div>
+      <div id="mapHint" hidden></div>
+      <div class="loc"><i data-i="map-pin"></i>厦门市 · 湖里区</div>
+    </div>
+    <section class="player">
+      <div class="line playtop"><div class="inline"><button id="play" class="primary"><i data-i="play"></i>开始推演</button><button id="rewind" title="回到起点"><i data-i="rotate-ccw"></i></button><strong id="clock">14:00</strong></div><div class="inline"><span id="counter">已抵达 <b>0</b> / 300 辆</span><button id="speed" title="切换推演倍速">1×<i data-i="chevron-right"></i></button></div></div>
+      <div class="track"><input aria-label="推演时间轴" type="range" min="0" max="1000" value="0" id="timeline"><div id="ticks"></div></div>
+    </section>
+  </div>
+  <aside class="right">
+    <div class="line heading"><h2><i data-i="sparkles"></i>决策助手</h2><small id="source">情景测算</small></div>
+    <div class="result"><div id="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"></circle><circle id="arc" cx="60" cy="60" r="52" pathLength="100"></circle></svg><div><strong id="rate">85</strong><b>%</b><span>完成率</span></div></div>
+      <div class="lead"><span>预计按时转移</span><strong id="moved">255</strong> <span>辆</span><div id="gap"></div></div>
+    </div>
+    <div class="metrics"><div><span>预计停车费</span><b id="cost"></b></div><div><span>末批抵达</span><b id="finish"></b></div></div>
+    <section class="allocation"><div class="line"><h3>车辆分配</h3><button id="detail">查看批次 <i data-i="chevron-right"></i></button></div><div id="dist"></div></section>
+    <div class="advice"><div class="inline"><i data-i="zap"></i><b id="adTitle">调度建议</b></div><p id="adText"></p><button id="boost"></button></div>
+    <div class="chat">
+      <div id="reply" hidden></div>
+      <div class="chips"><button data-command="增加2名司机">+2 名司机</button><button data-command="预算改为4000元">预算 4000 元</button><button data-command="延长30分钟">延长 30 分钟</button></div>
+      <div class="composer"><textarea aria-label="输入调度指令" id="prompt" rows="2" placeholder="输入调度指令，如“增加 4 名司机，18 点前完成转移”"></textarea><div class="line"><span><i data-i="sparkles"></i>自然语言指令 · 本地解析</span><button id="send" aria-label="发送指令" class="primary"><i data-i="arrow-up"></i></button></div></div>
+    </div>
+  </aside>
+</main>
+<dialog id="modal"><div class="modal-head line"><h2 id="modalTitle"></h2><button id="close" aria-label="关闭"><i data-i="x"></i></button></div><div id="modalContent"></div></dialog>
+<div id="toast" hidden></div>
+<script src="map.js"></script><script type="module" src="app.js"></script>
+</body></html>

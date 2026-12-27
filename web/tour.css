@@ -1,0 +1,56 @@
+#guideStart{font-size:13px;gap:6px;padding:7px 11px;background:#f1f1ff;color:#4f4bea;border-radius:8px}
+#guideStart .ico{width:15px;height:15px}
+#guideStart[aria-pressed=true]{background:#e8e9ff}
+.brand:hover{color:inherit}
+#walk{display:flex;align-items:center;gap:26px;padding:15px var(--pad);background:linear-gradient(115deg,#eef1ff,#f6f9ff);border-bottom:1px solid #ced8ff}
+.coach-progress{min-width:102px;color:#4b4bdf;font-size:13px;font-weight:650;letter-spacing:.3px}
+#coachDots{display:flex;gap:4px;margin-top:8px}
+#coachDots b{height:4px;flex:1;border-radius:5px;background:#d4dcf3}
+#coachDots .done{background:#5752ec}
+.coach-text{flex:1}
+.coach-text strong{font-size:16px;line-height:1.4;color:#1d2b54}
+.coach-text p{margin:4px 0 0;font-size:13px;line-height:1.55;color:#556185}
+.coach-buttons{display:flex;align-items:center;gap:14px}
+#coachExit{padding:7px;color:#667392;border-radius:8px}
+#coachExit:hover{background:white}
+#coachNext{min-width:140px;box-shadow:0 4px 14px #353a9f1a;font-size:13px}
+#coachWatch{color:#4b4bdf}
+#coachNext:disabled{cursor:progress}
+.coach-mark{outline:2px solid #6b69f4!important;outline-offset:3px;border-radius:7px;animation:indicate .7s 2 alternate}
+@keyframes indicate{from{box-shadow:0 0 0 0 #717ef944}to{box-shadow:0 0 0 9px #717ef916}}
+@media(min-width:981px){
+ body.coached{display:flex;flex-direction:column;height:100dvh}
+ .coached .topbar{flex:none}
+ .coached main{height:auto;flex:1;min-height:0}
+ .coached aside{--gap:15px}
+ .coached .lot{padding:10px 0}
+ .coached .allocation{margin:13px 0}
+ .coached .player{min-height:112px;padding-block:14px}
+ .coached .advice{padding:11px 14px}
+ .coached .chips{display:none}
+ .coached .result{margin:14px 0}
+ .coached .hub{padding:10px 12px}
+}
+@media(max-width:980px){
+ #walk{padding:14px 20px;display:grid;grid-template-columns:1fr auto;gap:10px}
+ .coach-text{grid-column:1/-1}
+ .coach-progress{grid-row:2;width:90px;min-width:0;font-size:12px}
+ .coach-buttons{grid-row:2;gap:8px}
+ #coachExit{padding:4px}
+ #coachNext,#coachWatch{font-size:12px;min-width:0;height:36px;padding:0 10px}
+ #coachWatch{padding:0}
+}
+@media(max-width:680px){
+ .topbar .brand{font-size:18px;gap:6px}
+ .topbar .tools{gap:9px}
+ #guideStart{font-size:12px;padding:5px 7px}
+ #guideStart .ico{display:none}
+ #walk{padding:12px 15px}
+ .coach-text p{font-size:12px}
+ .coach-text strong{font-size:14px}
+ #coachExit .ico{width:15px;height:15px}
+ .coached .center{height:calc(100svh - 205px);min-height:410px}
+}
+@media(max-width:385px){.tools #help{display:none}.topbar .brand img{width:25px;height:25px}}
+@media(prefers-reduced-motion:reduce){.coach-mark{animation:none}}
+@media print{#walk{display:none!important}}
